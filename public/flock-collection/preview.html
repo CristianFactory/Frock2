@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLOCK — Mi colección de gallinas (Vista previa)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #FAF8F4;
+        --surface: #FFFFFF;
+        --surface-soft: #F3EFE6;
+        --ink: #172620;
+        --ink-muted: #5A6B63;
+        --forest: #1B4D3E;
+        --meadow: #42B883;
+        --meadow-soft: rgba(66, 184, 131, 0.14);
+        --border: #E5DFD3;
+        --amber-soft: rgba(217, 132, 42, 0.13);
+        --amber-ink: #8E5111;
+        --shadow: 0 10px 30px -14px rgba(27, 77, 62, 0.14);
+      }
+
+      [data-theme="dark"] {
+        --bg: #111916;
+        --surface: #18231F;
+        --surface-soft: #202E29;
+        --ink: #F2EFE8;
+        --ink-muted: #A5B4AC;
+        --forest: #42B883;
+        --meadow: #42B883;
+        --meadow-soft: rgba(66, 184, 131, 0.16);
+        --border: #2B3B34;
+        --amber-soft: rgba(242, 169, 80, 0.15);
+        --amber-ink: #F5BA72;
+        --shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.48);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 20px 18px 64px;
+      }
+
+      header.topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: #1B4D3E;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        box-shadow: 0 6px 16px -6px rgba(27, 77, 62, 0.45);
+      }
+
+      .brand-title {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-sub {
+        margin: 2px 0 0;
+        font-size: 0.86rem;
+        color: var(--ink-muted);
+      }
+
+      .controls-right {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .lang-group {
+        display: inline-flex;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 3px;
+        gap: 2px;
+      }
+
+      .lang-btn,
+      .theme-btn {
+        border: 0;
+        background: transparent;
+        color: var(--ink-muted);
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 6px 10px;
+        border-radius: 7px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .lang-btn.active {
+        background: #1B4D3E;
+        color: #FFFFFF;
+      }
+
+      .theme-btn {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--ink);
+        padding: 8px 12px;
+        border-radius: 10px;
+      }
+
+      .progress-card {
+        margin-top: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px 20px;
+        box-shadow: var(--shadow);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 14px;
+        align-items: center;
+      }
+
+      @media (max-width: 720px) {
+        .progress-card {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .progress-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+
+      .progress-title {
+        font-weight: 700;
+        font-size: 0.96rem;
+      }
+
+      .progress-count {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--forest);
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--surface-soft);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #1B4D3E 0%, #42B883 100%);
+        border-radius: 999px;
+        transition: width 0.25s ease;
+      }
+
+      .status-tabs {
+        display: inline-flex;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 3px;
+        gap: 3px;
+      }
+
+      .status-btn {
+        border: 0;
+        background: transparent;
+        color: var(--ink-muted);
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 7px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .status-btn.active {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      .toolbar {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .search-input {
+        flex: 1 1 260px;
+        max-width: 380px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        outline: none;
+      }
+
+      .search-input:focus {
+        border-color: var(--meadow);
+      }
+
+      .category-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .cat-chip {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink-muted);
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 7px 13px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .cat-chip.active {
+        background: #1B4D3E;
+        color: #FFFFFF;
+        border-color: #1B4D3E;
+      }
+
+      .grid {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.16s ease, border-color 0.16s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: var(--meadow);
+      }
+
+      .card-art {
+        position: relative;
+        background: radial-gradient(circle at 50% 42%, var(--surface-soft) 0%, transparent 78%);
+        padding: 14px 14px 4px;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 4 / 3;
+      }
+
+      .card-art img {
+        width: 82%;
+        height: 82%;
+        object-fit: contain;
+        transition: filter 0.2s ease, opacity 0.2s ease;
+      }
+
+      .card.is-pending .card-art img {
+        filter: grayscale(0.45) contrast(0.92);
+        opacity: 0.82;
+      }
+
+      .card-badge-row {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        pointer-events: none;
+      }
+
+      .badge {
+        font-size: 0.71rem;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 7px;
+        letter-spacing: 0.01em;
+      }
+
+      .badge-cat {
+        background: var(--meadow-soft);
+        color: var(--forest);
+      }
+
+      .badge-state.unlocked {
+        background: #1B4D3E;
+        color: #FFFFFF;
+      }
+
+      .badge-state.pending {
+        background: var(--amber-soft);
+        color: var(--amber-ink);
+      }
+
+      .card-body {
+        padding: 12px 15px 15px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+
+      .card-origin {
+        font-size: 0.76rem;
+        color: var(--ink-muted);
+        font-weight: 600;
+      }
+
+      .card-title {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 1.12rem;
+        font-weight: 700;
+        margin: 3px 0 6px;
+        line-height: 1.25;
+      }
+
+      .card-tagline {
+        font-size: 0.84rem;
+        color: var(--ink-muted);
+        margin: 0 0 14px;
+        flex: 1;
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .btn-discover {
+        flex: 1;
+        border: 0;
+        background: #1B4D3E;
+        color: #FFFFFF;
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 9px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      .btn-discover:hover {
+        background: #153E32;
+      }
+
+      .btn-toggle-lock {
+        border: 1px solid var(--border);
+        background: var(--surface-soft);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 9px 11px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      .empty-box {
+        text-align: center;
+        padding: 48px 18px;
+        background: var(--surface);
+        border: 1px dashed var(--border);
+        border-radius: 16px;
+        color: var(--ink-muted);
+        margin-top: 20px;
+      }
+
+      /* Detail Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(12, 22, 18, 0.62);
+        backdrop-filter: blur(4px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 50;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal {
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        width: 100%;
+        max-width: 760px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      }
+
+      .modal-hero {
+        position: relative;
+        background: radial-gradient(circle at 50% 45%, var(--surface-soft) 0%, transparent 80%);
+        padding: 22px 24px 12px;
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 20px;
+        align-items: center;
+        border-bottom: 1px solid var(--border);
+      }
+
+      @media (max-width: 640px) {
+        .modal-hero {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+      }
+
+      .modal-hero img {
+        width: 190px;
+        height: 190px;
+        object-fit: contain;
+        margin: 0 auto;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        cursor: pointer;
+      }
+
+      .modal-title {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 1.65rem;
+        margin: 6px 0 2px;
+      }
+
+      .modal-popular {
+        font-size: 0.92rem;
+        color: var(--ink-muted);
+        margin: 0 0 10px;
+      }
+
+      .quick-facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .fact-box {
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 8px 10px;
+      }
+
+      .fact-label {
+        font-size: 0.72rem;
+        color: var(--ink-muted);
+        font-weight: 600;
+      }
+
+      .fact-value {
+        font-size: 0.86rem;
+        font-weight: 700;
+        margin-top: 2px;
+      }
+
+      .modal-content {
+        padding: 20px 24px 24px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .detail-block h4 {
+        margin: 0 0 4px;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--forest);
+      }
+
+      .detail-block p {
+        margin: 0;
+        font-size: 0.93rem;
+        color: var(--ink);
+      }
+
+      .curiosity-box {
+        background: var(--meadow-soft);
+        border: 1px solid rgba(66, 184, 131, 0.35);
+        border-radius: 14px;
+        padding: 13px 15px;
+      }
+
+      .note-approx {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+        margin: 4px 0 0;
+      }
+
+      .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 400 400" width="28" height="28">
+              <path
+                fill="#FFFFFF"
+                fill-rule="evenodd"
+                d="M 271.1 131.1 L 265.1 124.2 C 266.2 121.0 264.6 117.1 261.0 115.6 C 258.4 114.6 256.8 115.0 256.4 114.6 C 256.0 114.2 257.4 111.0 256.3 107.6 C 255.1 103.8 251.5 101.0 247.3 100.8 C 244.6 100.7 242.5 102.0 241.9 101.7 C 241.3 101.4 242.5 98.4 240.3 95.3 C 237.8 91.6 232.8 90.0 229.0 91.5 C 226.4 92.5 225.3 94.3 224.8 94.1 C 224.4 93.9 224.8 91.5 222.2 89.2 C 219.3 86.7 214.8 86.5 212.0 89.1 C 209.6 91.4 209.7 94.8 210.4 97.6 C 210.8 99.1 211.1 100.3 210.8 100.5 C 210.4 100.8 209.2 99.8 207.2 99.6 C 204.2 99.4 201.3 101.2 200.4 104.2 C 199.3 107.6 201.0 111.1 203.9 113.0 C 204.6 113.4 204.6 113.9 203.9 114.7 C 199.5 119.5 196.1 125.9 194.2 133.2 C 192.4 140.0 191.6 146.4 190.4 150.3 C 188.6 155.8 184.5 159.4 176.2 159.4 C 171.2 159.4 166.7 157.8 162.8 154.6 C 159.7 152.1 157.8 148.9 156.9 144.6 C 156.4 142.3 156.1 141.4 155.4 140.9 C 154.2 140.0 152.6 140.6 151.6 142.1 C 150.1 144.4 149.2 147.8 149.3 151.9 C 149.3 154.8 149.8 156.5 149.4 156.7 C 149.0 156.9 147.8 155.7 146.5 154.9 C 144.3 153.6 142.0 153.7 140.5 155.1 C 138.6 156.9 138.4 160.3 139.8 164.0 C 140.8 166.7 142.5 168.4 142.3 168.9 C 142.0 169.3 139.6 168.4 137.4 169.0 C 134.9 169.7 133.4 172.0 133.5 175.0 C 133.7 178.9 136.7 182.3 140.6 184.3 C 141.6 184.8 141.8 185.2 140.9 185.7 C 138.2 187.2 136.9 190.0 137.5 193.3 C 138.4 198.2 143.6 202.2 151.0 204.2 C 154.1 205.0 157.0 205.5 159.8 205.7 C 165.4 206.2 170.3 207.2 174.1 209.0 C 175.0 209.4 175.4 209.3 175.8 208.1 C 181.0 190.7 190.4 180.4 199.9 180.4 C 209.4 180.4 218.8 190.7 224.0 208.1 C 224.4 209.3 224.8 209.4 225.7 209.0 C 230.2 206.9 235.6 205.7 242.0 205.3 C 244.4 205.2 246.4 204.8 247.5 204.3 C 249.6 203.4 250.3 201.9 250.0 199.6 C 249.2 193.7 246.3 187.0 242.5 180.9 C 240.3 177.4 240.2 176.2 243.0 174.8 C 248.6 171.9 251.9 166.5 251.8 160.2 C 251.8 158.1 251.3 156.4 250.6 154.8 C 250.0 153.6 250.1 153.2 251.2 153.2 C 253.7 153.4 256.3 152.5 258.1 150.6 C 259.6 149.1 260.4 147.2 260.4 144.8 C 260.4 142.3 259.4 140.4 258.5 138.9 C 257.8 137.9 258.0 137.5 259.2 137.5 C 263.4 137.6 267.8 137.0 271.2 135.2 C 272.5 134.5 272.4 132.6 271.1 131.1 Z M 241.0 128.0 A 4.3 4.3 0 1 1 241.0 119.4 A 4.3 4.3 0 1 1 241.0 128.0 Z"
+              />
+              <path
+                fill="#42B883"
+                d="M 197.4 255.1 C 197.4 256.4 195.8 257.1 194.8 256.1 C 179.9 239.4 166.9 224.2 146.9 213.7 C 146.3 213.4 145.6 214.0 146.0 214.7 C 158.6 227.6 175.3 245.5 190.4 261.0 C 191.2 261.9 190.9 263.3 189.8 263.6 C 179.9 266.2 167.2 265.3 157.8 260.2 C 143.7 252.6 135.2 238.1 133.5 221.3 C 132.7 213.5 133.5 206.4 134.5 201.3 C 134.7 200.4 135.5 199.8 136.4 199.9 C 151.3 200.9 169.3 207.2 180.7 218.2 C 191.6 228.8 197.4 242.5 197.4 255.1 Z"
+              />
+              <path
+                fill="#42B883"
+                d="M 202.6 255.1 C 202.6 256.4 204.2 257.1 205.2 256.1 C 220.1 239.4 233.1 224.2 253.1 213.7 C 253.7 213.4 254.4 214.0 254.0 214.7 C 241.4 227.6 224.7 245.5 209.6 261.0 C 208.8 261.9 209.1 263.3 210.2 263.6 C 220.1 266.2 232.8 265.3 242.2 260.2 C 256.3 252.6 264.8 238.1 266.5 221.3 C 267.3 213.5 266.5 206.4 265.5 201.3 C 265.3 200.4 264.5 199.8 263.6 199.9 C 248.7 200.9 230.7 207.2 219.3 218.2 C 208.4 228.8 202.6 242.5 202.6 255.1 Z"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title" id="uiTitle">Mi colección de gallinas</h1>
+            <p class="brand-sub" id="uiSubtitle">50 razas reales de todo el mundo documentadas para FLOCK</p>
+          </div>
+        </div>
+        <div class="controls-right">
+          <div class="lang-group" role="group" aria-label="Language">
+            <button class="lang-btn active" data-lang="es">ES</button>
+            <button class="lang-btn" data-lang="fr">FR</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="eu">EU</button>
+            <button class="lang-btn" data-lang="pt">PT</button>
+          </div>
+          <button class="theme-btn" id="themeToggle" type="button">Tema oscuro</button>
+        </div>
+      </header>
+
+      <section class="progress-card">
+        <div>
+          <div class="progress-meta">
+            <span class="progress-title" id="uiProgressLabel">Progreso de la colección</span>
+            <span class="progress-count" id="uiProgressCount">0 / 50</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="status-tabs" role="tablist">
+          <button class="status-btn active" data-status="all" id="tabAll">Todas</button>
+          <button class="status-btn" data-status="unlocked" id="tabUnlocked">Desbloqueadas</button>
+          <button class="status-btn" data-status="pending" id="tabPending">Pendientes</button>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Buscar por raza u origen..."
+        />
+        <div class="category-chips" id="categoryChips"></div>
+      </section>
+
+      <main id="grid" class="grid"></main>
+      <div id="emptyBox" class="empty-box" style="display: none"></div>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop">
+      <article class="modal" role="dialog" aria-modal="true">
+        <div class="modal-hero">
+          <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+          <img id="mImage" src="" alt="" referrerpolicy="no-referrer" />
+          <div>
+            <span class="badge badge-cat" id="mCategory"></span>
+            <h2 class="modal-title" id="mTitle"></h2>
+            <p class="modal-popular" id="mPopular"></p>
+            <div class="quick-facts" id="mQuickFacts"></div>
+          </div>
+        </div>
+        <div class="modal-content" id="mContent"></div>
+      </article>
+    </div>
+
+    <script>
+      const STORAGE_KEY = 'flock_preview_unlocked_breeds_v1';
+      const DEFAULT_UNLOCKED = [
+        'chicken_001',
+        'chicken_002',
+        'chicken_003',
+        'chicken_009',
+        'chicken_010',
+        'chicken_011',
+        'chicken_014',
+        'chicken_026'
+      ];
+
+      let dataset = null;
+      let currentLang = 'es';
+      let currentCategory = 'all';
+      let currentStatus = 'all';
+      let searchQuery = '';
+      let activeBreedId = null;
+
+      function loadUnlocked() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return new Set(DEFAULT_UNLOCKED);
+          const arr = JSON.parse(raw);
+          return new Set(Array.isArray(arr) ? arr : DEFAULT_UNLOCKED);
+        } catch {
+          return new Set(DEFAULT_UNLOCKED);
+        }
+      }
+
+      let unlockedSet = loadUnlocked();
+
+      function saveUnlocked() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify([...unlockedSet]));
+        } catch {}
+      }
+
+      function toggleUnlock(id) {
+        if (unlockedSet.has(id)) unlockedSet.delete(id);
+        else unlockedSet.add(id);
+        saveUnlocked();
+        render();
+        if (activeBreedId === id) openModal(id);
+      }
+
+      function render() {
+        if (!dataset) return;
+        const ui = dataset.ui[currentLang];
+        document.documentElement.lang = currentLang;
+
+        document.getElementById('uiTitle').textContent = ui.collectionTitle;
+        document.getElementById('uiSubtitle').textContent = ui.collectionSubtitle;
+        document.getElementById('searchInput').placeholder = ui.searchPlaceholder;
+        document.getElementById('uiProgressLabel').textContent = ui.progressLabel;
+
+        const unlockedCount = unlockedSet.size;
+        const totalCount = dataset.breeds.length;
+        document.getElementById('uiProgressCount').textContent = ui.unlockedCountLabel
+          .replace('{unlocked}', String(unlockedCount))
+          .replace('{total}', String(totalCount));
+        document.getElementById('progressBar').style.width = `${Math.round((unlockedCount / totalCount) * 100)}%`;
+
+        document.getElementById('tabAll').textContent = `${ui.filters.all} (${totalCount})`;
+        document.getElementById('tabUnlocked').textContent = `${ui.filters.unlocked} (${unlockedCount})`;
+        document.getElementById('tabPending').textContent = `${ui.filters.pending} (${totalCount - unlockedCount})`;
+
+        const cats = ['all', ...dataset.categories];
+        const chipsEl = document.getElementById('categoryChips');
+        chipsEl.innerHTML = '';
+        for (const cat of cats) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `cat-chip ${currentCategory === cat ? 'active' : ''}`;
+          const count = cat === 'all' ? totalCount : (dataset.categoryCounts[cat] || 0);
+          btn.textContent = `${ui.categories[cat]} (${count})`;
+          btn.onclick = () => {
+            currentCategory = cat;
+            render();
+          };
+          chipsEl.appendChild(btn);
+        }
+
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = dataset.breeds.filter((b) => {
+          const t = b.translations[currentLang];
+          const isUnlocked = unlockedSet.has(b.id);
+          if (currentCategory !== 'all' && b.category !== currentCategory) return false;
+          if (currentStatus === 'unlocked' && !isUnlocked) return false;
+          if (currentStatus === 'pending' && isUnlocked) return false;
+          if (q) {
+            const hay = `${t.name} ${t.popularName} ${t.origin} ${b.id}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const grid = document.getElementById('grid');
+        const emptyBox = document.getElementById('emptyBox');
+        grid.innerHTML = '';
+
+        if (filtered.length === 0) {
+          emptyBox.style.display = 'block';
+          emptyBox.textContent = ui.emptyState;
+          return;
+        }
+        emptyBox.style.display = 'none';
+
+        for (const b of filtered) {
+          const t = b.translations[currentLang];
+          const isUnlocked = unlockedSet.has(b.id);
+          const card = document.createElement('article');
+          card.className = `card ${isUnlocked ? 'is-unlocked' : 'is-pending'}`;
+          card.innerHTML = `
+            <div class="card-art">
+              <div class="card-badge-row">
+                <span class="badge badge-cat">${ui.categories[b.category]}</span>
+                <span class="badge badge-state ${isUnlocked ? 'unlocked' : 'pending'}">
+                  ${isUnlocked ? ui.unlockedBadge : ui.pendingBadge}
+                </span>
+              </div>
+              <img src="./${b.imageFile}" alt="${t.name}" loading="lazy" referrerpolicy="no-referrer" />
+            </div>
+            <div class="card-body">
+              <div class="card-origin">${t.origin}</div>
+              <h3 class="card-title">${t.name}</h3>
+              <p class="card-tagline">${t.cardTagline}</p>
+              <div class="card-actions">
+                <button type="button" class="btn-discover" data-discover="${b.id}">${ui.discoverButton}</button>
+                <button type="button" class="btn-toggle-lock" data-toggle="${b.id}" title="${ui.unlockButton}">
+                  ${isUnlocked ? '✓' : '+'}
+                </button>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        }
+
+        grid.querySelectorAll('[data-discover]').forEach((btn) => {
+          btn.onclick = () => openModal(btn.getAttribute('data-discover'));
+        });
+        grid.querySelectorAll('[data-toggle]').forEach((btn) => {
+          btn.onclick = () => toggleUnlock(btn.getAttribute('data-toggle'));
+        });
+      }
+
+      function openModal(id) {
+        const b = dataset.breeds.find((item) => item.id === id);
+        if (!b) return;
+        activeBreedId = id;
+        const ui = dataset.ui[currentLang];
+        const t = b.translations[currentLang];
+        const isUnlocked = unlockedSet.has(b.id);
+
+        document.getElementById('mImage').src = `./${b.imageFile}`;
+        document.getElementById('mImage').alt = t.name;
+        document.getElementById('mCategory').textContent = ui.categories[b.category];
+        document.getElementById('mTitle').textContent = t.name;
+        document.getElementById('mPopular').textContent = `${t.popularName} · ${b.scientificName}`;
+
+        document.getElementById('mQuickFacts').innerHTML = `
+          <div class="fact-box">
+            <div class="fact-label">${ui.fields.origin}</div>
+            <div class="fact-value">${t.origin}</div>
+          </div>
+          <div class="fact-box">
+            <div class="fact-label">${ui.fields.size}</div>
+            <div class="fact-value">${ui.sizes[b.size]} (${t.weightKg})</div>
+          </div>
+          <div class="fact-box">
+            <div class="fact-label">${ui.fields.annualEggs}</div>
+            <div class="fact-value">${t.annualEggs}</div>
+          </div>
+          <div class="fact-box">
+            <div class="fact-label">${ui.fields.eggColor}</div>
+            <div class="fact-value">${t.eggColor}</div>
+          </div>
+        `;
+
+        document.getElementById('mContent').innerHTML = `
+          <div class="detail-block">
+            <h4>${ui.fields.description}</h4>
+            <p>${t.description}</p>
+          </div>
+          <div class="detail-block">
+            <h4>${ui.fields.appearance}</h4>
+            <p>${t.appearance}</p>
+          </div>
+          <div class="detail-block">
+            <h4>${ui.fields.plumage}</h4>
+            <p>${t.plumage}</p>
+          </div>
+          <div class="detail-block">
+            <h4>${ui.fields.temperament}</h4>
+            <p>${t.temperament}</p>
+          </div>
+          <div class="detail-block curiosity-box">
+            <h4>${ui.fields.curiosity}</h4>
+            <p>${t.curiosity}</p>
+          </div>
+          <p class="note-approx">${ui.fields.approximateNote}</p>
+          <div class="modal-footer">
+            <button type="button" class="btn-discover" id="mToggleUnlock">
+              ${isUnlocked ? ui.unlockedBadge + ' ✓' : ui.unlockButton}
+            </button>
+          </div>
+        `;
+
+        document.getElementById('mToggleUnlock').onclick = () => toggleUnlock(b.id);
+        document.getElementById('modalBackdrop').classList.add('open');
+      }
+
+      document.getElementById('modalClose').onclick = () => {
+        activeBreedId = null;
+        document.getElementById('modalBackdrop').classList.remove('open');
+      };
+      document.getElementById('modalBackdrop').onclick = (e) => {
+        if (e.target.id === 'modalBackdrop') {
+          activeBreedId = null;
+          document.getElementById('modalBackdrop').classList.remove('open');
+        }
+      };
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll('.lang-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentLang = btn.getAttribute('data-lang');
+          render();
+          if (activeBreedId) openModal(activeBreedId);
+        };
+      });
+
+      document.querySelectorAll('.status-btn').forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll('.status-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentStatus = btn.getAttribute('data-status');
+          render();
+        };
+      });
+
+      document.getElementById('searchInput').oninput = (e) => {
+        searchQuery = e.target.value;
+        render();
+      };
+
+      document.getElementById('themeToggle').onclick = () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        document.getElementById('themeToggle').textContent = isDark ? 'Tema oscuro' : 'Tema claro';
+      };
+
+      fetch('./breeds.json')
+        .then((r) => r.json())
+        .then((data) => {
+          dataset = data;
+          render();
+        });
+    </script>
+  </body>
+</html>

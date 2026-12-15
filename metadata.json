@@ -1,0 +1,6 @@
+{
+  "name": "FLOCK",
+  "description": "Gestión integral de gallineros, producción de huevos, salud, alimentación y economía avícola.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
