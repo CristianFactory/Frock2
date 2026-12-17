@@ -8,6 +8,7 @@ import {
 import { CollectionFormModal, type CollectionFormValues } from "../components/eggs/CollectionFormModal";
 import { ConfirmDeleteModal } from "../components/flock/ConfirmDeleteModal";
 import { HenFormModal, type HenFormValues } from "../components/flock/HenFormModal";
+import { HenPhotoImage } from "../components/flock/HenPhotoImage";
 import { HealthRecordFormModal, type HealthFormValues } from "../components/health/HealthRecordFormModal";
 import { AppHeader } from "../components/ui/AppHeader";
 import { Badge } from "../components/ui/Badge";
@@ -219,21 +220,20 @@ export function HenDetailScreen({ henId }: { henId: string }) {
         {/* Profile Header Card */}
         <Card>
           <div className="flex items-center gap-4">
-            {hen.photoUri ? (
-              <img
-                src={hen.photoUri}
-                alt={hen.name ?? hen.ringCode}
-                className="w-16 h-16 rounded-full object-cover border shrink-0"
-                style={{ borderColor: palette.border }}
-              />
-            ) : (
-              <div
-                className="w-16 h-16 rounded-full flex items-center justify-center shrink-0"
-                style={{ backgroundColor: palette.primarySoft }}
-              >
-                <HenMiniSilhouette size={32} color={palette.primary} />
-              </div>
-            )}
+            <HenPhotoImage
+              photoUri={hen.photoUri}
+              alt={hen.name ?? hen.ringCode}
+              className="w-16 h-16 rounded-full object-cover border shrink-0"
+              style={{ borderColor: palette.border }}
+              fallback={
+                <div
+                  className="w-16 h-16 rounded-full flex items-center justify-center shrink-0"
+                  style={{ backgroundColor: palette.primarySoft }}
+                >
+                  <HenMiniSilhouette size={32} color={palette.primary} />
+                </div>
+              }
+            />
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline gap-2 flex-wrap">
                 <h2 className="text-xl font-extrabold truncate" style={{ color: palette.text }}>

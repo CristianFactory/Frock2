@@ -1,4 +1,4 @@
-import { AsyncStorage, Platform } from "../platform/webStorage";
+import { AsyncStorage, createRuntimeBackendProxy } from "../platform/webStorage";
 import type {
   EntityId,
   Expense,
@@ -653,12 +653,22 @@ export class SqliteFeedRepository implements FeedRepository {
       title: String(r.title),
       category: String(r.category) as "feeding" | "cleaning",
       dueAt: String(r.due_at),
+      dueTime: r.due_time ? String(r.due_time) : null,
       frequency: String(r.frequency) as ReminderFrequency,
+      customIntervalDays:
+        r.custom_interval_days !== null && r.custom_interval_days !== undefined
+          ? Number(r.custom_interval_days)
+          : null,
+      targetType: r.target_type ? (String(r.target_type) as Reminder["targetType"]) : null,
+      targetId: r.target_id ? String(r.target_id) : null,
+      notificationId: r.notification_id ? String(r.notification_id) : null,
       isCompleted: Number(r.is_completed) === 1,
+      isCancelled: Number(r.is_cancelled ?? 0) === 1,
       completedAt: r.completed_at ? String(r.completed_at) : null,
       notes: r.notes ? String(r.notes) : null,
       createdAt: String(r.created_at),
       updatedAt: String(r.updated_at),
+      deletedAt: r.deleted_at ? String(r.deleted_at) : null,
     }));
   }
 
@@ -1136,5 +1146,7 @@ export class KeyValueFeedRepository implements FeedRepository {
   }
 }
 
-export const feedRepository: FeedRepository =
-  Platform.OS === "web" ? new KeyValueFeedRepository() : new SqliteFeedRepository();
+export const feedRepository: FeedRepository = createRuntimeBackendProxy<FeedRepository>(
+  () => new KeyValueFeedRepository(),
+  () => new SqliteFeedRepository()
+);

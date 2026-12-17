@@ -33,6 +33,7 @@ export function ModalSheet({
 
   const content = (
     <div
+      data-flock-modal="true"
       className="fixed inset-0 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-[2px] p-0 sm:p-4"
       style={{ position: "fixed", inset: 0, zIndex: 9000 }}
       onClick={(e) => {

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useFlockTheme } from "../../theme/ThemeProvider";
 
 export interface BarDatum {
@@ -7,6 +7,7 @@ export interface BarDatum {
   sublabel?: string;
   isZeroConfirmed?: boolean;
   isFuture?: boolean;
+  isToday?: boolean;
 }
 
 const TOP_HEADROOM = 24;
@@ -22,13 +23,46 @@ export function EggProductionBarChart({
 }) {
   const { palette } = useFlockTheme();
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const todayColRef = useRef<HTMLDivElement | null>(null);
 
+  const todayIndex = useMemo(() => data.findIndex((d) => Boolean(d.isToday)), [data]);
   const rawMax = Math.max(1, ...data.map((d) => d.value));
   const yMax = showGrid ? Math.max(10, Math.ceil(rawMax / 10) * 10) : rawMax;
   const yMid = Math.round(yMax / 2);
   const isDense = data.length > 14;
   const hasSublabels = data.some((d) => Boolean(d.sublabel));
   const xAxisPaddingBottom = hasSublabels ? 36 : 24;
+
+  useEffect(() => {
+    if (!isDense || todayIndex < 0) return;
+    const scrollToToday = () => {
+      const scroller = scrollerRef.current;
+      const todayEl = todayColRef.current;
+      if (!scroller || !todayEl) return;
+      if (scroller.scrollWidth <= scroller.clientWidth) return;
+      const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+      const targetLeft = Math.min(
+        maxScroll,
+        Math.max(0, todayEl.offsetLeft - scroller.clientWidth * 0.68 + todayEl.offsetWidth / 2)
+      );
+      if (typeof scroller.scrollTo === "function") {
+        scroller.scrollTo({ left: targetLeft, behavior: "smooth" });
+      } else {
+        scroller.scrollLeft = targetLeft;
+      }
+    };
+    const rafId =
+      typeof requestAnimationFrame === "function"
+        ? requestAnimationFrame(scrollToToday)
+        : null;
+    scrollToToday();
+    return () => {
+      if (rafId !== null && typeof cancelAnimationFrame === "function") {
+        cancelAnimationFrame(rafId);
+      }
+    };
+  }, [data, isDense, todayIndex]);
 
   return (
     <div className="w-full select-none">
@@ -49,7 +83,7 @@ export function EggProductionBarChart({
           </div>
         ) : null}
 
-        <div className="relative flex-1 min-w-0 overflow-x-auto pb-1">
+        <div ref={scrollerRef} className="relative flex-1 min-w-0 overflow-x-auto pb-1">
           <div
             className="relative"
             style={isDense ? { minWidth: `${data.length * 32}px` } : undefined}
@@ -83,6 +117,7 @@ export function EggProductionBarChart({
                 return (
                   <div
                     key={`${item.label}-${idx}`}
+                    ref={item.isToday ? todayColRef : undefined}
                     onMouseEnter={() => setHoveredIdx(idx)}
                     onMouseLeave={() => setHoveredIdx(null)}
                     onClick={() => setHoveredIdx(isHovered ? null : idx)}
@@ -112,13 +147,18 @@ export function EggProductionBarChart({
                               : "text-[9px] font-semibold"
                         }`}
                         style={{
-                          color:
-                            item.value > 0
+                          color: item.isToday
+                            ? palette.primary
+                            : item.value > 0
                               ? palette.text
                               : item.isZeroConfirmed
                                 ? palette.warning
                                 : palette.textMuted,
-                          opacity: isHovered ? 0 : item.value === 0 && !item.isZeroConfirmed ? 0.55 : 1,
+                          opacity: isHovered
+                            ? 0
+                            : item.value === 0 && !item.isZeroConfirmed && !item.isToday
+                              ? 0.55
+                              : 1,
                         }}
                       >
                         {item.value}
@@ -134,6 +174,8 @@ export function EggProductionBarChart({
                             ? `linear-gradient(180deg, ${palette.barStart} 0%, ${palette.barEnd} 100%)`
                             : palette.surfaceMuted,
                         opacity: item.isFuture ? 0.45 : 1,
+                        outline: item.isToday ? `2px solid ${palette.primary}` : undefined,
+                        outlineOffset: item.isToday ? "1px" : undefined,
                         transform: isHovered ? "scaleY(1.04)" : undefined,
                         transformOrigin: "bottom",
                       }}
@@ -159,16 +201,27 @@ export function EggProductionBarChart({
                     <span
                       className="text-[9px] font-semibold uppercase"
                       style={{
-                        color: hoveredIdx === idx ? palette.primaryMid : palette.textMuted,
+                        color: item.isToday
+                          ? palette.primary
+                          : hoveredIdx === idx
+                            ? palette.primaryMid
+                            : palette.textMuted,
                       }}
                     >
                       {item.sublabel}
                     </span>
                   ) : null}
                   <span
-                    className="text-[11px] font-semibold truncate tabular-nums"
+                    className={`text-[11px] truncate tabular-nums px-1 rounded-full ${
+                      item.isToday ? "font-extrabold" : "font-semibold"
+                    }`}
                     style={{
-                      color: hoveredIdx === idx ? palette.primaryMid : palette.textMuted,
+                      backgroundColor: item.isToday ? palette.primarySoft : "transparent",
+                      color: item.isToday
+                        ? palette.primary
+                        : hoveredIdx === idx
+                          ? palette.primaryMid
+                          : palette.textMuted,
                     }}
                   >
                     {item.label}

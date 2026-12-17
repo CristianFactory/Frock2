@@ -4,7 +4,6 @@ import { GoldenEggVector, StackedCoinsVector } from "../components/brand/FlockAr
 import {
   FlockBrandDivider,
   FlockEmptyState,
-  FlockModuleBanner,
 } from "../components/brand/FlockBrandSystem";
 import { EggProductionBarChart } from "../components/charts/FlockCharts";
 import { AppHeader } from "../components/ui/AppHeader";
@@ -128,10 +127,6 @@ export function StatsScreen() {
       />
 
       <ScreenContainer>
-        <FlockModuleBanner
-          title={t.stats.title}
-          subtitle={copy.moduleSubtitles.stats}
-        />
 
         {/* Period chips */}
         <div className="flex flex-wrap gap-1.5">

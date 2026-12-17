@@ -19,6 +19,7 @@ import { ConfirmDeleteModal } from "../components/flock/ConfirmDeleteModal";
 import { CoopFormModal, type CoopFormValues } from "../components/flock/CoopFormModal";
 import { GroupFormModal, type GroupFormValues } from "../components/flock/GroupFormModal";
 import { HenFormModal, type HenFormValues } from "../components/flock/HenFormModal";
+import { HenPhotoImage } from "../components/flock/HenPhotoImage";
 import { LossFormModal } from "../components/flock/LossFormModal";
 import { AppHeader } from "../components/ui/AppHeader";
 import { Badge } from "../components/ui/Badge";

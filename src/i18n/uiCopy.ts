@@ -98,6 +98,8 @@ export interface FlockUiCopy {
       >;
       modules: Record<
         | "egg_collection"
+        | "available_eggs"
+        | "weather"
         | "orders_customers"
         | "autoconsumo"
         | "my_hens"
@@ -623,11 +625,11 @@ export const FLOCK_UI_COPY: Record<SupportedLocale, FlockUiCopy> = {
         modes: {
           simple: {
             title: "Sencillo",
-            hint: "Solo lo esencial diario: recogida, pedidos, autoconsumo y tus gallinas.",
+            hint: "Solo lo esencial diario: recogida, tiempo, pedidos, autoconsumo y tus gallinas.",
           },
           full: {
             title: "Completo",
-            hint: "Muestra los 9 módulos disponibles directamente en tu inicio.",
+            hint: "Muestra los 10 módulos disponibles directamente en tu inicio.",
           },
           custom: {
             title: "Personalizado",
@@ -679,6 +681,14 @@ export const FLOCK_UI_COPY: Record<SupportedLocale, FlockUiCopy> = {
           egg_collection: {
             title: "Recogida de huevos",
             description: "Puesta de hoy, última recogida y acceso rápido.",
+          },
+          available_eggs: {
+            title: "Huevos disponibles",
+            description: "Stock disponible en unidades y docenas.",
+          },
+          weather: {
+            title: "Previsión del tiempo",
+            description: "Temperatura actual, lluvia y previsión de los próximos días.",
           },
           orders_customers: {
             title: "Pedidos y clientes",
@@ -1264,11 +1274,11 @@ export const FLOCK_UI_COPY: Record<SupportedLocale, FlockUiCopy> = {
         modes: {
           simple: {
             title: "Simple",
-            hint: "Daily essentials only: egg collection, orders, home use, and your hens.",
+            hint: "Daily essentials only: egg collection, weather, orders, home use, and your hens.",
           },
           full: {
             title: "Full",
-            hint: "Shows all 9 available modules right on your home screen.",
+            hint: "Shows all 10 available modules right on your home screen.",
           },
           custom: {
             title: "Custom",
@@ -1320,6 +1330,14 @@ export const FLOCK_UI_COPY: Record<SupportedLocale, FlockUiCopy> = {
           egg_collection: {
             title: "Egg collection",
             description: "Today's laying, latest log, and quick entry.",
+          },
+          available_eggs: {
+            title: "Available eggs",
+            description: "Current egg stock in units and dozens.",
+          },
+          weather: {
+            title: "Weather forecast",
+            description: "Local conditions, rain probability, and multi-day outlook.",
           },
           orders_customers: {
             title: "Orders & customers",
@@ -1905,11 +1923,11 @@ export const FLOCK_UI_COPY: Record<SupportedLocale, FlockUiCopy> = {
         modes: {
           simple: {
             title: "Simple",
-            hint: "L'essentiel du quotidien : ponte, commandes, autoconsommation et poules.",
+            hint: "L'essentiel du quotidien : ponte, météo, commandes, autoconsommation et poules.",
           },
           full: {
             title: "Complet",
-            hint: "Affiche les 9 modules disponibles sur l'écran d'accueil.",
+            hint: "Affiche les 10 modules disponibles sur l'écran d'accueil.",
           },
           custom: {
             title: "Personnalisé",
@@ -1961,6 +1979,14 @@ export const FLOCK_UI_COPY: Record<SupportedLocale, FlockUiCopy> = {
           egg_collection: {
             title: "Récolte d'œufs",
             description: "Ponte du jour, dernière récolte et saisie rapide.",
+          },
+          available_eggs: {
+            title: "Œufs disponibles",
+            description: "Stock disponible en unités et douzaines.",
+          },
+          weather: {
+            title: "Météo locale",
+            description: "Température actuelle, pluie et prévisions sur plusieurs jours.",
           },
           orders_customers: {
             title: "Commandes et clients",
@@ -2546,11 +2572,11 @@ export const FLOCK_UI_COPY: Record<SupportedLocale, FlockUiCopy> = {
         modes: {
           simple: {
             title: "Modu sinplea",
-            hint: "Eguneroko funtsezkoena: bilketa, eskaerak, etxeko kontsumoa eta oiloak.",
+            hint: "Eguneroko funtsezkoena: bilketa, eguraldia, eskaerak, etxeko kontsumoa eta oiloak.",
           },
           full: {
             title: "Modu osoa",
-            hint: "Eskuragarri dauden 9 moduluak zuzenean hasieran erakusten ditu.",
+            hint: "Eskuragarri dauden 10 moduluak zuzenean hasieran erakusten ditu.",
           },
           custom: {
             title: "Pertsonalizatua",
@@ -2602,6 +2628,14 @@ export const FLOCK_UI_COPY: Record<SupportedLocale, FlockUiCopy> = {
           egg_collection: {
             title: "Arrautza bilketa",
             description: "Gaurko errutea, azken bilketa eta sarrera azkarra.",
+          },
+          available_eggs: {
+            title: "Arrautza erabilgarriak",
+            description: "Eskuragarri dauden arrautzak unitate eta dozenatan.",
+          },
+          weather: {
+            title: "Eguraldi iragarpena",
+            description: "Uneko tenperatura, euria eta datozen egunetako iragarpena.",
           },
           orders_customers: {
             title: "Eskaerak eta bezeroak",
@@ -3187,11 +3221,11 @@ export const FLOCK_UI_COPY: Record<SupportedLocale, FlockUiCopy> = {
         modes: {
           simple: {
             title: "Simples",
-            hint: "Apenas o essencial diário: recolha, pedidos, autoconsumo e galinhas.",
+            hint: "Apenas o essencial diário: recolha, tempo, pedidos, autoconsumo e galinhas.",
           },
           full: {
             title: "Completo",
-            hint: "Mostra todos os 9 módulos disponíveis no ecrã inicial.",
+            hint: "Mostra todos os 10 módulos disponíveis no ecrã inicial.",
           },
           custom: {
             title: "Personalizado",
@@ -3243,6 +3277,14 @@ export const FLOCK_UI_COPY: Record<SupportedLocale, FlockUiCopy> = {
           egg_collection: {
             title: "Recolha de ovos",
             description: "Postura de hoje, última recolha e registo rápido.",
+          },
+          available_eggs: {
+            title: "Ovos disponíveis",
+            description: "Stock disponível em unidades e dúzias.",
+          },
+          weather: {
+            title: "Previsão do tempo",
+            description: "Temperatura atual, chuva e previsão dos próximos dias.",
           },
           orders_customers: {
             title: "Pedidos e clientes",

@@ -4,11 +4,13 @@ import {
   ArrowUp,
   BarChart2,
   Calendar,
+  CloudSun,
   Coins,
   Egg,
   GripVertical,
   Heart,
   Leaf,
+  MapPin,
   RotateCcw,
   ShoppingBag,
   Utensils,
@@ -16,6 +18,7 @@ import {
 import React, { useEffect, useState } from "react";
 import { GoldenEggVector, HenMiniSilhouette } from "../brand/FlockArtwork";
 import { ModalSheet } from "../ui/ModalSheet";
+import { WeatherLocationModal } from "./WeatherLocationModal";
 import {
   getVisibleDashboardModules,
   getVisibleQuickActions,
@@ -38,6 +41,13 @@ import type {
   DashboardModuleId,
   DashboardQuickActionId,
 } from "../../core/models";
+import {
+  DEFAULT_WEATHER_STATE,
+  weatherService,
+  type PersistedWeatherState,
+  type WeatherDisplayMode,
+} from "../../core/weather/weatherService";
+import { getOnboardingAndWeatherCopy } from "../../i18n/onboardingAndWeatherCopy";
 import { useTranslation } from "../../i18n/I18nProvider";
 import { getUiCopy } from "../../i18n/uiCopy";
 import { useFlockTheme } from "../../theme/ThemeProvider";
@@ -59,12 +69,15 @@ export function DashboardCustomizeModal({
   const { locale } = useTranslation();
   const copy = getUiCopy(locale);
   const cust = copy.dashboard.customization;
+  const weatherCopy = getOnboardingAndWeatherCopy(locale).weather;
 
   const [blockedWarning, setBlockedWarning] = useState(false);
   const [draggingId, setDraggingId] = useState<DashboardModuleId | null>(null);
   const [dragOverId, setDragOverId] = useState<DashboardModuleId | null>(null);
   const [draggingQuickId, setDraggingQuickId] = useState<DashboardQuickActionId | null>(null);
   const [dragOverQuickId, setDragOverQuickId] = useState<DashboardQuickActionId | null>(null);
+  const [weatherState, setWeatherState] = useState<PersistedWeatherState>(DEFAULT_WEATHER_STATE);
+  const [weatherLocOpen, setWeatherLocOpen] = useState(false);
 
   const normalized = normalizeDashboardLayout(layout);
   const visibleModules = getVisibleDashboardModules(normalized);
@@ -85,7 +98,14 @@ export function DashboardCustomizeModal({
       setDragOverId(null);
       setDraggingQuickId(null);
       setDragOverQuickId(null);
+      setWeatherLocOpen(false);
+      return;
     }
+    void weatherService.getState().then(setWeatherState).catch(() => {});
+    const unsub = weatherService.subscribe(setWeatherState);
+    return () => {
+      unsub();
+    };
   }, [visible]);
 
   useEffect(() => {
@@ -136,6 +156,7 @@ export function DashboardCustomizeModal({
 
   const handleRestoreDefaults = () => {
     setBlockedWarning(false);
+    void weatherService.setDisplayMode("auto").catch(() => {});
     onChange(resetDashboardLayout());
   };
 
@@ -156,6 +177,10 @@ export function DashboardCustomizeModal({
     switch (id) {
       case "egg_collection":
         return <Egg size={18} color={color} />;
+      case "available_eggs":
+        return <GoldenEggVector size={19} />;
+      case "weather":
+        return <CloudSun size={18} color={color} />;
       case "orders_customers":
         return <ShoppingBag size={18} color={color} />;
       case "autoconsumo":
@@ -529,7 +554,7 @@ export function DashboardCustomizeModal({
                   setDraggingId(null);
                   setDragOverId(null);
                 }}
-                className="rounded-2xl border px-3 py-2.5 flex items-center gap-2.5 transition-all"
+                className="rounded-2xl border px-3 py-2.5 flex flex-col gap-2 transition-all"
                 style={{
                   backgroundColor: isDragTarget
                     ? palette.primarySoft
@@ -540,92 +565,141 @@ export function DashboardCustomizeModal({
                   opacity: isDragging ? 0.55 : isVisible ? 1 : 0.78,
                 }}
               >
-                {/* Drag Handle */}
-                <span
-                  className="cursor-grab active:cursor-grabbing p-1 shrink-0 touch-none"
-                  style={{ color: palette.textMuted }}
-                  aria-hidden="true"
-                >
-                  <GripVertical size={16} />
-                </span>
-
-                {/* Module Icon */}
-                <div
-                  className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-                  style={{
-                    backgroundColor: isVisible ? palette.primarySoft : palette.background,
-                  }}
-                >
-                  {renderModuleIcon(moduleId, isVisible)}
-                </div>
-
-                {/* Title & Description */}
-                <div className="min-w-0 flex-1">
-                  <div
-                    className="text-xs font-extrabold truncate"
-                    style={{ color: palette.text }}
-                  >
-                    {info.title}
-                  </div>
-                  <div
-                    className="text-[11px] leading-snug line-clamp-2"
-                    style={{ color: palette.textMuted }}
-                  >
-                    {info.description}
-                  </div>
-                </div>
-
-                {/* Reorder Arrows (Accessible Mobile Touch Controls) */}
-                <div className="flex items-center gap-1 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => handleMove(moduleId, "up")}
-                    disabled={idx === 0}
-                    aria-label={`${cust.moveUp}: ${info.title}`}
-                    className="min-w-[38px] min-h-[38px] rounded-lg border flex items-center justify-center cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
-                    style={{
-                      backgroundColor: palette.surfaceMuted,
-                      borderColor: palette.border,
-                      color: palette.textSecondary,
-                    }}
-                  >
-                    <ArrowUp size={15} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleMove(moduleId, "down")}
-                    disabled={idx === normalized.order.length - 1}
-                    aria-label={`${cust.moveDown}: ${info.title}`}
-                    className="min-w-[38px] min-h-[38px] rounded-lg border flex items-center justify-center cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
-                    style={{
-                      backgroundColor: palette.surfaceMuted,
-                      borderColor: palette.border,
-                      color: palette.textSecondary,
-                    }}
-                  >
-                    <ArrowDown size={15} />
-                  </button>
-                </div>
-
-                {/* Visibility Switch */}
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={isVisible}
-                  aria-label={info.title}
-                  onClick={() => handleToggleModule(moduleId)}
-                  className="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-150 focus:outline-none"
-                  style={{
-                    backgroundColor: isVisible ? palette.primary : palette.border,
-                  }}
-                >
+                <div className="flex items-center gap-2.5">
+                  {/* Drag Handle */}
                   <span
-                    className="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow transition duration-150"
+                    className="cursor-grab active:cursor-grabbing p-1 shrink-0 touch-none"
+                    style={{ color: palette.textMuted }}
+                    aria-hidden="true"
+                  >
+                    <GripVertical size={16} />
+                  </span>
+
+                  {/* Module Icon */}
+                  <div
+                    className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
                     style={{
-                      transform: isVisible ? "translateX(20px)" : "translateX(0px)",
+                      backgroundColor: isVisible ? palette.primarySoft : palette.background,
                     }}
-                  />
-                </button>
+                  >
+                    {renderModuleIcon(moduleId, isVisible)}
+                  </div>
+
+                  {/* Title & Description */}
+                  <div className="min-w-0 flex-1">
+                    <div
+                      className="text-xs font-extrabold truncate"
+                      style={{ color: palette.text }}
+                    >
+                      {info.title}
+                    </div>
+                    <div
+                      className="text-[11px] leading-snug line-clamp-2"
+                      style={{ color: palette.textMuted }}
+                    >
+                      {info.description}
+                    </div>
+                  </div>
+
+                  {/* Reorder Arrows (Accessible Mobile Touch Controls) */}
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => handleMove(moduleId, "up")}
+                      disabled={idx === 0}
+                      aria-label={`${cust.moveUp}: ${info.title}`}
+                      className="min-w-[38px] min-h-[38px] rounded-lg border flex items-center justify-center cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+                      style={{
+                        backgroundColor: palette.surfaceMuted,
+                        borderColor: palette.border,
+                        color: palette.textSecondary,
+                      }}
+                    >
+                      <ArrowUp size={15} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleMove(moduleId, "down")}
+                      disabled={idx === normalized.order.length - 1}
+                      aria-label={`${cust.moveDown}: ${info.title}`}
+                      className="min-w-[38px] min-h-[38px] rounded-lg border flex items-center justify-center cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+                      style={{
+                        backgroundColor: palette.surfaceMuted,
+                        borderColor: palette.border,
+                        color: palette.textSecondary,
+                      }}
+                    >
+                      <ArrowDown size={15} />
+                    </button>
+                  </div>
+
+                  {/* Visibility Switch */}
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={isVisible}
+                    aria-label={info.title}
+                    onClick={() => handleToggleModule(moduleId)}
+                    className="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-150 focus:outline-none"
+                    style={{
+                      backgroundColor: isVisible ? palette.primary : palette.border,
+                    }}
+                  >
+                    <span
+                      className="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow transition duration-150"
+                      style={{
+                        transform: isVisible ? "translateX(20px)" : "translateX(0px)",
+                      }}
+                    />
+                  </button>
+                </div>
+
+                {/* Weather-specific per-module controls (format + area selector) */}
+                {moduleId === "weather" && isVisible ? (
+                  <div
+                    className="pt-2 border-t flex flex-wrap items-center justify-between gap-2"
+                    style={{ borderColor: palette.border }}
+                  >
+                    <div className="flex items-center gap-1 flex-wrap">
+                      {(["auto", "compact", "expanded"] as WeatherDisplayMode[]).map((modeOption) => {
+                        const selected = weatherState.displayMode === modeOption;
+                        return (
+                          <button
+                            key={modeOption}
+                            type="button"
+                            onClick={() => void weatherService.setDisplayMode(modeOption)}
+                            className="min-h-[32px] px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer transition-colors"
+                            style={{
+                              backgroundColor: selected
+                                ? palette.primary
+                                : palette.surfaceMuted,
+                              borderColor: selected ? palette.primary : palette.border,
+                              color: selected ? palette.onPrimary : palette.textSecondary,
+                            }}
+                          >
+                            {weatherCopy.formatOptions[modeOption]}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setWeatherLocOpen(true)}
+                      className="min-h-[32px] px-2.5 py-1 rounded-lg border text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                      style={{
+                        backgroundColor: palette.primarySoft,
+                        borderColor: palette.crestBorder,
+                        color: palette.primary,
+                      }}
+                    >
+                      <MapPin size={12} />
+                      <span className="truncate max-w-[140px]">
+                        {weatherState.location?.name || weatherCopy.changeLocationCta}
+                      </span>
+                    </button>
+                  </div>
+                ) : null}
               </div>
             );
           })}
@@ -635,6 +709,16 @@ export function DashboardCustomizeModal({
           {cust.hiddenNote}
         </p>
       </div>
+
+      <WeatherLocationModal
+        visible={weatherLocOpen}
+        locale={locale}
+        currentLocation={weatherState.location}
+        onLocationSelected={async () => {
+          await weatherService.getForecastForDashboard(locale, { forceRefresh: true });
+        }}
+        onClose={() => setWeatherLocOpen(false)}
+      />
     </ModalSheet>
   );
 }

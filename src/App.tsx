@@ -20,12 +20,17 @@ import {
   SlidersHorizontal,
   Sprout,
 } from "lucide-react";
+import { App as CapacitorApp } from "@capacitor/app";
+import { LocalNotifications } from "@capacitor/local-notifications";
+import { SplashScreen as CapacitorSplashScreen } from "@capacitor/splash-screen";
+import { StatusBar, Style } from "@capacitor/status-bar";
 import React, { useEffect, useRef, useState } from "react";
 import { HenMiniSilhouette } from "./components/brand/FlockArtwork";
 import { FlockLogoSlot } from "./components/brand/FlockBrandSystem";
 import { SplashScreen } from "./components/brand/SplashScreen";
 import { DashboardCustomizeModal } from "./components/dashboard/DashboardCustomizeModal";
 import { ModulesDrawer } from "./components/navigation/ModulesDrawer";
+import { WelcomeGuideModal } from "./components/onboarding/WelcomeGuideModal";
 import {
   OfflineIndicator,
   PWAInstallBanner,
@@ -43,8 +48,18 @@ import {
 import { rewardedAdService } from "./core/ads/rewardedAdService";
 import { creditsRepository } from "./core/credits/creditsRepository";
 import { normalizeDashboardLayout } from "./core/dashboard/dashboardLayout";
+import { eggRepository, localIsoDateOffset } from "./core/database/eggRepository";
 import type { SupportedLocale } from "./core/models";
 import { RouterProvider, useAppRouter } from "./core/navigation/RouterContext";
+import {
+  syncNativeDailyEggNotifications,
+  syncNativeWeeklyCollectionNotifications,
+} from "./core/notifications/nativeNotificationScheduler";
+import { isTodayProductionHandled } from "./core/notifications/notificationService";
+import {
+  isNativeAndroidRuntime,
+  isNativePlatformRuntime,
+} from "./core/platform/webStorage";
 import { FlockAppProvider, useFlockApp } from "./core/state/FlockAppContext";
 import { I18nProvider, useTranslation } from "./i18n/I18nProvider";
 import { getCollectionCopy } from "./i18n/collectionCopy";
@@ -169,10 +184,19 @@ const SHELL_LABELS: Record<
 function FlockAppShell() {
   const { palette } = useFlockTheme();
   const { locale } = useTranslation();
-  const { route, params, navigate } = useAppRouter();
-  const { settings, updateSettings } = useFlockApp();
+  const { route, params, history, navigate, goBack } = useAppRouter();
+  const {
+    settings,
+    summary,
+    welcomeGuideReplayOpen,
+    closeWelcomeGuideReplay,
+    updateSettings,
+    refreshSummary,
+  } = useFlockApp();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [customizeOpen, setCustomizeOpen] = useState(false);
+  const showFirstLaunchWelcome = !settings.welcomeGuideCompleted;
+  const welcomeGuideVisible = showFirstLaunchWelcome || welcomeGuideReplayOpen;
 
   const labels = SHELL_LABELS[locale] ?? SHELL_LABELS.es;
   const uiCopy = getUiCopy(locale);
@@ -181,10 +205,166 @@ function FlockAppShell() {
   const brandTagline = settings.brandTagline?.trim() || uiCopy.brand.defaultTagline;
   const lastCollectionNotifKeyRef = useRef<string | null>(null);
 
+  const navStateRef = useRef({
+    route,
+    historyLength: history.length,
+    drawerOpen,
+    customizeOpen,
+  });
+  navStateRef.current = {
+    route,
+    historyLength: history.length,
+    drawerOpen,
+    customizeOpen,
+  };
+
   // Initialize Google Mobile Ads SDK once on startup and preload the rewarded video unit
   useEffect(() => {
     void rewardedAdService.initializeAndPreload();
   }, []);
+
+  // Configure native Android StatusBar, Keyboard, Back button, App state & Notification tap routing
+  useEffect(() => {
+    if (!isNativePlatformRuntime()) return;
+
+    let cancelled = false;
+    const handles: { remove: () => Promise<void> }[] = [];
+
+    if (isNativeAndroidRuntime()) {
+      void StatusBar.setOverlaysWebView({ overlay: false }).catch(() => {});
+      void StatusBar.setBackgroundColor({ color: "#1B4D3E" }).catch(() => {});
+      void StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
+    }
+
+    (async () => {
+      try {
+        const backHandle = await CapacitorApp.addListener("backButton", () => {
+          const openModal = document.querySelector('[data-flock-modal="true"]');
+          if (openModal) {
+            window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+            return;
+          }
+          const state = navStateRef.current;
+          if (state.customizeOpen) {
+            setCustomizeOpen(false);
+            return;
+          }
+          if (state.drawerOpen) {
+            setDrawerOpen(false);
+            return;
+          }
+          if (state.historyLength > 1) {
+            goBack();
+            return;
+          }
+          if (state.route !== "/") {
+            navigate("/");
+            return;
+          }
+          void CapacitorApp.minimizeApp();
+        });
+        if (!cancelled) handles.push(backHandle);
+        else void backHandle.remove();
+      } catch {
+        // ignore if App plugin unavailable
+      }
+
+      try {
+        const stateHandle = await CapacitorApp.addListener("appStateChange", ({ isActive }) => {
+          if (isActive) {
+            void refreshSummary();
+            void rewardedAdService.preloadRewardedAd();
+          }
+        });
+        if (!cancelled) handles.push(stateHandle);
+        else void stateHandle.remove();
+      } catch {
+        // ignore
+      }
+
+      try {
+        const notifHandle = await LocalNotifications.addListener(
+          "localNotificationActionPerformed",
+          (action) => {
+            const targetRoute = action.notification?.extra?.route;
+            if (typeof targetRoute === "string" && targetRoute.startsWith("/")) {
+              navigate(targetRoute);
+            }
+          }
+        );
+        if (!cancelled) handles.push(notifHandle);
+        else void notifHandle.remove();
+      } catch {
+        // ignore
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      for (const h of handles) {
+        void h.remove().catch(() => {});
+      }
+    };
+  }, [goBack, navigate, refreshSummary]);
+
+  // Synchronize native Android scheduled local notifications (daily eggs + Mon/Wed/Fri/Sun collection)
+  useEffect(() => {
+    if (!isNativePlatformRuntime()) return;
+    let cancelled = false;
+
+    const syncAllNativeSchedules = async () => {
+      try {
+        const [collections, colState, creditBalance] = await Promise.all([
+          eggRepository.listCollections({ includeDemo: false }),
+          collectionRepository.getState(),
+          creditsRepository.getBalance(),
+        ]);
+        if (cancelled) return;
+        const todayIso = localIsoDateOffset(0);
+        const todayHandled = isTodayProductionHandled(collections, todayIso);
+
+        await Promise.all([
+          syncNativeDailyEggNotifications({
+            config: settings.dailyEggReminder,
+            todayHandled,
+            title: uiCopy.dashboard.dailyReminder.title,
+            body: uiCopy.dashboard.dailyReminder.subtitle,
+          }),
+          syncNativeWeeklyCollectionNotifications({
+            config: settings.collectionReminder,
+            collectionState: colState,
+            creditBalance,
+            title: `FLOCK · ${collectionCopy.weeklyChallenge.title}`,
+            messages: collectionCopy.collectionReminders.messages,
+          }),
+        ]);
+      } catch {
+        // Non-blocking sync
+      }
+    };
+
+    void syncAllNativeSchedules();
+    const unsubCol = collectionRepository.subscribe(() => {
+      void syncAllNativeSchedules();
+    });
+    const unsubCred = creditsRepository.subscribe(() => {
+      void syncAllNativeSchedules();
+    });
+
+    return () => {
+      cancelled = true;
+      unsubCol();
+      unsubCred();
+    };
+  }, [
+    collectionCopy.collectionReminders.messages,
+    collectionCopy.weeklyChallenge.title,
+    settings.collectionReminder,
+    settings.dailyEggReminder,
+    summary,
+    uiCopy.dashboard.dailyReminder.subtitle,
+    uiCopy.dashboard.dailyReminder.title,
+  ]);
 
   // Deduplicated foreground notification check when permission was already granted by user
   useEffect(() => {
@@ -571,12 +751,34 @@ function FlockAppShell() {
         }}
         onClose={() => setCustomizeOpen(false)}
       />
+      <WelcomeGuideModal
+        visible={welcomeGuideVisible}
+        mode={showFirstLaunchWelcome ? "first_launch" : "replay"}
+        onComplete={async () => {
+          if (showFirstLaunchWelcome) {
+            await updateSettings({ welcomeGuideCompleted: true });
+          }
+          closeWelcomeGuideReplay();
+        }}
+        onSkip={async () => {
+          if (showFirstLaunchWelcome) {
+            await updateSettings({ welcomeGuideCompleted: true });
+          }
+          closeWelcomeGuideReplay();
+        }}
+      />
     </div>
   );
 }
 
 function ThemedRoot() {
   const { ready, settings } = useFlockApp();
+
+  useEffect(() => {
+    if (ready && isNativePlatformRuntime()) {
+      void CapacitorSplashScreen.hide().catch(() => {});
+    }
+  }, [ready]);
 
   return (
     <I18nProvider locale={settings.locale}>

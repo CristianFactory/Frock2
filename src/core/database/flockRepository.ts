@@ -1,4 +1,10 @@
-import { AsyncStorage, Platform } from "../platform/webStorage";
+import {
+  deleteStoredHenPhoto,
+  isDataUrlPhoto,
+  persistHenPhoto,
+  type PhotoRuntimeDeps,
+} from "../platform/photoStorage";
+import { AsyncStorage, createRuntimeBackendProxy } from "../platform/webStorage";
 import type {
   BirdSex,
   Coop,
@@ -200,11 +206,13 @@ function computeCoopStats(
 
 export class SqliteFlockRepository implements FlockRepository {
   private driver: DatabaseDriver | null = null;
+  private photoDeps?: PhotoRuntimeDeps;
 
-  constructor(driver?: DatabaseDriver) {
+  constructor(driver?: DatabaseDriver, photoDeps?: PhotoRuntimeDeps) {
     if (driver) {
       this.driver = driver;
     }
+    this.photoDeps = photoDeps;
   }
 
   private async ensureDriver(): Promise<DatabaseDriver> {
@@ -809,13 +817,19 @@ export class SqliteFlockRepository implements FlockRepository {
     }
 
     const now = new Date().toISOString();
+    const henId = generateId("hen");
+    const normalizedPhotoUri =
+      input.photoUri && isDataUrlPhoto(input.photoUri)
+        ? await persistHenPhoto(input.photoUri, henId, this.photoDeps)
+        : input.photoUri ?? null;
+
     const hen: Hen = {
-      id: generateId("hen"),
+      id: henId,
       coopId: input.coopId,
       groupId: input.groupId ?? null,
       name: input.name?.trim() || null,
       ringCode,
-      photoUri: input.photoUri ?? null,
+      photoUri: normalizedPhotoUri,
       breed,
       sex: input.sex,
       hatchDate: input.hatchDate?.trim() || null,
@@ -888,6 +902,13 @@ export class SqliteFlockRepository implements FlockRepository {
       throw new RepositoryValidationError("HEN_DUPLICATE_RING");
     }
 
+    const nextPhotoUri =
+      input.photoUri !== undefined
+        ? input.photoUri && isDataUrlPhoto(input.photoUri)
+          ? await persistHenPhoto(input.photoUri, id, this.photoDeps)
+          : input.photoUri
+        : current.photoUri;
+
     const statusChanged = input.status !== undefined && input.status !== current.status;
     const updated: Hen = {
       ...current,
@@ -895,7 +916,7 @@ export class SqliteFlockRepository implements FlockRepository {
       groupId: input.groupId !== undefined ? input.groupId : current.groupId,
       name: input.name !== undefined ? input.name?.trim() || null : current.name,
       ringCode,
-      photoUri: input.photoUri !== undefined ? input.photoUri : current.photoUri,
+      photoUri: nextPhotoUri,
       breed,
       sex: input.sex ?? current.sex,
       hatchDate:
@@ -949,6 +970,10 @@ export class SqliteFlockRepository implements FlockRepository {
       });
     });
 
+    if (current.photoUri && current.photoUri !== updated.photoUri) {
+      await deleteStoredHenPhoto(current.photoUri, this.photoDeps);
+    }
+
     return updated;
   }
 
@@ -974,6 +999,10 @@ export class SqliteFlockRepository implements FlockRepository {
         summary: current.name ? `${current.name} (${current.ringCode})` : current.ringCode,
       });
     });
+
+    if (current.photoUri) {
+      await deleteStoredHenPhoto(current.photoUri, this.photoDeps);
+    }
   }
 
   async listHistory(options: {
@@ -1618,7 +1647,7 @@ export class KeyValueFlockRepository implements FlockRepository {
   }
 }
 
-export const flockRepository: FlockRepository =
-  Platform.OS === "web"
-    ? new KeyValueFlockRepository()
-    : new SqliteFlockRepository();
+export const flockRepository: FlockRepository = createRuntimeBackendProxy<FlockRepository>(
+  () => new KeyValueFlockRepository(),
+  () => new SqliteFlockRepository()
+);

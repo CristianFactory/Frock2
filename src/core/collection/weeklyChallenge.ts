@@ -5,6 +5,7 @@ import {
   type CollectionReminderConfig,
   type CollectionReminderWeekday,
 } from "../models/settings";
+import { isNativePlatformRuntime } from "../platform/webStorage";
 import { CHICKEN_BREEDS_CATALOG } from "./breedsCatalog";
 import { COLLECTION_CONFIG } from "./collectionConfig";
 import type { CollectionState } from "./collectionRepository";
@@ -60,7 +61,7 @@ export interface NotificationCapabilityStatus {
   permission: "granted" | "denied" | "default" | "unavailable";
   supportsBrowserNotifications: boolean;
   supportsServiceWorker: boolean;
-  supportsBackgroundScheduledPush: false;
+  supportsBackgroundScheduledPush: boolean;
 }
 
 const VALID_WEEKDAYS_SET = new Set<number>(COLLECTION_REMINDER_WEEKDAYS);
@@ -338,6 +339,15 @@ export function markCollectionReminderNotified(
 }
 
 export function getNotificationCapabilityStatus(): NotificationCapabilityStatus {
+  const isNative = isNativePlatformRuntime();
+  if (isNative) {
+    return {
+      permission: "default",
+      supportsBrowserNotifications: true,
+      supportsServiceWorker: false,
+      supportsBackgroundScheduledPush: true,
+    };
+  }
   const supportsServiceWorker =
     typeof navigator !== "undefined" && "serviceWorker" in navigator;
   if (typeof window === "undefined" || typeof Notification === "undefined") {
@@ -358,6 +368,35 @@ export function getNotificationCapabilityStatus(): NotificationCapabilityStatus 
     supportsServiceWorker,
     supportsBackgroundScheduledPush: false,
   };
+}
+
+export async function resolveNotificationCapabilityStatus(): Promise<NotificationCapabilityStatus> {
+  if (isNativePlatformRuntime()) {
+    try {
+      const { LocalNotifications } = await import("@capacitor/local-notifications");
+      const res = await LocalNotifications.checkPermissions();
+      const permission =
+        res.display === "granted"
+          ? "granted"
+          : res.display === "denied"
+            ? "denied"
+            : "default";
+      return {
+        permission,
+        supportsBrowserNotifications: true,
+        supportsServiceWorker: false,
+        supportsBackgroundScheduledPush: true,
+      };
+    } catch {
+      return {
+        permission: "unavailable",
+        supportsBrowserNotifications: false,
+        supportsServiceWorker: false,
+        supportsBackgroundScheduledPush: false,
+      };
+    }
+  }
+  return getNotificationCapabilityStatus();
 }
 
 export async function dispatchLocalCollectionNotification(

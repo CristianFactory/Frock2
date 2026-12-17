@@ -1,4 +1,5 @@
-import { AsyncStorage, Platform } from "../platform/webStorage";
+import { AsyncStorage, createRuntimeBackendProxy } from "../platform/webStorage";
+import type { PhotoRuntimeDeps } from "../platform/photoStorage";
 import { normalizeCollectionReminderConfig } from "../collection/weeklyChallenge";
 import { normalizeDashboardLayout } from "../dashboard/dashboardLayout";
 import {
@@ -15,19 +16,70 @@ import {
   computeEggStockSummary,
   computeProductionMetrics,
   eggRepository,
+  SqliteEggRepository,
+  type EggRepository,
 } from "./eggRepository";
-import { economyRepository } from "./economyRepository";
-import { feedRepository } from "./feedRepository";
-import { flockRepository } from "./flockRepository";
-import { computeHealthAlerts, healthRepository } from "./healthRepository";
+import {
+  economyRepository,
+  SqliteEconomyRepository,
+  type EconomyRepository,
+} from "./economyRepository";
+import {
+  feedRepository,
+  SqliteFeedRepository,
+  type FeedRepository,
+} from "./feedRepository";
+import {
+  flockRepository,
+  SqliteFlockRepository,
+  type FlockRepository,
+  type KeyValueStore,
+} from "./flockRepository";
+import {
+  computeHealthAlerts,
+  healthRepository,
+  SqliteHealthRepository,
+  type HealthRepository,
+} from "./healthRepository";
 import { LATEST_SCHEMA_VERSION, runMigrations } from "./migrations";
 import { ExpoSqliteDriver } from "./sqliteDriver";
+import { runPreferencesToSqliteMigration } from "./sqliteMigration";
 
 const SETTINGS_STORAGE_KEY = "flock:app_settings:v1";
 
 function monthStartIso(): string {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`;
+}
+
+function parseAppSettings(raw: string | null): AppSettings {
+  if (!raw) {
+    return { ...DEFAULT_APP_SETTINGS, schemaVersion: LATEST_SCHEMA_VERSION };
+  }
+  try {
+    const parsed = JSON.parse(raw) as Partial<AppSettings>;
+    return {
+      ...DEFAULT_APP_SETTINGS,
+      ...parsed,
+      eggPricing: {
+        ...DEFAULT_APP_SETTINGS.eggPricing,
+        ...(parsed.eggPricing ?? {}),
+      },
+      dailyEggReminder: {
+        ...DEFAULT_APP_SETTINGS.dailyEggReminder,
+        ...(parsed.dailyEggReminder ?? {}),
+      },
+      collectionReminder: normalizeCollectionReminderConfig(parsed.collectionReminder),
+      dashboardLayout: normalizeDashboardLayout(parsed.dashboardLayout),
+      welcomeGuideCompleted:
+        typeof parsed.welcomeGuideCompleted === "boolean"
+          ? parsed.welcomeGuideCompleted
+          : false,
+      schemaVersion: LATEST_SCHEMA_VERSION,
+    };
+  } catch {
+    return { ...DEFAULT_APP_SETTINGS, schemaVersion: LATEST_SCHEMA_VERSION };
+  }
 }
 
 export interface FlockStorage {
@@ -46,7 +98,24 @@ export function computeTotalBirdsCount(groups: FlockGroup[], hens: Hen[]): numbe
   return groupBirds + ungroupedIndividualHensCount;
 }
 
-async function buildDashboardSummary(settings: AppSettings): Promise<DashboardSummary> {
+interface DashboardRepos {
+  flockRepo: FlockRepository;
+  eggRepo: EggRepository;
+  healthRepo: HealthRepository;
+  feedRepo: FeedRepository;
+  economyRepo: EconomyRepository;
+}
+
+async function buildDashboardSummary(
+  settings: AppSettings,
+  repos: DashboardRepos = {
+    flockRepo: flockRepository,
+    eggRepo: eggRepository,
+    healthRepo: healthRepository,
+    feedRepo: feedRepository,
+    economyRepo: economyRepository,
+  }
+): Promise<DashboardSummary> {
   const [
     realCoops,
     realGroups,
@@ -61,18 +130,18 @@ async function buildDashboardSummary(settings: AppSettings): Promise<DashboardSu
     realOrders,
     realAllExpenses,
   ] = await Promise.all([
-    flockRepository.listCoops(false),
-    flockRepository.listGroups({ includeDemo: false }),
-    flockRepository.listHens({ includeDemo: false }),
-    eggRepository.listCollections({ includeDemo: false }),
-    eggRepository.listMovements(false),
-    healthRepository.listRecords(),
-    healthRepository.listMedicineItems(),
-    feedRepository.listSupplies(),
-    feedRepository.listFeedExpenses(),
-    economyRepository.listSales(),
-    economyRepository.listOrders(),
-    economyRepository.listExpenses(),
+    repos.flockRepo.listCoops(false),
+    repos.flockRepo.listGroups({ includeDemo: false }),
+    repos.flockRepo.listHens({ includeDemo: false }),
+    repos.eggRepo.listCollections({ includeDemo: false }),
+    repos.eggRepo.listMovements(false),
+    repos.healthRepo.listRecords(),
+    repos.healthRepo.listMedicineItems(),
+    repos.feedRepo.listSupplies(),
+    repos.feedRepo.listFeedExpenses(),
+    repos.economyRepo.listSales(),
+    repos.economyRepo.listOrders(),
+    repos.economyRepo.listExpenses(),
   ]);
 
   const hasRealData =
@@ -171,8 +240,21 @@ async function buildDashboardSummary(settings: AppSettings): Promise<DashboardSu
   };
 }
 
-class SqliteFlockStorage implements FlockStorage {
+export class SqliteFlockStorage implements FlockStorage {
   private driver: DatabaseDriver | null = null;
+  private settingsStore: KeyValueStore;
+  private photoDeps?: PhotoRuntimeDeps;
+  private initPromise: Promise<{ schemaVersion: number }> | null = null;
+
+  constructor(options?: {
+    driver?: DatabaseDriver;
+    settingsStore?: KeyValueStore;
+    photoDeps?: PhotoRuntimeDeps;
+  }) {
+    if (options?.driver) this.driver = options.driver;
+    this.settingsStore = options?.settingsStore ?? AsyncStorage;
+    this.photoDeps = options?.photoDeps;
+  }
 
   private async ensureDriver(): Promise<DatabaseDriver> {
     if (!this.driver) {
@@ -182,51 +264,59 @@ class SqliteFlockStorage implements FlockStorage {
   }
 
   async init(): Promise<{ schemaVersion: number }> {
-    const driver = await this.ensureDriver();
-    const version = await runMigrations(driver);
-    return { schemaVersion: version };
+    if (this.initPromise) return this.initPromise;
+
+    this.initPromise = (async () => {
+      await AsyncStorage.ensureReady();
+      const driver = await this.ensureDriver();
+      const schemaVersion = await runMigrations(driver);
+      await runPreferencesToSqliteMigration({
+        driver,
+        store: this.settingsStore,
+        photoDeps: this.photoDeps,
+      });
+      return { schemaVersion };
+    })().finally(() => {
+      this.initPromise = null;
+    });
+
+    return this.initPromise;
   }
 
   async getSettings(): Promise<AppSettings> {
+    // Primary storage on Android for settings/UI preferences is Capacitor Preferences
+    const rawFromPrefs = await this.settingsStore.getItem(SETTINGS_STORAGE_KEY);
+    if (rawFromPrefs) {
+      return parseAppSettings(rawFromPrefs);
+    }
+
+    // One-time fallback if a previous SQLite build saved settings inside app_settings
     const driver = await this.ensureDriver();
-    const row = await driver.getFirstAsync<{ value: string }>(
-      "SELECT value FROM app_settings WHERE key = ?",
-      [SETTINGS_STORAGE_KEY]
-    );
-    if (!row) {
-      return { ...DEFAULT_APP_SETTINGS, schemaVersion: LATEST_SCHEMA_VERSION };
-    }
     try {
-      const parsed = JSON.parse(row.value) as Partial<AppSettings>;
-      return {
-        ...DEFAULT_APP_SETTINGS,
-        ...parsed,
-        eggPricing: {
-          ...DEFAULT_APP_SETTINGS.eggPricing,
-          ...(parsed.eggPricing ?? {}),
-        },
-        dailyEggReminder: {
-          ...DEFAULT_APP_SETTINGS.dailyEggReminder,
-          ...(parsed.dailyEggReminder ?? {}),
-        },
-        collectionReminder: normalizeCollectionReminderConfig(parsed.collectionReminder),
-        dashboardLayout: normalizeDashboardLayout(parsed.dashboardLayout),
-        schemaVersion: LATEST_SCHEMA_VERSION,
-      };
+      const row = await driver.getFirstAsync<{ value: string }>(
+        "SELECT value FROM app_settings WHERE key = ?",
+        [SETTINGS_STORAGE_KEY]
+      );
+      if (row?.value) {
+        await this.settingsStore.setItem(SETTINGS_STORAGE_KEY, row.value);
+        return parseAppSettings(row.value);
+      }
     } catch {
-      return { ...DEFAULT_APP_SETTINGS, schemaVersion: LATEST_SCHEMA_VERSION };
+      // Ignore if app_settings doesn't exist before init()
     }
+
+    return { ...DEFAULT_APP_SETTINGS, schemaVersion: LATEST_SCHEMA_VERSION };
   }
 
   async saveSettings(settings: AppSettings): Promise<void> {
-    const driver = await this.ensureDriver();
-    const now = new Date().toISOString();
-    await driver.runAsync(
-      `INSERT INTO app_settings (key, value, updated_at)
-       VALUES (?, ?, ?)
-       ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
-      [SETTINGS_STORAGE_KEY, JSON.stringify(settings), now]
-    );
+    const normalized: AppSettings = {
+      ...DEFAULT_APP_SETTINGS,
+      ...settings,
+      collectionReminder: normalizeCollectionReminderConfig(settings.collectionReminder),
+      dashboardLayout: normalizeDashboardLayout(settings.dashboardLayout),
+      schemaVersion: LATEST_SCHEMA_VERSION,
+    };
+    await this.settingsStore.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(normalized));
   }
 
   async setDemoDataEnabled(_enabled: boolean): Promise<void> {
@@ -234,44 +324,36 @@ class SqliteFlockStorage implements FlockStorage {
   }
 
   async getDashboardSummary(settings: AppSettings): Promise<DashboardSummary> {
-    return buildDashboardSummary(settings);
+    const driver = await this.ensureDriver();
+    return buildDashboardSummary(settings, {
+      flockRepo: new SqliteFlockRepository(driver, this.photoDeps),
+      eggRepo: new SqliteEggRepository(driver),
+      healthRepo: new SqliteHealthRepository(driver),
+      feedRepo: new SqliteFeedRepository(driver),
+      economyRepo: new SqliteEconomyRepository(driver),
+    });
   }
 }
 
-class WebFlockStorage implements FlockStorage {
+export class WebFlockStorage implements FlockStorage {
+  private store: KeyValueStore;
+
+  constructor(store: KeyValueStore = AsyncStorage) {
+    this.store = store;
+  }
+
   async init(): Promise<{ schemaVersion: number }> {
+    await AsyncStorage.ensureReady();
     return { schemaVersion: LATEST_SCHEMA_VERSION };
   }
 
   async getSettings(): Promise<AppSettings> {
-    const raw = await AsyncStorage.getItem(SETTINGS_STORAGE_KEY);
-    if (!raw) {
-      return { ...DEFAULT_APP_SETTINGS, schemaVersion: LATEST_SCHEMA_VERSION };
-    }
-    try {
-      const parsed = JSON.parse(raw) as Partial<AppSettings>;
-      return {
-        ...DEFAULT_APP_SETTINGS,
-        ...parsed,
-        eggPricing: {
-          ...DEFAULT_APP_SETTINGS.eggPricing,
-          ...(parsed.eggPricing ?? {}),
-        },
-        dailyEggReminder: {
-          ...DEFAULT_APP_SETTINGS.dailyEggReminder,
-          ...(parsed.dailyEggReminder ?? {}),
-        },
-        collectionReminder: normalizeCollectionReminderConfig(parsed.collectionReminder),
-        dashboardLayout: normalizeDashboardLayout(parsed.dashboardLayout),
-        schemaVersion: LATEST_SCHEMA_VERSION,
-      };
-    } catch {
-      return { ...DEFAULT_APP_SETTINGS, schemaVersion: LATEST_SCHEMA_VERSION };
-    }
+    const raw = await this.store.getItem(SETTINGS_STORAGE_KEY);
+    return parseAppSettings(raw);
   }
 
   async saveSettings(settings: AppSettings): Promise<void> {
-    await AsyncStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+    await this.store.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
   }
 
   async setDemoDataEnabled(_enabled: boolean): Promise<void> {
@@ -283,5 +365,7 @@ class WebFlockStorage implements FlockStorage {
   }
 }
 
-export const flockStorage: FlockStorage =
-  Platform.OS === "web" ? new WebFlockStorage() : new SqliteFlockStorage();
+export const flockStorage: FlockStorage = createRuntimeBackendProxy<FlockStorage>(
+  () => new WebFlockStorage(),
+  () => new SqliteFlockStorage()
+);

@@ -19,6 +19,7 @@ import {
 import { FlockEmptyState, FlockNestMotif } from "../brand/FlockBrandSystem";
 import { EggProductionBarChart, type BarDatum } from "../charts/FlockCharts";
 import { Card } from "../ui/Card";
+import { WeatherModuleCard } from "./WeatherModuleCard";
 import type {
   CurrencyCode,
   DashboardCardSize,
@@ -40,10 +41,12 @@ import {
   computeCalendarWeekProduction,
   computeProductionMetrics,
 } from "../../core/database/eggRepository";
+import { formatAvailableEggsBreakdown } from "../../core/utils/eggFormatting";
 import { formatCents, formatDateShort } from "../../core/utils/formatting";
 import type { TranslationDictionary } from "../../i18n/types";
 import type { FlockUiCopy } from "../../i18n/uiCopy";
 import type { FlockPalette } from "../../theme/tokens";
+import { AvailableEggsBanner } from "../eggs/AvailableEggsBanner";
 
 export interface OrderSnapshot {
   todayCount: number;
@@ -128,6 +131,7 @@ function WeeklyEggChartModuleCard({
         value: d.total,
         isZeroConfirmed: d.status === "zero_confirmed",
         isFuture: d.isFuture,
+        isToday: d.isToday,
       })),
     [weekSummary.days, locale]
   );
@@ -422,6 +426,89 @@ export function DashboardModuleCard(props: DashboardModuleRenderProps) {
           </button>
         </div>
       </Card>
+    );
+  }
+
+  if (moduleId === "available_eggs") {
+    const info = formatAvailableEggsBreakdown(availableEggs, locale);
+
+    if (isCompact) {
+      return (
+        <AvailableEggsBanner
+          availableEggs={availableEggs}
+          locale={locale}
+          compact
+          onPress={() => navigate("/eggs?segment=stock")}
+        />
+      );
+    }
+
+    return (
+      <Card className="p-4 flex flex-col justify-between gap-3 h-full">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <div
+              className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
+              style={{ backgroundColor: palette.accentSoft }}
+            >
+              <GoldenEggVector size={20} />
+            </div>
+            <span className="text-sm font-extrabold tracking-tight truncate" style={{ color: palette.text }}>
+              {info.bannerTitle}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => navigate("/eggs?segment=stock")}
+            className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer shrink-0"
+            style={{ color: palette.primaryMid }}
+          >
+            <span>{t.eggs.segments.stock}</span>
+            <ChevronRight size={14} />
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => navigate("/eggs?segment=stock")}
+          className="grid grid-cols-2 gap-2.5 text-left w-full cursor-pointer active:scale-[0.99] transition-transform"
+        >
+          <div
+            className="rounded-xl p-3 border"
+            style={{ backgroundColor: palette.surfaceMuted, borderColor: palette.border }}
+          >
+            <div className="text-[11px] font-semibold truncate" style={{ color: palette.textMuted }}>
+              {t.eggs.stock.available}
+            </div>
+            <div className="text-xl font-extrabold tabular-nums mt-0.5" style={{ color: palette.text }}>
+              {info.unitsLabel}
+            </div>
+          </div>
+
+          <div
+            className="rounded-xl p-3 border"
+            style={{ backgroundColor: palette.accentSoft, borderColor: palette.border }}
+          >
+            <div className="text-[11px] font-semibold truncate" style={{ color: palette.primaryMid }}>
+              {copy.economy.ordersView.summaryDozens}
+            </div>
+            <div className="text-sm font-extrabold tabular-nums mt-1 leading-snug" style={{ color: palette.primary }}>
+              {info.dozensLabel}
+            </div>
+          </div>
+        </button>
+      </Card>
+    );
+  }
+
+  if (moduleId === "weather") {
+    return (
+      <WeatherModuleCard
+        cardSize={cardSize}
+        palette={palette}
+        locale={locale}
+      />
     );
   }
 

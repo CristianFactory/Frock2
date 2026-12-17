@@ -54,14 +54,26 @@ export function ConsecutiveDaySelector({
 
   // Center the active day inside the horizontal scroller
   useEffect(() => {
-    const activeBtn = itemRefs.current[selectedDate];
-    if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
-      activeBtn.scrollIntoView({
-        behavior: "smooth",
-        inline: "center",
-        block: "nearest",
-      });
-    }
+    const centerSelected = () => {
+      const activeBtn = itemRefs.current[selectedDate];
+      if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+        activeBtn.scrollIntoView({
+          behavior: "smooth",
+          inline: "center",
+          block: "nearest",
+        });
+      }
+    };
+    const rafId =
+      typeof requestAnimationFrame === "function"
+        ? requestAnimationFrame(centerSelected)
+        : null;
+    centerSelected();
+    return () => {
+      if (rafId !== null && typeof cancelAnimationFrame === "function") {
+        cancelAnimationFrame(rafId);
+      }
+    };
   }, [selectedDate, viewYear, viewMonth]);
 
   const summaryMap = useMemo(

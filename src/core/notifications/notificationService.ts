@@ -15,10 +15,19 @@ import type {
   Sale,
 } from "../models";
 import { getBuyerUsualEggCount } from "../database/economyRepository";
+import { isNativePlatformRuntime } from "../platform/webStorage";
+import {
+  cancelNativeManualReminder,
+  requestNativeNotificationPermission,
+  scheduleNativeManualReminder,
+} from "./nativeNotificationScheduler";
 
 export async function requestLocalNotificationPermissions(): Promise<
   "granted" | "denied" | "unavailable"
 > {
+  if (isNativePlatformRuntime()) {
+    return requestNativeNotificationPermission();
+  }
   if (typeof window === "undefined" || typeof Notification === "undefined") {
     return "unavailable";
   }
@@ -33,9 +42,11 @@ export async function requestLocalNotificationPermissions(): Promise<
 }
 
 export async function cancelScheduledNotification(
-  _notificationId?: string | null
+  notificationId?: string | null
 ): Promise<void> {
-  // Browser handles reminders visually in-app; no native alarm handle to cancel.
+  if (isNativePlatformRuntime()) {
+    await cancelNativeManualReminder(notificationId);
+  }
 }
 
 export async function scheduleReminderNotification(
@@ -43,6 +54,9 @@ export async function scheduleReminderNotification(
 ): Promise<string | null> {
   if (reminder.isCompleted || reminder.isCancelled) {
     return null;
+  }
+  if (isNativePlatformRuntime()) {
+    return scheduleNativeManualReminder(reminder);
   }
   return null;
 }

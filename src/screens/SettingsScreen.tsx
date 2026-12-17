@@ -1,10 +1,12 @@
 import {
   Bell,
+  BookOpen,
   Check,
   Database,
   Download,
   FileSpreadsheet,
   Plus,
+  ShieldCheck,
   SlidersHorizontal,
   Upload,
   X,
@@ -13,7 +15,6 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   FlockBrandDivider,
   FlockLogoSlot,
-  FlockModuleBanner,
   FlockNestMotif,
 } from "../components/brand/FlockBrandSystem";
 import { DashboardCustomizeModal } from "../components/dashboard/DashboardCustomizeModal";
@@ -37,6 +38,7 @@ import {
   type FlockBackupPayload,
   type LastBackupMeta,
 } from "../core/backup/backupService";
+import { rewardedAdService } from "../core/ads/rewardedAdService";
 import type {
   CurrencyCode,
   DateFormatPreference,
@@ -50,6 +52,7 @@ import { useFlockApp } from "../core/state/FlockAppContext";
 import { formatDateShort } from "../core/utils/formatting";
 import { SUPPORTED_LANGUAGES, useTranslation } from "../i18n/I18nProvider";
 import { getCollectionCopy } from "../i18n/collectionCopy";
+import { getOnboardingAndWeatherCopy } from "../i18n/onboardingAndWeatherCopy";
 import { getUiCopy } from "../i18n/uiCopy";
 import { useFlockTheme } from "../theme/ThemeProvider";
 
@@ -59,7 +62,14 @@ export function SettingsScreen() {
   const { t, locale } = useTranslation();
   const copy = getUiCopy(locale);
   const collectionCopy = getCollectionCopy(locale);
-  const { settings, updateSettings, setDemoDataEnabled, refreshSummary } = useFlockApp();
+  const welcomeCopy = getOnboardingAndWeatherCopy(locale).welcome;
+  const {
+    settings,
+    updateSettings,
+    setDemoDataEnabled,
+    refreshSummary,
+    openWelcomeGuideReplay,
+  } = useFlockApp();
 
   const backupSectionRef = useRef<HTMLDivElement>(null);
 
@@ -82,9 +92,24 @@ export function SettingsScreen() {
   const [pendingRestorePayload, setPendingRestorePayload] =
     useState<FlockBackupPayload | null>(null);
   const [customizeOpen, setCustomizeOpen] = useState(false);
+  const [privacyOptionsRequired, setPrivacyOptionsRequired] = useState<boolean>(() =>
+    rewardedAdService.isPrivacyOptionsRequired()
+  );
+  const [privacyOpening, setPrivacyOpening] = useState(false);
 
   useEffect(() => {
     backupAdapter.getLastBackupMeta().then(setLastBackup).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    setPrivacyOptionsRequired(rewardedAdService.isPrivacyOptionsRequired());
+    const unsubscribe = rewardedAdService.subscribeConsent((info) => {
+      setPrivacyOptionsRequired(info?.privacyOptionsRequirementStatus === "REQUIRED");
+    });
+    if (!rewardedAdService.getConsentSummary()) {
+      void rewardedAdService.ensureConsentGathered();
+    }
+    return unsubscribe;
   }, []);
 
   useEffect(() => {
@@ -268,10 +293,6 @@ export function SettingsScreen() {
       />
 
       <ScreenContainer>
-        <FlockModuleBanner
-          title={t.settings.title}
-          subtitle={copy.moduleSubtitles.settings}
-        />
 
         {/* Farm & Brand Identity */}
         <div className="flex flex-col gap-2">
@@ -479,6 +500,32 @@ export function SettingsScreen() {
                     <div className="text-[11px] truncate" style={{ color: palette.textMuted }}>
                       {copy.dashboard.customization.modes[settings.dashboardLayout.mode].title} ·{" "}
                       {copy.dashboard.customization.cardSizes[settings.dashboardLayout.cardSize].title}
+                    </div>
+                  </div>
+                </div>
+                <span className="text-xs font-extrabold shrink-0" style={{ color: palette.primary }}>
+                  →
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={openWelcomeGuideReplay}
+                data-testid="settings-open-welcome-guide"
+                className="min-h-[44px] w-full rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-2 text-left cursor-pointer"
+                style={{
+                  backgroundColor: palette.surfaceMuted,
+                  borderColor: palette.border,
+                }}
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <BookOpen size={16} color={palette.primary} className="shrink-0" />
+                  <div className="min-w-0">
+                    <div className="text-xs font-extrabold truncate" style={{ color: palette.text }}>
+                      {welcomeCopy.settingsOpenButton}
+                    </div>
+                    <div className="text-[11px] truncate" style={{ color: palette.textMuted }}>
+                      {welcomeCopy.settingsCardSubtitle}
                     </div>
                   </div>
                 </div>
@@ -859,6 +906,38 @@ export function SettingsScreen() {
             <div className="pt-2">
               <PWAInstallButton />
             </div>
+            {privacyOptionsRequired ? (
+              <div className="pt-2 mt-2 border-t" style={{ borderColor: palette.border }}>
+                <div className="text-xs font-bold mb-1" style={{ color: palette.text }}>
+                  {collectionCopy.creditsModal.privacyOptionsTitle}
+                </div>
+                <p className="text-[11px] mb-2" style={{ color: palette.textMuted }}>
+                  {collectionCopy.creditsModal.privacyOptionsSubtitle}
+                </p>
+                <button
+                  type="button"
+                  disabled={privacyOpening}
+                  onClick={async () => {
+                    if (privacyOpening) return;
+                    setPrivacyOpening(true);
+                    try {
+                      await rewardedAdService.openPrivacyOptionsForm();
+                    } finally {
+                      setPrivacyOpening(false);
+                    }
+                  }}
+                  className="min-h-[40px] px-3.5 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                  style={{
+                    backgroundColor: palette.surface,
+                    borderColor: palette.border,
+                    color: palette.primary,
+                  }}
+                >
+                  <ShieldCheck size={14} />
+                  <span>{collectionCopy.creditsModal.privacyOptionsCta}</span>
+                </button>
+              </div>
+            ) : null}
           </Card>
         </div>
 

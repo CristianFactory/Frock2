@@ -3,7 +3,6 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   FlockBrandDivider,
   FlockEmptyState,
-  FlockModuleBanner,
 } from "../components/brand/FlockBrandSystem";
 import { DailyReminderSettingsCard } from "../components/eggs/DailyReminderSettingsCard";
 import { ReminderFormModal, type ReminderFormValues } from "../components/reminders/ReminderFormModal";
@@ -183,10 +182,6 @@ export function RemindersScreen() {
       />
 
       <ScreenContainer>
-        <FlockModuleBanner
-          title={t.reminders.title}
-          subtitle={copy.moduleSubtitles.reminders}
-        />
 
         {/* Permission button */}
         <div className="flex items-center justify-between gap-3 flex-wrap">

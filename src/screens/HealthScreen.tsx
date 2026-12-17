@@ -11,7 +11,6 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   FlockBrandDivider,
   FlockEmptyState,
-  FlockModuleBanner,
 } from "../components/brand/FlockBrandSystem";
 import { ConfirmDeleteModal } from "../components/flock/ConfirmDeleteModal";
 import { HealthRecordFormModal, type HealthFormValues } from "../components/health/HealthRecordFormModal";
@@ -337,10 +336,6 @@ export function HealthScreen() {
       />
 
       <ScreenContainer>
-        <FlockModuleBanner
-          title={t.health.title}
-          subtitle={copy.moduleSubtitles.health}
-        />
 
         {/* Segments */}
         <SegmentedControl

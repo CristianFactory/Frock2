@@ -1,4 +1,4 @@
-import { AsyncStorage, Platform } from "../platform/webStorage";
+import { AsyncStorage, createRuntimeBackendProxy } from "../platform/webStorage";
 import type {
   Coop,
   EggCollection,
@@ -1618,5 +1618,7 @@ export class KeyValueEggRepository implements EggRepository {
   }
 }
 
-export const eggRepository: EggRepository =
-  Platform.OS === "web" ? new KeyValueEggRepository() : new SqliteEggRepository();
+export const eggRepository: EggRepository = createRuntimeBackendProxy<EggRepository>(
+  () => new KeyValueEggRepository(),
+  () => new SqliteEggRepository()
+);

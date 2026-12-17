@@ -4,12 +4,13 @@ import { HenMiniSilhouette } from "../components/brand/FlockArtwork";
 import {
   FlockBrandDivider,
   FlockEmptyState,
-  FlockModuleBanner,
 } from "../components/brand/FlockBrandSystem";
+import { FlockMenuBanner } from "../components/brand/FlockMenuBanner";
 import { ConfirmDeleteModal } from "../components/flock/ConfirmDeleteModal";
 import { CoopFormModal, type CoopFormValues } from "../components/flock/CoopFormModal";
 import { GroupFormModal, type GroupFormValues } from "../components/flock/GroupFormModal";
 import { HenFormModal, type HenFormValues } from "../components/flock/HenFormModal";
+import { HenPhotoImage } from "../components/flock/HenPhotoImage";
 import { AppHeader } from "../components/ui/AppHeader";
 import { Card } from "../components/ui/Card";
 import { ModalSheet } from "../components/ui/ModalSheet";
@@ -244,12 +245,11 @@ export function CoopsScreen() {
     return h.breed;
   };
 
-  const headerTitle =
-    segment === "coops"
-      ? t.flock.coopsSegment
-      : segment === "groups"
-        ? t.flock.groupsSegment
-        : t.flock.hensSegment;
+  const headerTitle = t.flock.hensSegment;
+  const totalBirdsCount = useMemo(
+    () => coopStats.reduce((sum, item) => sum + item.effectiveBirdCount, 0),
+    [coopStats]
+  );
 
   const handlePlusAction = () => {
     setFormError(null);
@@ -278,10 +278,70 @@ export function CoopsScreen() {
       />
 
       <ScreenContainer>
-        <FlockModuleBanner
-          title={headerTitle}
-          subtitle={copy.moduleSubtitles.hens}
-        />
+        <FlockMenuBanner variant="gallinas" locale={locale} />
+
+        {/* Live Flock Census Strip */}
+        <div className="grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            onClick={() => setSegment("groups")}
+            className="rounded-2xl border px-3 py-2.5 text-left cursor-pointer transition-colors"
+            style={{
+              backgroundColor: segment === "groups" ? palette.primarySoft : palette.surface,
+              borderColor: segment === "groups" ? palette.primary : palette.border,
+            }}
+          >
+            <div
+              className="text-lg font-extrabold leading-tight tabular-nums"
+              style={{ color: palette.primary }}
+            >
+              {groups.length}
+            </div>
+            <div className="text-[11px] font-bold truncate" style={{ color: palette.textSecondary }}>
+              {t.flock.groupsSegment}
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setSegment("coops")}
+            className="rounded-2xl border px-3 py-2.5 text-left cursor-pointer transition-colors"
+            style={{
+              backgroundColor: segment === "coops" ? palette.primarySoft : palette.surface,
+              borderColor: segment === "coops" ? palette.primary : palette.border,
+            }}
+          >
+            <div
+              className="text-lg font-extrabold leading-tight tabular-nums"
+              style={{ color: palette.primary }}
+            >
+              {coopStats.length}
+            </div>
+            <div className="text-[11px] font-bold truncate" style={{ color: palette.textSecondary }}>
+              {t.flock.coopsSegment}
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setSegment("hens")}
+            className="rounded-2xl border px-3 py-2.5 text-left cursor-pointer transition-colors"
+            style={{
+              backgroundColor: segment === "hens" ? palette.primarySoft : palette.surface,
+              borderColor: segment === "hens" ? palette.primary : palette.border,
+            }}
+          >
+            <div
+              className="text-lg font-extrabold leading-tight tabular-nums"
+              style={{ color: palette.primary }}
+            >
+              {totalBirdsCount}
+            </div>
+            <div className="text-[11px] font-bold truncate" style={{ color: palette.textSecondary }}>
+              {t.flock.coopBirdsCount}
+            </div>
+          </button>
+        </div>
 
         {/* Primary Add Hens CTA */}
         <button

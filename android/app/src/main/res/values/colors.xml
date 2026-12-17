@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#1B4D3E</color>
+    <color name="colorPrimaryDark">#143B2F</color>
+    <color name="colorAccent">#42B883</color>
+    <color name="flockBackground">#FAF8F4</color>
+</resources>

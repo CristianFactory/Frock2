@@ -50,12 +50,12 @@ describe("FLOCK Modular & Customizable Dashboard", () => {
   it("1. Switches cleanly between simple, full, and custom modes", () => {
     const simpleVisible = getVisibleDashboardModules(DEFAULT_DASHBOARD_LAYOUT);
     assert.deepEqual(simpleVisible, [...SIMPLE_DASHBOARD_MODULES]);
-    assert.equal(simpleVisible.length, 4);
+    assert.equal(simpleVisible.length, 6);
 
     const fullLayout = setDashboardMode(DEFAULT_DASHBOARD_LAYOUT, "full");
     const fullVisible = getVisibleDashboardModules(fullLayout);
     assert.deepEqual(fullVisible, [...ALL_DASHBOARD_MODULES]);
-    assert.equal(fullVisible.length, 9);
+    assert.equal(fullVisible.length, 11);
 
     const customLayout = setDashboardMode(
       { ...fullLayout, enabledModules: ["economy", "stats"] },
@@ -72,8 +72,10 @@ describe("FLOCK Modular & Customizable Dashboard", () => {
     assert.equal(step1.config.mode, "custom");
     assert.deepEqual(getVisibleDashboardModules(step1.config), [
       "egg_collection",
+      "weather",
       "orders_customers",
       "autoconsumo",
+      "available_eggs",
     ]);
 
     // Enable health & stats
@@ -85,7 +87,14 @@ describe("FLOCK Modular & Customizable Dashboard", () => {
 
     // Disable down to 1 module, then verify disabling the very last module is blocked
     let current = step3.config;
-    for (const mod of ["orders_customers", "autoconsumo", "health", "stats"] as const) {
+    for (const mod of [
+      "available_eggs",
+      "weather",
+      "orders_customers",
+      "autoconsumo",
+      "health",
+      "stats",
+    ] as const) {
       const next = toggleDashboardModule(current, mod);
       assert.equal(next.blockedLastModule, false);
       current = next.config;
@@ -148,10 +157,10 @@ describe("FLOCK Modular & Customizable Dashboard", () => {
   });
 
   it("5. Reorders module cards cleanly via up/down and drag-and-drop without losing items", () => {
-    // Move egg_collection down below orders_customers
+    // Move egg_collection down below weather
     const movedDown = moveDashboardModule(DEFAULT_DASHBOARD_LAYOUT, "egg_collection", "down");
     assert.deepEqual(getVisibleDashboardModules(movedDown).slice(0, 2), [
-      "orders_customers",
+      "weather",
       "egg_collection",
     ]);
 
@@ -159,7 +168,7 @@ describe("FLOCK Modular & Customizable Dashboard", () => {
     const draggedTop = reorderDashboardModule(
       setDashboardMode(movedDown, "full"),
       "reminders",
-      "orders_customers"
+      "weather"
     );
     const visible = getVisibleDashboardModules(draggedTop);
     assert.equal(visible[0], "reminders");
@@ -269,11 +278,13 @@ describe("FLOCK Modular & Customizable Dashboard", () => {
       agreedTotalCents: 180,
     });
 
-    // Hide orders_customers, autoconsumo, my_hens AND hide all 3 quick shortcuts
+    // Hide weather, orders_customers, autoconsumo, my_hens, available_eggs AND hide all 3 quick shortcuts
     let layout = setDashboardMode(DEFAULT_DASHBOARD_LAYOUT, "custom");
+    layout = toggleDashboardModule(layout, "weather").config;
     layout = toggleDashboardModule(layout, "orders_customers").config;
     layout = toggleDashboardModule(layout, "autoconsumo").config;
     layout = toggleDashboardModule(layout, "my_hens").config;
+    layout = toggleDashboardModule(layout, "available_eggs").config;
     layout = toggleQuickAction(layout, "register_eggs");
     layout = toggleQuickAction(layout, "new_order");
     layout = toggleQuickAction(layout, "register_autoconsumo");

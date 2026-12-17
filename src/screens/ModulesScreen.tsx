@@ -20,10 +20,9 @@ import React from "react";
 import { HenMiniSilhouette } from "../components/brand/FlockArtwork";
 import {
   FlockBrandDivider,
-  FlockLogoSlot,
-  FlockModuleBanner,
   FlockNestMotif,
 } from "../components/brand/FlockBrandSystem";
+import { FlockMenuBanner } from "../components/brand/FlockMenuBanner";
 import { AppHeader } from "../components/ui/AppHeader";
 import { Card } from "../components/ui/Card";
 import { ScreenContainer } from "../components/ui/ScreenContainer";
@@ -150,11 +149,7 @@ export function ModulesScreen({ onOpenCustomize }: ModulesScreenProps) {
       <AppHeader title={t.modules.title} leftAction="back" />
 
       <ScreenContainer>
-        <FlockModuleBanner
-          title={t.modules.title}
-          subtitle={copy.moduleSubtitles.modules}
-          rightSlot={<FlockLogoSlot size={42} />}
-        />
+        <FlockMenuBanner variant="modulos" locale={locale} />
 
         {/* Clean Module List matching Reference Drawer / Modules Screen */}
         <Card className="p-0 overflow-hidden">

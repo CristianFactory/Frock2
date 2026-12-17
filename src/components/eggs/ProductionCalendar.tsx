@@ -1,14 +1,16 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import {
   buildConsecutiveMonthDays,
   formatMonthYearTitle,
+  parseIsoDateParts,
 } from "../../core/database/calendarDays";
 import {
   computeProductionDaySummaryMap,
   localIsoDateOffset,
 } from "../../core/database/eggRepository";
 import type { EggCollection, ProductionDayStatus, SupportedLocale } from "../../core/models";
+import { formatAvailableEggsBreakdown } from "../../core/utils/eggFormatting";
 import { getUiCopy } from "../../i18n/uiCopy";
 import { useFlockTheme } from "../../theme/ThemeProvider";
 
@@ -16,24 +18,30 @@ interface ProductionCalendarProps {
   year: number;
   monthIndex: number;
   selectedDate: string;
+  todayIso?: string;
   collections: EggCollection[];
   locale: SupportedLocale;
   onSelectDate: (isoDate: string) => void;
   onChangeMonth: (delta: number) => void;
+  onGoToday?: () => void;
 }
 
 export function ProductionCalendar({
   year,
   monthIndex,
   selectedDate,
+  todayIso: todayIsoProp,
   collections,
   locale,
   onSelectDate,
   onChangeMonth,
+  onGoToday,
 }: ProductionCalendarProps) {
   const { palette } = useFlockTheme();
   const copy = getUiCopy(locale);
-  const todayIso = localIsoDateOffset(0);
+  const todayIso = todayIsoProp ?? localIsoDateOffset(0);
+  const labels = useMemo(() => formatAvailableEggsBreakdown(0, locale), [locale]);
+  const todayBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const summaryMap = useMemo(
     () => computeProductionDaySummaryMap(collections),
@@ -44,6 +52,31 @@ export function ProductionCalendar({
     () => formatMonthYearTitle(year, monthIndex, locale),
     [year, monthIndex, locale]
   );
+
+  const todayParts = useMemo(() => parseIsoDateParts(todayIso), [todayIso]);
+  const isCurrentMonth = Boolean(
+    todayParts && todayParts.year === year && todayParts.monthIndex === monthIndex
+  );
+  const showGoToday = Boolean(onGoToday && (!isCurrentMonth || selectedDate !== todayIso));
+
+  useEffect(() => {
+    if (!isCurrentMonth) return;
+    const scrollTodayIntoView = () => {
+      const btn = todayBtnRef.current;
+      if (btn && typeof btn.scrollIntoView === "function") {
+        btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+      }
+    };
+    const rafId =
+      typeof requestAnimationFrame === "function"
+        ? requestAnimationFrame(scrollTodayIntoView)
+        : null;
+    return () => {
+      if (rafId !== null && typeof cancelAnimationFrame === "function") {
+        cancelAnimationFrame(rafId);
+      }
+    };
+  }, [isCurrentMonth, year, monthIndex, todayIso]);
 
   const cells = useMemo(() => {
     const firstDay = new Date(year, monthIndex, 1);
@@ -62,6 +95,7 @@ export function ProductionCalendar({
       total: number;
       status: ProductionDayStatus;
       isFuture: boolean;
+      isToday: boolean;
     })[] = [];
     for (let i = 0; i < offset; i++) {
       result.push(null);
@@ -75,6 +109,7 @@ export function ProductionCalendar({
         total: info?.totalEggs ?? 0,
         status: info?.status ?? "unlogged",
         isFuture: d.isFuture,
+        isToday: d.isToday,
       });
     }
     return result;
@@ -84,22 +119,40 @@ export function ProductionCalendar({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => onChangeMonth(-1)}
-          className="p-2 rounded-xl border cursor-pointer"
+          className="p-2 rounded-xl border cursor-pointer shrink-0"
           style={{ backgroundColor: palette.surfaceMuted, borderColor: palette.border }}
         >
           <ChevronLeft size={16} color={palette.text} />
         </button>
-        <span className="text-sm font-bold capitalize" style={{ color: palette.text }}>
-          {monthTitle}
-        </span>
+
+        <div className="flex items-center justify-center gap-2 min-w-0">
+          <span className="text-sm font-bold capitalize truncate" style={{ color: palette.text }}>
+            {monthTitle}
+          </span>
+          {showGoToday ? (
+            <button
+              type="button"
+              onClick={onGoToday}
+              className="px-2.5 py-1 rounded-lg border text-[11px] font-extrabold cursor-pointer shrink-0"
+              style={{
+                backgroundColor: palette.primarySoft,
+                borderColor: palette.primaryMid,
+                color: palette.primary,
+              }}
+            >
+              {labels.goTodayLabel}
+            </button>
+          ) : null}
+        </div>
+
         <button
           type="button"
           onClick={() => onChangeMonth(1)}
-          className="p-2 rounded-xl border cursor-pointer"
+          className="p-2 rounded-xl border cursor-pointer shrink-0"
           style={{ backgroundColor: palette.surfaceMuted, borderColor: palette.border }}
         >
           <ChevronRight size={16} color={palette.text} />
@@ -127,10 +180,12 @@ export function ProductionCalendar({
           return (
             <button
               key={cell.iso}
+              ref={cell.isToday ? todayBtnRef : undefined}
               type="button"
-              aria-label={cell.fullLabel}
+              aria-label={cell.isToday ? `${cell.fullLabel} (${labels.todayLabel})` : cell.fullLabel}
+              aria-current={cell.isToday ? "date" : undefined}
               onClick={() => onSelectDate(cell.iso)}
-              className={`h-12 rounded-xl border flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors ${
+              className={`relative h-12 rounded-xl border flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors ${
                 isZeroConfirmed && !selected ? "border-dashed" : ""
               }`}
               style={{
@@ -143,15 +198,35 @@ export function ProductionCalendar({
                       : palette.surface,
                 borderColor: selected
                   ? palette.primary
-                  : isZeroConfirmed
-                    ? palette.warning
-                    : palette.border,
+                  : cell.isToday
+                    ? palette.primaryMid
+                    : isZeroConfirmed
+                      ? palette.warning
+                      : palette.border,
+                boxShadow:
+                  cell.isToday && !selected
+                    ? `0 0 0 1.5px ${palette.primaryMid} inset`
+                    : undefined,
                 opacity: cell.isFuture && !selected ? 0.5 : 1,
               }}
             >
+              {cell.isToday ? (
+                <span
+                  className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full"
+                  style={{
+                    backgroundColor: selected ? palette.onPrimary : palette.primary,
+                  }}
+                />
+              ) : null}
               <span
                 className="text-xs font-bold leading-none"
-                style={{ color: selected ? palette.onPrimary : palette.text }}
+                style={{
+                  color: selected
+                    ? palette.onPrimary
+                    : cell.isToday
+                      ? palette.primary
+                      : palette.text,
+                }}
               >
                 {cell.day}
               </span>

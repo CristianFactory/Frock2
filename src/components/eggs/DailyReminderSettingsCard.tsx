@@ -1,5 +1,8 @@
 import { Bell } from "lucide-react";
 import React from "react";
+import { checkNativeNotificationPermission } from "../../core/notifications/nativeNotificationScheduler";
+import { requestLocalNotificationPermissions } from "../../core/notifications/notificationService";
+import { isNativePlatformRuntime } from "../../core/platform/webStorage";
 import { useFlockApp } from "../../core/state/FlockAppContext";
 import { useTranslation } from "../../i18n/I18nProvider";
 import { getUiCopy } from "../../i18n/uiCopy";
@@ -16,6 +19,21 @@ export function DailyReminderSettingsCard() {
 
   const cfg = settings.dailyEggReminder;
   const activeWeekdays = cfg.weekdays?.length ? cfg.weekdays : [0, 1, 2, 3, 4, 5, 6];
+
+  const handleToggleEnabled = async (enabled: boolean) => {
+    await updateSettings({
+      dailyEggReminder: {
+        ...cfg,
+        enabled,
+      },
+    });
+    if (enabled && isNativePlatformRuntime()) {
+      const currentPerm = await checkNativeNotificationPermission();
+      if (currentPerm === "default") {
+        await requestLocalNotificationPermissions();
+      }
+    }
+  };
 
   const toggleDay = (day: number) => {
     const exists = activeWeekdays.includes(day);
@@ -54,14 +72,9 @@ export function DailyReminderSettingsCard() {
           <input
             type="checkbox"
             checked={cfg.enabled}
-            onChange={(e) =>
-              updateSettings({
-                dailyEggReminder: {
-                  ...cfg,
-                  enabled: e.target.checked,
-                },
-              })
-            }
+            onChange={(e) => {
+              void handleToggleEnabled(e.target.checked);
+            }}
             className="w-5 h-5 shrink-0 cursor-pointer mt-1"
             style={{ accentColor: palette.primary }}
           />

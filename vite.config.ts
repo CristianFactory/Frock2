@@ -2,11 +2,46 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, loadEnv} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
-export default defineConfig(() => {
+function applyLocalEnvOverride(): void {
+  const localEnvPath = path.resolve(__dirname, '.env.local');
+  if (!fs.existsSync(localEnvPath)) return;
+  try {
+    const content = fs.readFileSync(localEnvPath, 'utf8');
+    for (const rawLine of content.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith('#')) continue;
+      const eqIdx = line.indexOf('=');
+      if (eqIdx <= 0) continue;
+      const key = line.slice(0, eqIdx).trim();
+      let val = line.slice(eqIdx + 1).trim();
+      if (
+        (val.startsWith('"') && val.endsWith('"')) ||
+        (val.startsWith("'") && val.endsWith("'"))
+      ) {
+        val = val.slice(1, -1);
+      }
+      if (key === 'VITE_OPENWEATHER_API_KEY' && val) {
+        process.env.VITE_OPENWEATHER_API_KEY = val;
+      }
+    }
+  } catch {
+    // Ignore unreadable .env.local
+  }
+}
+
+applyLocalEnvOverride();
+
+export default defineConfig(({mode}) => {
+  applyLocalEnvOverride();
+  const env = loadEnv(mode, process.cwd(), 'VITE_');
+  const openWeatherKey = (env.VITE_OPENWEATHER_API_KEY || '').trim();
   return {
+    define: {
+      'import.meta.env.VITE_OPENWEATHER_API_KEY': JSON.stringify(openWeatherKey),
+    },
     plugins: [
       react(),
       tailwindcss(),

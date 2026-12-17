@@ -12,6 +12,9 @@ interface FlockAppContextValue {
   ready: boolean;
   settings: AppSettings;
   summary: DashboardSummary | null;
+  welcomeGuideReplayOpen: boolean;
+  openWelcomeGuideReplay: () => void;
+  closeWelcomeGuideReplay: () => void;
   updateSettings: (partial: Partial<AppSettings>) => Promise<void>;
   setDemoDataEnabled: (enabled: boolean) => Promise<void>;
   refreshSummary: () => Promise<void>;
@@ -21,6 +24,9 @@ const FlockAppContext = createContext<FlockAppContextValue>({
   ready: false,
   settings: DEFAULT_APP_SETTINGS,
   summary: null,
+  welcomeGuideReplayOpen: false,
+  openWelcomeGuideReplay: () => {},
+  closeWelcomeGuideReplay: () => {},
   updateSettings: async () => {},
   setDemoDataEnabled: async () => {},
   refreshSummary: async () => {},
@@ -30,6 +36,15 @@ export function FlockAppProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_APP_SETTINGS);
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
+  const [welcomeGuideReplayOpen, setWelcomeGuideReplayOpen] = useState(false);
+
+  const openWelcomeGuideReplay = useCallback(() => {
+    setWelcomeGuideReplayOpen(true);
+  }, []);
+
+  const closeWelcomeGuideReplay = useCallback(() => {
+    setWelcomeGuideReplayOpen(false);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -113,6 +128,9 @@ export function FlockAppProvider({ children }: { children: React.ReactNode }) {
         ready,
         settings,
         summary,
+        welcomeGuideReplayOpen,
+        openWelcomeGuideReplay,
+        closeWelcomeGuideReplay,
         updateSettings,
         setDemoDataEnabled,
         refreshSummary,

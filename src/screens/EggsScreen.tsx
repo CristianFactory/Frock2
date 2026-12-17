@@ -6,7 +6,6 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Clock,
   Edit3,
   Lightbulb,
   Plus,
@@ -18,9 +17,9 @@ import { GoldenEggVector } from "../components/brand/FlockArtwork";
 import {
   FlockBrandDivider,
   FlockEmptyState,
-  FlockModuleBanner,
   FlockNestMotif,
 } from "../components/brand/FlockBrandSystem";
+import { FlockMenuBanner } from "../components/brand/FlockMenuBanner";
 import { EggProductionBarChart, type BarDatum } from "../components/charts/FlockCharts";
 import { CollectionFormModal, type CollectionFormValues } from "../components/eggs/CollectionFormModal";
 import { MovementFormModal, type OutboundMovementType } from "../components/eggs/MovementFormModal";
@@ -41,6 +40,7 @@ import {
   buildConsecutiveMonthDays,
   formatCalendarWeekRangeLabel,
   formatWeekdaySingleChar,
+  parseIsoDateParts,
 } from "../core/database/calendarDays";
 import {
   computeEggAllocationBreakdown,
@@ -72,6 +72,7 @@ import type {
 import { useAppRouter } from "../core/navigation/RouterContext";
 import { useFlockApp } from "../core/state/FlockAppContext";
 import { mapEggError } from "../core/utils/errorMessages";
+import { formatAvailableEggsBreakdown } from "../core/utils/eggFormatting";
 import { formatDateShort } from "../core/utils/formatting";
 import { useTranslation } from "../i18n/I18nProvider";
 import { getUiCopy } from "../i18n/uiCopy";
@@ -120,10 +121,16 @@ export function EggsScreen() {
   const [sales, setSales] = useState<Sale[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
 
-  const now = new Date();
-  const [calYear, setCalYear] = useState(now.getFullYear());
-  const [calMonth, setCalMonth] = useState(now.getMonth());
-  const [selectedDate, setSelectedDate] = useState(() => localIsoDateOffset(0));
+  const [todayIso, setTodayIso] = useState(() => localIsoDateOffset(0));
+  const initialTodayParts = parseIsoDateParts(todayIso);
+  const [calYear, setCalYear] = useState(
+    () => initialTodayParts?.year ?? new Date().getFullYear()
+  );
+  const [calMonth, setCalMonth] = useState(
+    () => initialTodayParts?.monthIndex ?? new Date().getMonth()
+  );
+  const [selectedDate, setSelectedDate] = useState(todayIso);
+  const lastTrackedTodayRef = useRef(todayIso);
 
   const [collectionModalOpen, setCollectionModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<EggCollection | null>(null);
@@ -139,10 +146,54 @@ export function EggsScreen() {
   const periodSwipeRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
+    const syncToday = () => {
+      const current = localIsoDateOffset(0);
+      setTodayIso((prev) => (prev === current ? prev : current));
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") syncToday();
+    };
+    window.addEventListener("focus", syncToday);
+    document.addEventListener("visibilitychange", onVisibility);
+    const timer = window.setInterval(syncToday, 60_000);
+    return () => {
+      window.removeEventListener("focus", syncToday);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (lastTrackedTodayRef.current === todayIso) return;
+    lastTrackedTodayRef.current = todayIso;
+    const parts = parseIsoDateParts(todayIso);
+    if (parts) {
+      setCalYear(parts.year);
+      setCalMonth(parts.monthIndex);
+    }
+    setSelectedDate(todayIso);
+  }, [todayIso]);
+
+  const goToToday = useCallback(() => {
+    const currentIso = localIsoDateOffset(0);
+    lastTrackedTodayRef.current = currentIso;
+    setTodayIso(currentIso);
+    const parts = parseIsoDateParts(currentIso);
+    if (parts) {
+      setCalYear(parts.year);
+      setCalMonth(parts.monthIndex);
+    }
+    setSelectedDate(currentIso);
+  }, []);
+
+  useEffect(() => {
     if (paramSeg === "stock" || paramSeg === "calendar" || paramSeg === "overview") {
       setSegment(paramSeg);
+      if (paramSeg === "calendar") {
+        goToToday();
+      }
     }
-  }, [paramSeg]);
+  }, [paramSeg, goToToday]);
 
   const loadData = useCallback(async () => {
     const includeDemo = settings.demoDataEnabled;
@@ -242,6 +293,7 @@ export function EggsScreen() {
         value: d.total,
         isZeroConfirmed: d.status === "zero_confirmed",
         isFuture: d.isFuture,
+        isToday: d.isToday,
       }));
       return {
         label,
@@ -332,7 +384,6 @@ export function EggsScreen() {
 
     const bars: BarDatum[] = [];
     if (period === "month") {
-      const todayIso = toIsoDate(today);
       const monthDays = buildConsecutiveMonthDays({
         year: start.getFullYear(),
         monthIndex: start.getMonth(),
@@ -348,6 +399,7 @@ export function EggsScreen() {
           value,
           isZeroConfirmed: value === 0 && zeroConfirmedDays.has(day.iso),
           isFuture: day.isFuture,
+          isToday: day.isToday,
         });
       }
     } else if (period === "quarter") {
@@ -395,7 +447,12 @@ export function EggsScreen() {
       deltaPercent,
       bars,
     };
-  }, [filteredCollections, period, periodOffset, locale, copy.economy.planner.currentWeek]);
+  }, [filteredCollections, period, periodOffset, locale, todayIso, copy.economy.planner.currentWeek]);
+
+  const availableEggsInfo = useMemo(
+    () => formatAvailableEggsBreakdown(stock.available, locale),
+    [stock.available, locale]
+  );
 
   const maxCoop = useMemo(
     () => Math.max(1, ...globalMetrics.byCoop.map((c) => c.total)),
@@ -595,9 +652,13 @@ export function EggsScreen() {
           <div className="flex items-center">
             <button
               type="button"
-              onClick={() =>
-                setSegment((s) => (s === "calendar" ? "overview" : "calendar"))
-              }
+              onClick={() => {
+                setSegment((s) => {
+                  const next = s === "calendar" ? "overview" : "calendar";
+                  if (next === "calendar") goToToday();
+                  return next;
+                });
+              }}
               aria-label={t.eggs.segments.calendar}
               className="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer hover:bg-white/10 active:bg-white/15 transition-colors"
             >
@@ -618,15 +679,15 @@ export function EggsScreen() {
       />
 
       <ScreenContainer>
-        <FlockModuleBanner
-          title={copy.eggs.headerTitle}
-          subtitle={copy.moduleSubtitles.eggs}
-        />
+        <FlockMenuBanner variant="produccion" locale={locale} />
 
         {/* Top Module Views */}
         <SegmentedControl
           value={segment}
-          onChange={setSegment}
+          onChange={(next) => {
+            setSegment(next);
+            if (next === "calendar") goToToday();
+          }}
           options={[
             { value: "overview", label: t.eggs.segments.overview },
             { value: "stock", label: t.eggs.segments.stock },
@@ -679,57 +740,6 @@ export function EggsScreen() {
           >
             <Check size={15} />
             <span>{eggToast}</span>
-          </div>
-        ) : null}
-
-        {/* Recogida-only Pending Production Reminders */}
-        {globalMetrics.todayStatus === "unlogged" ? (
-          <div
-            className="rounded-2xl border px-3.5 py-2.5 flex items-center justify-between gap-3"
-            style={{
-              backgroundColor: palette.surface,
-              borderColor: palette.primary,
-            }}
-          >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <GoldenEggVector size={22} />
-              <span className="text-xs font-bold" style={{ color: palette.text }}>
-                {copy.eggs.collectionReminders.todayTitle}
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => openQuickModal(localIsoDateOffset(0))}
-              className="min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer shrink-0 whitespace-nowrap"
-              style={{ backgroundColor: palette.primary, color: palette.onPrimary }}
-            >
-              {copy.eggs.collectionReminders.actionCta}
-            </button>
-          </div>
-        ) : null}
-
-        {globalMetrics.yesterdayStatus === "unlogged" ? (
-          <div
-            className="rounded-2xl border px-3.5 py-2.5 flex items-center justify-between gap-3"
-            style={{
-              backgroundColor: palette.surface,
-              borderColor: palette.warning,
-            }}
-          >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <Clock size={16} color={palette.warning} className="shrink-0" />
-              <span className="text-xs font-bold" style={{ color: palette.text }}>
-                {copy.eggs.collectionReminders.yesterdayTitle}
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => openQuickModal(globalMetrics.yesterdayDate)}
-              className="min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer shrink-0 whitespace-nowrap"
-              style={{ backgroundColor: palette.warningSoft, color: palette.warning }}
-            >
-              {copy.eggs.collectionReminders.actionCta}
-            </button>
           </div>
         ) : null}
 
@@ -1364,6 +1374,7 @@ export function EggsScreen() {
               <MetricTile
                 label={t.eggs.stock.available}
                 value={stock.available}
+                hint={availableEggsInfo.dozensLabel}
                 tone="accent"
                 icon={<GoldenEggVector size={22} />}
               />
@@ -1529,10 +1540,12 @@ export function EggsScreen() {
                 year={calYear}
                 monthIndex={calMonth}
                 selectedDate={selectedDate}
+                todayIso={todayIso}
                 collections={collections}
                 locale={locale}
                 onSelectDate={setSelectedDate}
                 onChangeMonth={handleChangeMonth}
+                onGoToday={goToToday}
               />
             </Card>
 

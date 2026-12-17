@@ -1,9 +1,11 @@
 import { Camera, X } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import type { BirdSex, Coop, FlockGroup, Hen, HenStatus } from "../../core/models";
+import { persistHenPhotoFromFile } from "../../core/platform/photoStorage";
 import { useTranslation } from "../../i18n/I18nProvider";
 import { useFlockTheme } from "../../theme/ThemeProvider";
 import { FormField, ModalSheet, useInputStyle } from "../ui/ModalSheet";
+import { HenPhotoImage } from "./HenPhotoImage";
 
 export interface HenFormValues {
   coopId: string;
@@ -86,16 +88,24 @@ export function HenFormModal({
 
   const coopGroups = groups.filter((g) => g.coopId === coopId);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setPhotoUri(reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
+    try {
+      const storedUri = await persistHenPhotoFromFile(
+        file,
+        initialHen?.id ?? (ringCode.trim() || "hen")
+      );
+      setPhotoUri(storedUri);
+    } catch {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") {
+          setPhotoUri(reader.result);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   const handleSave = async () => {
@@ -172,8 +182,8 @@ export function HenFormModal({
         />
         {photoUri ? (
           <div className="relative">
-            <img
-              src={photoUri}
+            <HenPhotoImage
+              photoUri={photoUri}
               alt="Hen"
               className="w-16 h-16 rounded-2xl object-cover border"
               style={{ borderColor: palette.border }}

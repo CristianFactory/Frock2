@@ -22,9 +22,9 @@ import { StackedCoinsVector } from "../components/brand/FlockArtwork";
 import {
   FlockBrandDivider,
   FlockEmptyState,
-  FlockModuleBanner,
   FlockNestMotif,
 } from "../components/brand/FlockBrandSystem";
+import { FlockMenuBanner } from "../components/brand/FlockMenuBanner";
 import { EconomyAreaLineChart, type LineDatum } from "../components/charts/FlockCharts";
 import { BatchPaymentModal } from "../components/economy/BatchPaymentModal";
 import { BuyerFormModal, type BuyerFormValues } from "../components/economy/BuyerFormModal";
@@ -771,10 +771,7 @@ export function EconomyScreen() {
       />
 
       <ScreenContainer>
-        <FlockModuleBanner
-          title={t.economy.title}
-          subtitle={copy.moduleSubtitles.economy}
-        />
+        <FlockMenuBanner variant="economia" locale={locale} />
 
         {/* Segments */}
         <SegmentedControl

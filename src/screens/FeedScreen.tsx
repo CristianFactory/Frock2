@@ -14,7 +14,6 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   FlockBrandDivider,
   FlockEmptyState,
-  FlockModuleBanner,
 } from "../components/brand/FlockBrandSystem";
 import { CareTaskModal } from "../components/feed/CareTaskModal";
 import { StockActionModal, type StockActionMode, type StockActionValues } from "../components/feed/StockActionModal";
@@ -244,10 +243,6 @@ export function FeedScreen() {
       />
 
       <ScreenContainer>
-        <FlockModuleBanner
-          title={t.feed.title}
-          subtitle={copy.moduleSubtitles.feed}
-        />
 
         {/* Segments */}
         <SegmentedControl

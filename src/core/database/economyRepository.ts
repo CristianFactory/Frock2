@@ -1,4 +1,4 @@
-import { AsyncStorage, Platform } from "../platform/webStorage";
+import { AsyncStorage, createRuntimeBackendProxy } from "../platform/webStorage";
 import type {
   Buyer,
   BuyerFinancialSummary,
@@ -30,7 +30,12 @@ import type {
   WeeklyDeliverySchedule,
 } from "../models";
 import type { DatabaseDriver } from "./driver";
-import { eggRepository, EggValidationError, type EggRepository } from "./eggRepository";
+import {
+  eggRepository,
+  EggValidationError,
+  SqliteEggRepository,
+  type EggRepository,
+} from "./eggRepository";
 import type { KeyValueStore } from "./flockRepository";
 import { runMigrations } from "./migrations";
 import { ExpoSqliteDriver } from "./sqliteDriver";
@@ -1090,9 +1095,13 @@ function buildBuyerAuditEvents(
 
 export class SqliteEconomyRepository implements EconomyRepository {
   private driver: DatabaseDriver | null = null;
+  private customDriver = false;
 
   constructor(driver?: DatabaseDriver) {
-    if (driver) this.driver = driver;
+    if (driver) {
+      this.driver = driver;
+      this.customDriver = true;
+    }
   }
 
   private async ensureDriver(): Promise<DatabaseDriver> {
@@ -1101,6 +1110,13 @@ export class SqliteEconomyRepository implements EconomyRepository {
       await runMigrations(this.driver);
     }
     return this.driver;
+  }
+
+  private resolveEggs(eggs: EggRepository, driver: DatabaseDriver): EggRepository {
+    if (this.customDriver && eggs === eggRepository) {
+      return new SqliteEggRepository(driver);
+    }
+    return eggs;
   }
 
   private mapBuyer(r: Record<string, unknown>): Buyer {
@@ -1407,9 +1423,11 @@ export class SqliteEconomyRepository implements EconomyRepository {
       throw new EconomyValidationError("ECON_PAYMENT_EXCEEDS_DEBT");
     }
 
+    const driver = await this.ensureDriver();
+    const resolvedEggs = this.resolveEggs(eggs, driver);
     const saleId = generateId("sale");
     try {
-      await eggs.recordMovement({
+      await resolvedEggs.recordMovement({
         movementType: "sale",
         quantity: qty,
         occurredAt: soldAt,
@@ -1424,7 +1442,6 @@ export class SqliteEconomyRepository implements EconomyRepository {
       throw err;
     }
 
-    const driver = await this.ensureDriver();
     const now = new Date().toISOString();
     const sale: Sale = {
       id: saleId,
@@ -1685,21 +1702,22 @@ export class SqliteEconomyRepository implements EconomyRepository {
       throw new EconomyValidationError("ECON_PAYMENT_EXCEEDS_DEBT");
     }
 
+    const resolvedEggs = this.resolveEggs(eggs, driver);
     if (nextQty !== current.eggQuantity || nextSoldAt !== current.soldAt) {
-      const movements = await eggs.listMovements(false);
+      const movements = await resolvedEggs.listMovements(false);
       const linked = movements.find(
         (m) => m.referenceType === "sale" && m.referenceId === saleId
       );
       if (nextQty > current.eggQuantity) {
-        const stock = await eggs.getStockSummary(false);
+        const stock = await resolvedEggs.getStockSummary(false);
         if (nextQty - current.eggQuantity > stock.available) {
           throw new EconomyValidationError("ECON_INSUFFICIENT_EGG_STOCK");
         }
       }
       if (linked) {
-        await eggs.deleteMovement(linked.id);
+        await resolvedEggs.deleteMovement(linked.id);
       }
-      await eggs.recordMovement({
+      await resolvedEggs.recordMovement({
         movementType: "sale",
         quantity: nextQty,
         occurredAt: nextSoldAt,
@@ -1780,12 +1798,13 @@ export class SqliteEconomyRepository implements EconomyRepository {
     const sale = this.mapSale(row);
     if (sale.isCancelled) return;
 
-    const movements = await eggs.listMovements(false);
+    const resolvedEggs = this.resolveEggs(eggs, driver);
+    const movements = await resolvedEggs.listMovements(false);
     const linked = movements.find(
       (m) => m.referenceType === "sale" && m.referenceId === saleId
     );
     if (linked) {
-      await eggs.deleteMovement(linked.id);
+      await resolvedEggs.deleteMovement(linked.id);
     }
 
     const now = new Date().toISOString();
@@ -2001,7 +2020,8 @@ export class SqliteEconomyRepository implements EconomyRepository {
     }
 
     // Remove any legacy reservation movement before deducting sale stock
-    const movements = await eggs.listMovements(false);
+    const resolvedEggs = this.resolveEggs(eggs, driver);
+    const movements = await resolvedEggs.listMovements(false);
     const reservation = movements.find(
       (m) =>
         m.referenceType === "order" &&
@@ -2009,7 +2029,7 @@ export class SqliteEconomyRepository implements EconomyRepository {
         m.movementType === "reservation"
     );
     if (reservation) {
-      await eggs.deleteMovement(reservation.id);
+      await resolvedEggs.deleteMovement(reservation.id);
     }
 
     const deliveryNotes =
@@ -2080,8 +2100,9 @@ export class SqliteEconomyRepository implements EconomyRepository {
     const driver = await this.ensureDriver();
     const now = new Date().toISOString();
 
+    const resolvedEggs = this.resolveEggs(eggs, driver);
     if (nextStatus === "cancelled") {
-      const movements = await eggs.listMovements(false);
+      const movements = await resolvedEggs.listMovements(false);
       const reservation = movements.find(
         (m) =>
           m.referenceType === "order" &&
@@ -2089,7 +2110,7 @@ export class SqliteEconomyRepository implements EconomyRepository {
           m.movementType === "reservation"
       );
       if (reservation) {
-        await eggs.deleteMovement(reservation.id);
+        await resolvedEggs.deleteMovement(reservation.id);
       }
     }
 
@@ -3567,7 +3588,7 @@ export class KeyValueEconomyRepository implements EconomyRepository {
   }
 }
 
-export const economyRepository: EconomyRepository =
-  Platform.OS === "web"
-    ? new KeyValueEconomyRepository()
-    : new SqliteEconomyRepository();
+export const economyRepository: EconomyRepository = createRuntimeBackendProxy<EconomyRepository>(
+  () => new KeyValueEconomyRepository(),
+  () => new SqliteEconomyRepository()
+);

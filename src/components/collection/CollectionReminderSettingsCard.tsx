@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import {
   getNotificationCapabilityStatus,
   normalizeCollectionReminderConfig,
+  resolveNotificationCapabilityStatus,
   type NotificationCapabilityStatus,
 } from "../../core/collection/weeklyChallenge";
 import type { CollectionReminderWeekday } from "../../core/models";
@@ -36,10 +37,20 @@ export function CollectionReminderSettingsCard() {
   const [requestingPermission, setRequestingPermission] = useState(false);
 
   useEffect(() => {
-    const syncPermission = () => setCapability(getNotificationCapabilityStatus());
-    syncPermission();
-    window.addEventListener("focus", syncPermission);
-    return () => window.removeEventListener("focus", syncPermission);
+    let active = true;
+    const syncPermission = async () => {
+      const next = await resolveNotificationCapabilityStatus();
+      if (active) setCapability(next);
+    };
+    void syncPermission();
+    const onFocus = () => {
+      void syncPermission();
+    };
+    window.addEventListener("focus", onFocus);
+    return () => {
+      active = false;
+      window.removeEventListener("focus", onFocus);
+    };
   }, []);
 
   const toggleDay = async (day: CollectionReminderWeekday) => {
@@ -61,7 +72,8 @@ export function CollectionReminderSettingsCard() {
     try {
       await requestLocalNotificationPermissions();
     } finally {
-      setCapability(getNotificationCapabilityStatus());
+      const next = await resolveNotificationCapabilityStatus();
+      setCapability(next);
       setRequestingPermission(false);
     }
   };
@@ -197,9 +209,11 @@ export function CollectionReminderSettingsCard() {
                   <p className="text-[11px] leading-snug" style={{ color: palette.textMuted }}>
                     {copy.permissionExplainBody}
                   </p>
-                  <p className="text-[11px] leading-snug" style={{ color: palette.textMuted }}>
-                    {copy.backgroundLimitationNote}
-                  </p>
+                  {!capability.supportsBackgroundScheduledPush ? (
+                    <p className="text-[11px] leading-snug" style={{ color: palette.textMuted }}>
+                      {copy.backgroundLimitationNote}
+                    </p>
+                  ) : null}
                 </div>
               </div>
 

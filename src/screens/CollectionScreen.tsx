@@ -1,6 +1,7 @@
 import { Award, Check, Coins, History, Lock, PlayCircle, Plus, Search, Sparkles } from "lucide-react";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { FlockBrandDivider } from "../components/brand/FlockBrandSystem";
+import { FlockMenuBanner } from "../components/brand/FlockMenuBanner";
 import { BreedDetailModal } from "../components/collection/BreedDetailModal";
 import {
   BadgeCelebrationModal,
@@ -197,70 +198,67 @@ export function CollectionScreen() {
           </div>
         ) : null}
 
-        {/* Collection Hero Progress Header */}
-        <Card variant="hero" className="p-5 flex flex-col gap-4 relative overflow-hidden">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 text-xs font-bold opacity-90">
-                <Sparkles size={14} />
-                <span>{catalogUi.progressLabel}</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight mt-1">
-                {copy.title}
-              </h2>
-              <p className="text-xs sm:text-sm opacity-90 leading-relaxed mt-1">
-                {copy.inviteText}
-              </p>
+        {/* Collection Illustrated Banner + Progress */}
+        <FlockMenuBanner
+          variant="coleccion"
+          locale={locale}
+          eyebrow={
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold" style={{ color: "#8B5335" }}>
+              <Sparkles size={13} />
+              <span>{catalogUi.progressLabel}</span>
             </div>
-
-            <div
-              className="px-3.5 py-2 rounded-2xl text-right shrink-0 border border-white/20"
-              style={{ backgroundColor: "rgba(250, 248, 244, 0.14)" }}
+          }
+          rightBadge={
+            <span
+              className="px-2.5 py-0.5 rounded-full text-xs font-extrabold tabular-nums border"
+              style={{
+                backgroundColor: "#FAF8F4",
+                borderColor: "#D4A78B",
+                color: "#1B4D3E",
+              }}
             >
-              <div className="text-2xl sm:text-3xl font-extrabold tabular-nums leading-none">
-                {progress.unlockedCount}/{progress.totalCount}
-              </div>
-              <div className="text-[11px] font-bold opacity-85 mt-1 tabular-nums">
-                {progress.percent}%
-              </div>
-            </div>
-          </div>
-
+              {progress.unlockedCount}/{progress.totalCount} · {progress.percent}%
+            </span>
+          }
+        >
           {/* Progress Bar */}
           <div className="flex flex-col gap-2">
             <div
-              className="w-full h-3 rounded-full overflow-hidden"
-              style={{ backgroundColor: "rgba(250, 248, 244, 0.2)" }}
+              className="w-full h-2.5 rounded-full overflow-hidden"
+              style={{ backgroundColor: "rgba(27, 77, 62, 0.14)" }}
             >
               <div
                 className="h-full rounded-full transition-all duration-500"
                 style={{
                   width: `${progress.percent}%`,
-                  backgroundColor: "#F4C542",
+                  backgroundColor: "#1B4D3E",
                 }}
               />
             </div>
 
             {/* Unlocked / Pending / Credits Counters */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-              <div className="flex items-center gap-4 text-xs font-bold tabular-nums">
+              <div className="flex items-center gap-3 text-xs font-bold tabular-nums" style={{ color: "#2D3D36" }}>
                 <span>
                   {copy.unlockedLabel}: {progress.unlockedCount}
                 </span>
-                <span className="opacity-85">
+                <span style={{ color: "#5C6862" }}>
                   {copy.pendingLabel}: {progress.pendingCount}
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-1.5 text-xs font-extrabold tabular-nums">
-                <Coins size={14} color="#F4C542" />
+              <div className="inline-flex items-center gap-1.5 text-xs font-extrabold tabular-nums" style={{ color: "#1B4D3E" }}>
+                <Coins size={14} color="#C48F14" />
                 <span>
                   {creditBalance} {creditBalance === 1 ? copy.creditsUnitSingular : copy.creditsUnit}
                 </span>
               </div>
             </div>
 
-            <div className="text-[11px] font-semibold opacity-85">
+            <div className="text-[11px] font-extrabold uppercase tracking-wide pt-0.5" style={{ color: "#1B4D3E" }}>
+              {copy.creditsModal.title}
+            </div>
+            <div className="text-[11px] font-semibold" style={{ color: "#55615B" }}>
               {copy.collectionPricingHint(
                 COLLECTION_CONFIG.unlockCostCredits,
                 AD_CONFIG.rewardCreditsAmount
@@ -268,22 +266,26 @@ export function CollectionScreen() {
             </div>
 
             {/* Voluntary Rewarded Ad CTA + Credits Ledger History Button */}
-            <div className="flex flex-wrap items-center gap-2 pt-1">
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
               <button
                 type="button"
                 onClick={() => setCreditsModalOpen(true)}
                 className="flex-1 min-w-0 min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer inline-flex items-center justify-center gap-2 text-center leading-snug shadow-sm active:scale-[0.98] transition-transform"
-                style={{ backgroundColor: "#FAF8F4", color: "#1B4D3E" }}
+                style={{ backgroundColor: "#1B4D3E", color: "#FAF8F4" }}
               >
-                <PlayCircle size={15} color="#1B4D3E" className="shrink-0" />
+                <PlayCircle size={15} color="#FAF8F4" className="shrink-0" />
                 <span className="break-words">{copy.watchAdInlineCta(AD_CONFIG.rewardCreditsAmount)}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setHistoryModalOpen(true)}
-                className="min-h-[42px] px-3 py-2 rounded-xl text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5 shrink-0 border border-white/25 hover:bg-white/15 active:scale-[0.98] transition-all"
-                style={{ backgroundColor: "rgba(250, 248, 244, 0.14)", color: "#FAF8F4" }}
+                className="min-h-[42px] px-3 py-2 rounded-xl text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5 shrink-0 border active:scale-[0.98] transition-all"
+                style={{
+                  backgroundColor: "#FAF8F4",
+                  borderColor: "#D4A78B",
+                  color: "#1B4D3E",
+                }}
                 aria-label={copy.historyCta}
               >
                 <History size={14} className="shrink-0" />
@@ -291,7 +293,7 @@ export function CollectionScreen() {
               </button>
             </div>
           </div>
-        </Card>
+        </FlockMenuBanner>
 
         {/* Milestone Badges Row (10 / 25 / 50) */}
         <div className="flex flex-col gap-2">

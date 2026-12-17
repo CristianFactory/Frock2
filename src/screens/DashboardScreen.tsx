@@ -10,6 +10,7 @@ import {
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { GoldenEggVector } from "../components/brand/FlockArtwork";
 import { FlockBrandDivider } from "../components/brand/FlockBrandSystem";
+import { FlockMenuBanner } from "../components/brand/FlockMenuBanner";
 import { DashboardCollectionCard } from "../components/collection/DashboardCollectionCard";
 import { WeeklyChallengeCard } from "../components/collection/WeeklyChallengeCard";
 import {
@@ -384,6 +385,21 @@ export function DashboardScreen({ onOpenDrawer }: DashboardScreenProps) {
       />
 
       <ScreenContainer>
+        <FlockMenuBanner
+          variant="inicio"
+          locale={locale}
+          eyebrow={
+            settings.farmName?.trim() ? (
+              <span
+                className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full"
+                style={{ backgroundColor: "#E1EDE3", color: "#1B4D3E" }}
+              >
+                {settings.farmName.trim()}
+              </span>
+            ) : undefined
+          }
+        />
+
         {/* Active Farm Alerts (shown only when there are actual alerts) */}
         {hasAlerts ? (
           <button

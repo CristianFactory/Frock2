@@ -41,6 +41,7 @@ export interface CollectionCopyPack {
     howItWorksBody: (reward: number) => string;
     watchRewardedCta: (reward: number) => string;
     loadingAdCta: string;
+    adReadyHint: string;
     previewBannerTitle: string;
     previewBannerBody: string;
     watchingTitle: string;
@@ -51,9 +52,21 @@ export interface CollectionCopyPack {
     rewardSuccessToast: (reward: number) => string;
     dismissedEarlyMsg: string;
     noFillMsg: string;
+    offlineMsg: string;
+    consentRequiredMsg: string;
+    consentReviewCta: string;
+    privacyOptionsTitle: string;
+    privacyOptionsSubtitle: string;
+    privacyOptionsCta: string;
     cooldownMsg: (seconds: number) => string;
     closeCta: string;
     termsNote: string;
+    preparingAdStatus: string;
+    adAvailableStatus: string;
+    showingAdStatus: string;
+    rewardReceivedTitle: string;
+    loadErrorMsg: string;
+    retryAdCta: string;
   };
   demoAd: {
     testBadge: string;
@@ -203,19 +216,20 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       cancelCta: "Cancelar",
     },
     creditsModal: {
-      title: "Conseguir créditos",
+      title: "Consigue créditos gratis",
       subtitle:
-        "Obtén créditos de forma voluntaria viendo anuncios recompensados sin interrumpir tu granja.",
+        "Obtén créditos de forma voluntaria viendo anuncios de vídeo recompensados sin interrumpir tu granja.",
       currentBalanceLabel: "Tu saldo disponible",
       howItWorksTitle: "Anuncio recompensado voluntario",
       howItWorksBody: (reward) =>
-        `Recibirás exactamente ${reward} ${reward === 1 ? "crédito" : "créditos"} al completar el anuncio. Si lo cancelas o cierras antes de terminar, no se añadirán créditos.`,
+        `Recibirás exactamente ${reward} ${reward === 1 ? "crédito" : "créditos"} al completar el anuncio. Si lo cierras antes de terminar, no se añadirán créditos.`,
       watchRewardedCta: (reward) =>
         `Ver anuncio y conseguir ${reward} ${reward === 1 ? "crédito" : "créditos"}`,
       loadingAdCta: "Cargando anuncio...",
-      previewBannerTitle: "Modo prueba web",
+      adReadyHint: "Anuncio listo para mostrarse a pantalla completa.",
+      previewBannerTitle: "Disponible en la aplicación Android",
       previewBannerBody:
-        "En Android nativo se abre AdMob Rewarded Ads oficial. Aquí puedes comprobar el flujo completo: completar suma +1 crédito y cerrar antes suma 0.",
+        "Estás usando FLOCK en versión web (PWA). Los anuncios recompensados de AdMob están disponibles en la aplicación Android de FLOCK; tu colección y saldo de créditos funcionan con normalidad.",
       watchingTitle: "Anuncio en curso",
       watchingHint: (s) => `Completa el visionado (${s} s) para recibir +1 crédito...`,
       completeNowHint: "Anuncio completado. Validando recompensa...",
@@ -223,14 +237,30 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       claimRewardCta: (reward) =>
         `Recibir +${reward} ${reward === 1 ? "crédito" : "créditos"}`,
       rewardSuccessToast: (reward) =>
-        `+${reward} ${reward === 1 ? "crédito añadido" : "créditos añadidos"} a tu saldo`,
-      dismissedEarlyMsg: "Cerraste el anuncio antes de completarlo. No se han concedido créditos.",
-      noFillMsg:
-        "No hay anuncios disponibles en este momento. Puedes seguir usando FLOCK con normalidad e intentarlo más tarde.",
-      cooldownMsg: (s) => `No hay inventario reciente; podrás reintentar en ${s} s.`,
+        reward === 1
+          ? "¡Has conseguido 1 crédito!"
+          : `¡Has conseguido ${reward} créditos!`,
+      dismissedEarlyMsg: "Has cerrado el anuncio antes de tiempo. No se han concedido créditos.",
+      noFillMsg: "Ahora mismo no hay anuncios disponibles. Inténtalo más tarde",
+      offlineMsg:
+        "No hay conexión a internet en este momento. Puedes seguir usando FLOCK y ver anuncios cuando recuperes la conexión.",
+      consentRequiredMsg:
+        "Debes revisar las preferencias de consentimiento y privacidad antes de solicitar anuncios.",
+      consentReviewCta: "Revisar opciones de privacidad",
+      privacyOptionsTitle: "Privacidad de anuncios",
+      privacyOptionsSubtitle:
+        "Gestiona tus preferencias de consentimiento para anuncios recompensados en FLOCK.",
+      privacyOptionsCta: "Opciones de privacidad de anuncios",
+      cooldownMsg: (s) => `Ahora mismo no hay anuncios disponibles. Inténtalo de nuevo en ${s} s.`,
       closeCta: "Cerrar",
       termsNote:
         "Los créditos acumulados no caducan, no tienen límite diario y solo son válidos dentro de FLOCK.",
+      preparingAdStatus: "Preparando anuncio...",
+      adAvailableStatus: "Anuncio disponible",
+      showingAdStatus: "Mostrando anuncio...",
+      rewardReceivedTitle: "Recompensa recibida",
+      loadErrorMsg: "Error al cargar o mostrar el anuncio. Puedes volver a intentarlo.",
+      retryAdCta: "Volver a intentarlo",
     },
     demoAd: {
       testBadge: "Anuncio de prueba · AdMob Demo",
@@ -421,9 +451,9 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       cancelCta: "Cancel",
     },
     creditsModal: {
-      title: "Get credits",
+      title: "Get free credits",
       subtitle:
-        "Earn credits voluntarily by watching rewarded ads without interrupting farm tasks.",
+        "Earn credits voluntarily by watching rewarded video ads without interrupting farm tasks.",
       currentBalanceLabel: "Your available balance",
       howItWorksTitle: "Voluntary rewarded ad",
       howItWorksBody: (reward) =>
@@ -431,9 +461,10 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       watchRewardedCta: (reward) =>
         `Watch ad & get ${reward} ${reward === 1 ? "credit" : "credits"}`,
       loadingAdCta: "Loading ad...",
-      previewBannerTitle: "Web test preview",
+      adReadyHint: "Ad ready to display fullscreen.",
+      previewBannerTitle: "Available in the Android app",
       previewBannerBody:
-        "On native Android this opens official AdMob Rewarded Ads. Here you can verify the exact rule: completing grants +1 credit, closing early grants 0.",
+        "You are using FLOCK in the web browser (PWA). Rewarded ads are available in the native FLOCK Android app; your collection and credit balance work without issues.",
       watchingTitle: "Ad in progress",
       watchingHint: (s) => `Complete viewing (${s}s) to earn +1 credit...`,
       completeNowHint: "Ad completed. Confirming reward...",
@@ -441,14 +472,28 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       claimRewardCta: (reward) =>
         `Claim +${reward} ${reward === 1 ? "credit" : "credits"}`,
       rewardSuccessToast: (reward) =>
-        `+${reward} ${reward === 1 ? "credit added" : "credits added"} to your balance`,
+        reward === 1 ? "You earned 1 credit!" : `You earned ${reward} credits!`,
       dismissedEarlyMsg: "Closed before completion. No credits were granted.",
-      noFillMsg:
-        "No ads are available right now. You can keep using FLOCK normally and try again later.",
-      cooldownMsg: (s) => `No ad inventory right now; you can retry in ${s}s.`,
+      noFillMsg: "No ads available right now. Please try again later",
+      offlineMsg:
+        "You are currently offline. Rewarded ads require an internet connection, while FLOCK keeps working offline.",
+      consentRequiredMsg:
+        "Please review privacy and consent options before requesting ads on this device.",
+      consentReviewCta: "Review privacy options",
+      privacyOptionsTitle: "Ad privacy",
+      privacyOptionsSubtitle:
+        "Manage your consent preferences for optional rewarded ads in FLOCK.",
+      privacyOptionsCta: "Ad privacy options",
+      cooldownMsg: (s) => `No ads available right now. Try again in ${s}s.`,
       closeCta: "Close",
       termsNote:
         "Accumulated credits never expire, have no daily ad limit, and are usable only inside FLOCK.",
+      preparingAdStatus: "Preparing ad...",
+      adAvailableStatus: "Ad available",
+      showingAdStatus: "Showing ad...",
+      rewardReceivedTitle: "Reward received",
+      loadErrorMsg: "Failed to load or show the ad. You can try again.",
+      retryAdCta: "Try again",
     },
     demoAd: {
       testBadge: "Test Ad · AdMob Demo",
@@ -637,9 +682,9 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       cancelCta: "Annuler",
     },
     creditsModal: {
-      title: "Obtenir des crédits",
+      title: "Obtenir des crédits gratuits",
       subtitle:
-        "Gagnez des crédits volontairement grâce aux annonces récompensées sans interrompre votre élevage.",
+        "Gagnez des crédits volontairement grâce aux annonces vidéo récompensées sans interrompre votre élevage.",
       currentBalanceLabel: "Votre solde disponible",
       howItWorksTitle: "Annonce récompensée volontaire",
       howItWorksBody: (reward) =>
@@ -647,9 +692,10 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       watchRewardedCta: (reward) =>
         `Voir une pub et gagner ${reward} ${reward === 1 ? "crédit" : "crédits"}`,
       loadingAdCta: "Chargement de l'annonce...",
-      previewBannerTitle: "Mode aperçu web",
+      adReadyHint: "Annonce prête à être affichée en plein écran.",
+      previewBannerTitle: "Disponible dans l'application Android",
       previewBannerBody:
-        "Sur Android natif, AdMob Rewarded Ads s'ouvre. Ici vous vérifiez la règle exacte : visionnage complet = +1 crédit, fermeture anticipée = 0.",
+        "Vous utilisez FLOCK depuis le navigateur (PWA). Les annonces récompensées sont disponibles dans l'application Android FLOCK ; votre collection et votre solde restent accessibles sans erreur.",
       watchingTitle: "Annonce en cours",
       watchingHint: (s) => `Terminez le visionnage (${s} s) pour recevoir +1 crédit...`,
       completeNowHint: "Annonce terminée. Validation de la récompense...",
@@ -657,14 +703,30 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       claimRewardCta: (reward) =>
         `Recevoir +${reward} ${reward === 1 ? "crédit" : "crédits"}`,
       rewardSuccessToast: (reward) =>
-        `+${reward} ${reward === 1 ? "crédit ajouté" : "crédits ajoutés"} à votre solde`,
-      dismissedEarlyMsg: "Fermé avant la fin. Aucun crédit attribué.",
-      noFillMsg:
-        "Aucune annonce disponible pour le moment. Vous pouvez continuer à utiliser FLOCK normalement.",
-      cooldownMsg: (s) => `Aucune annonce récente ; réessayez dans ${s} s.`,
+        reward === 1
+          ? "Vous avez gagné 1 crédit !"
+          : `Vous avez gagné ${reward} crédits !`,
+      dismissedEarlyMsg: "Annonce fermée avant la fin. Aucun crédit attribué.",
+      noFillMsg: "Aucune annonce disponible pour le moment. Réessayez plus tard",
+      offlineMsg:
+        "Aucune connexion Internet. Les annonces récompensées nécessitent une connexion, mais FLOCK continue de fonctionner hors ligne.",
+      consentRequiredMsg:
+        "Veuillez vérifier vos choix de confidentialité avant d'afficher des annonces.",
+      consentReviewCta: "Gérer la confidentialité",
+      privacyOptionsTitle: "Confidentialité des annonces",
+      privacyOptionsSubtitle:
+        "Gérez vos préférences de consentement pour les annonces récompensées dans FLOCK.",
+      privacyOptionsCta: "Options de confidentialité",
+      cooldownMsg: (s) => `Aucune annonce disponible pour le moment ; réessayez dans ${s} s.`,
       closeCta: "Fermer",
       termsNote:
         "Les crédits n'expirent pas, n'ont pas de limite quotidienne et sont utilisables uniquement dans FLOCK.",
+      preparingAdStatus: "Préparation de l'annonce...",
+      adAvailableStatus: "Annonce disponible",
+      showingAdStatus: "Affichage de l'annonce...",
+      rewardReceivedTitle: "Récompense reçue",
+      loadErrorMsg: "Erreur lors du chargement ou de l'affichage de l'annonce. Vous pouvez réessayer.",
+      retryAdCta: "Réessayer",
     },
     demoAd: {
       testBadge: "Annonce test · AdMob Démo",
@@ -854,31 +916,47 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       cancelCta: "Utzi",
     },
     creditsModal: {
-      title: "Kredituak lortu",
+      title: "Lortu kredituak doan",
       subtitle:
-        "Lortu kredituak borondatez saritutako iragarkiekin, zure baserriko lana eten gabe.",
+        "Lortu kredituak borondatez saritutako bideo-iragarkiekin, zure baserriko lana eten gabe.",
       currentBalanceLabel: "Zure saldo erabilgarria",
       howItWorksTitle: "Borondatezko saritutako iragarkia",
       howItWorksBody: (reward) =>
         `Iragarkia amaitzean zehazki ${reward} kreditu jasoko duzu. Lehenago ixten baduzu, 0 kreditu.`,
       watchRewardedCta: (reward) => `Iragarkia ikusi eta ${reward} kreditu lortu`,
       loadingAdCta: "Iragarkia kargatzen...",
-      previewBannerTitle: "Web proba modua",
+      adReadyHint: "Iragarkia pantaila osoan erakusteko prest.",
+      previewBannerTitle: "Android aplikazioan eskuragarri",
       previewBannerBody:
-        "Android natiboan AdMob Rewarded Ads irekitzen da. Hemen araua probatzen da: osatzean +1 kreditu, lehenago ixtean 0.",
+        "FLOCK nabigatzailetik (PWA) erabiltzen ari zara. Saritutako iragarkiak FLOCKen Android aplikazioan daude eskuragarri; zure bildumak eta saldoak errorerik gabe jarraitzen dute.",
       watchingTitle: "Iragarkia martxan",
       watchingHint: (s) => `Osatu ikustaldia (${s} s) +1 kreditu jasotzeko...`,
       completeNowHint: "Iragarkia osatuta. Saria balioztatzen...",
       cancelEarlyCta: "Lehenago itxi (0 kreditu)",
       claimRewardCta: (reward) => `Jaso +${reward} kreditu`,
-      rewardSuccessToast: (reward) => `+${reward} kreditu gehitu dira saldoan`,
+      rewardSuccessToast: (reward) =>
+        reward === 1 ? "Kreditu 1 lortu duzu!" : `${reward} kreditu lortu dituzu!`,
       dismissedEarlyMsg: "Amaitu aurretik itxi duzu. Ez da krediturik gehitu.",
-      noFillMsg:
-        "Ez dago iragarkirik eskuragarri orain. FLOCK normaltasunez erabiltzen jarrai dezakezu.",
-      cooldownMsg: (s) => `Ez dago iragarkirik orain; saiatu ${s} s barru.`,
+      noFillMsg: "Une honetan ez dago iragarkirik eskuragarri. Saiatu geroago",
+      offlineMsg:
+        "Ez dago Interneteko konexiorik. Saritutako iragarkiek konexioa behar dute, baina FLOCKek lineaz kanpo jarraitzen du.",
+      consentRequiredMsg:
+        "Iragarkiak eskatu aurretik pribatutasun- eta baimen-aukerak berrikusi behar dituzu.",
+      consentReviewCta: "Pribatutasun-aukerak berrikusi",
+      privacyOptionsTitle: "Iragarkien pribatutasuna",
+      privacyOptionsSubtitle:
+        "Kudeatu FLOCKeko saritutako iragarkietarako baimen-lehentasunak.",
+      privacyOptionsCta: "Pribatutasun-aukerak",
+      cooldownMsg: (s) => `Une honetan ez dago iragarkirik eskuragarri; saiatu ${s} s barru.`,
       closeCta: "Itxi",
       termsNote:
         "Kredituak ez dira iraungitzen, ez dute eguneroko mugarik eta FLOCK barruan soilik erabiltzen dira.",
+      preparingAdStatus: "Iragarkia prestatzen...",
+      adAvailableStatus: "Iragarkia eskuragarri",
+      showingAdStatus: "Iragarkia erakusten...",
+      rewardReceivedTitle: "Saria jasota",
+      loadErrorMsg: "Errorea iragarkia kargatzean edo erakustean. Berriro saia zaitezke.",
+      retryAdCta: "Saiatu berriro",
     },
     demoAd: {
       testBadge: "Proba-iragarkia · AdMob Demo",
@@ -1061,9 +1139,9 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       cancelCta: "Cancelar",
     },
     creditsModal: {
-      title: "Obter créditos",
+      title: "Obter créditos grátis",
       subtitle:
-        "Ganhe créditos voluntariamente vendo anúncios premiados sem interromper a quinta.",
+        "Ganhe créditos voluntariamente vendo anúncios de vídeo premiados sem interromper a quinta.",
       currentBalanceLabel: "O seu saldo disponível",
       howItWorksTitle: "Anúncio premiado voluntário",
       howItWorksBody: (reward) =>
@@ -1071,9 +1149,10 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       watchRewardedCta: (reward) =>
         `Ver anúncio e ganhar ${reward} ${reward === 1 ? "crédito" : "créditos"}`,
       loadingAdCta: "A carregar anúncio...",
-      previewBannerTitle: "Modo de teste web",
+      adReadyHint: "Anúncio pronto para mostrar em ecrã inteiro.",
+      previewBannerTitle: "Disponível na aplicação Android",
       previewBannerBody:
-        "No Android nativo abre o AdMob Rewarded Ads oficial. Aqui confirma a regra: concluir soma +1 crédito e fechar antes soma 0.",
+        "Está a usar o FLOCK no navegador (PWA). Os anúncios premiados da AdMob estão disponíveis na aplicação Android do FLOCK; a sua coleção e saldo funcionam sem erros.",
       watchingTitle: "Anúncio em curso",
       watchingHint: (s) => `Conclua a visualização (${s}s) para receber +1 crédito...`,
       completeNowHint: "Anúncio concluído. A validar recompensa...",
@@ -1081,14 +1160,28 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       claimRewardCta: (reward) =>
         `Receber +${reward} ${reward === 1 ? "crédito" : "créditos"}`,
       rewardSuccessToast: (reward) =>
-        `+${reward} ${reward === 1 ? "crédito adicionado" : "créditos adicionados"} ao saldo`,
+        reward === 1 ? "Ganhou 1 crédito!" : `Ganhou ${reward} créditos!`,
       dismissedEarlyMsg: "Fechou antes de terminar. Nenhum crédito foi atribuído.",
-      noFillMsg:
-        "Sem anúncios disponíveis neste momento. Pode continuar a usar o FLOCK normalmente.",
-      cooldownMsg: (s) => `Sem anúncios recentes; tente novamente em ${s}s.`,
+      noFillMsg: "Não há anúncios disponíveis neste momento. Tente novamente mais tarde",
+      offlineMsg:
+        "Sem ligação à internet neste momento. Os anúncios premiados requerem ligação, mas pode continuar a usar o FLOCK.",
+      consentRequiredMsg:
+        "Reverta as preferências de privacidade antes de solicitar anúncios neste dispositivo.",
+      consentReviewCta: "Rever opções de privacidade",
+      privacyOptionsTitle: "Privacidade de anúncios",
+      privacyOptionsSubtitle:
+        "Gerir as preferências de consentimento para anúncios premiados no FLOCK.",
+      privacyOptionsCta: "Opções de privacidade",
+      cooldownMsg: (s) => `Sem anúncios disponíveis neste momento; tente novamente em ${s}s.`,
       closeCta: "Fechar",
       termsNote:
         "Os créditos não expiram, não têm limite diário e só podem ser usados no FLOCK.",
+      preparingAdStatus: "A preparar anúncio...",
+      adAvailableStatus: "Anúncio disponível",
+      showingAdStatus: "A mostrar anúncio...",
+      rewardReceivedTitle: "Recompensa recebida",
+      loadErrorMsg: "Erro ao carregar ou mostrar o anúncio. Pode tentar novamente.",
+      retryAdCta: "Tentar novamente",
     },
     demoAd: {
       testBadge: "Anúncio de teste · AdMob Demo",

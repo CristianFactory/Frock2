@@ -1,4 +1,4 @@
-import { AsyncStorage, Platform } from "../platform/webStorage";
+import { AsyncStorage, createRuntimeBackendProxy } from "../platform/webStorage";
 import {
   DEFAULT_NOTIFICATION_PREFS,
   type EntityId,
@@ -392,6 +392,7 @@ export class KeyValueReminderRepository implements ReminderRepository {
 }
 
 export const reminderRepository: ReminderRepository =
-  Platform.OS === "web"
-    ? new KeyValueReminderRepository()
-    : new SqliteReminderRepository();
+  createRuntimeBackendProxy<ReminderRepository>(
+    () => new KeyValueReminderRepository(),
+    () => new SqliteReminderRepository()
+  );

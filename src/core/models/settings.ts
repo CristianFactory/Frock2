@@ -66,6 +66,8 @@ export const ALL_DASHBOARD_QUICK_ACTIONS: readonly DashboardQuickActionId[] = [
 
 export type DashboardModuleId =
   | "egg_collection"
+  | "available_eggs"
+  | "weather"
   | "orders_customers"
   | "autoconsumo"
   | "my_hens"
@@ -86,9 +88,11 @@ export interface DashboardLayoutConfig {
 
 export const ALL_DASHBOARD_MODULES: readonly DashboardModuleId[] = [
   "egg_collection",
+  "weather",
   "orders_customers",
   "autoconsumo",
   "my_hens",
+  "available_eggs",
   "health",
   "feed",
   "economy",
@@ -98,9 +102,11 @@ export const ALL_DASHBOARD_MODULES: readonly DashboardModuleId[] = [
 
 export const SIMPLE_DASHBOARD_MODULES: readonly DashboardModuleId[] = [
   "egg_collection",
+  "weather",
   "orders_customers",
   "autoconsumo",
   "my_hens",
+  "available_eggs",
 ];
 
 export const DEFAULT_DASHBOARD_LAYOUT: DashboardLayoutConfig = {
@@ -128,6 +134,7 @@ export interface AppSettings {
   dailyEggReminder: DailyEggReminderConfig;
   collectionReminder: CollectionReminderConfig;
   dashboardLayout: DashboardLayoutConfig;
+  welcomeGuideCompleted: boolean;
   demoDataEnabled: boolean;
   schemaVersion: number;
 }
@@ -148,6 +155,7 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   dailyEggReminder: DEFAULT_DAILY_EGG_REMINDER,
   collectionReminder: DEFAULT_COLLECTION_REMINDER,
   dashboardLayout: DEFAULT_DASHBOARD_LAYOUT,
+  welcomeGuideCompleted: false,
   demoDataEnabled: true,
   schemaVersion: 10,
 };
