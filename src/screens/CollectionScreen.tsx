@@ -203,7 +203,7 @@ export function CollectionScreen() {
           variant="coleccion"
           locale={locale}
           eyebrow={
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold" style={{ color: "#8B5335" }}>
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold" style={{ color: "#1B4D3E" }}>
               <Sparkles size={13} />
               <span>{catalogUi.progressLabel}</span>
             </div>
@@ -213,7 +213,7 @@ export function CollectionScreen() {
               className="px-2.5 py-0.5 rounded-full text-xs font-extrabold tabular-nums border"
               style={{
                 backgroundColor: "#FAF8F4",
-                borderColor: "#D4A78B",
+                borderColor: "#D8D0BE",
                 color: "#1B4D3E",
               }}
             >

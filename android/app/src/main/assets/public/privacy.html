@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Política de Privacidad — FLOCK</title>
+    <meta
+      name="description"
+      content="Política de privacidad oficial de FLOCK (app.flock.android): almacenamiento local, copias de seguridad, meteorología opcional, notificaciones locales y Google AdMob / UMP."
+    />
+    <meta name="theme-color" content="#1B4D3E" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root {
+        --bg: #FAF8F4;
+        --surface: #FFFFFF;
+        --text: #202821;
+        --muted: #5C655D;
+        --primary: #1B4D3E;
+        --primary-soft: #EAF2EE;
+        --border: #E6E0D3;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121714;
+          --surface: #1A211D;
+          --text: #F2F0EA;
+          --muted: #A9B2AA;
+          --primary: #6CC29F;
+          --primary-soft: #1E332B;
+          --border: #2C3831;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 24px 16px 48px;
+        font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .container {
+        max-width: 780px;
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 12px;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      .back-link:hover {
+        background-color: var(--primary-soft);
+      }
+
+      .card {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 28px 24px;
+        box-shadow: 0 2px 10px rgba(27, 77, 62, 0.05);
+      }
+
+      @media (min-width: 640px) {
+        .card {
+          padding: 40px 44px;
+        }
+      }
+
+      .brand-tag {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background-color: var(--primary-soft);
+        color: var(--primary);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-family: "Fraunces", Georgia, serif;
+        font-size: clamp(1.6rem, 4vw, 2.2rem);
+        line-height: 1.2;
+        color: var(--primary);
+      }
+
+      .updated {
+        margin: 0 0 24px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      h2 {
+        margin: 28px 0 10px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 1.15rem;
+        color: var(--text);
+      }
+
+      h2:first-of-type {
+        margin-top: 8px;
+      }
+
+      p {
+        margin: 0 0 12px;
+        font-size: 0.97rem;
+      }
+
+      ul {
+        margin: 0 0 14px;
+        padding-left: 20px;
+      }
+
+      li {
+        margin-bottom: 6px;
+        font-size: 0.96rem;
+      }
+
+      a.contact-link {
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: underline;
+      }
+
+      .meta-box {
+        background-color: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin: 12px 0 16px;
+      }
+
+      .meta-box ul {
+        margin: 0;
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .meta-box li:last-child {
+        margin-bottom: 0;
+      }
+
+      .footer {
+        margin-top: 22px;
+        text-align: center;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      @media print {
+        body {
+          background: #FFFFFF;
+          color: #000000;
+          padding: 0;
+        }
+        .topbar,
+        .footer {
+          display: none;
+        }
+        .card {
+          border: none;
+          box-shadow: none;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <div class="topbar">
+        <a class="back-link" href="./">← Volver a FLOCK</a>
+      </div>
+
+      <article class="card">
+        <span class="brand-tag">FLOCK · app.flock.android</span>
+        <h1>POLÍTICA DE PRIVACIDAD DE FLOCK</h1>
+        <p class="updated">Última actualización: 17 de diciembre de 2026</p>
+
+        <h2>1. Responsable de la aplicación</h2>
+        <p>
+          FLOCK es una aplicación diseñada para ayudar a gestionar pequeños gallineros, controlar la
+          producción de huevos, registrar gastos, gestionar clientes y pedidos y organizar el
+          cuidado de las gallinas.
+        </p>
+        <div class="meta-box">
+          <ul>
+            <li><strong>Aplicación:</strong> FLOCK</li>
+            <li><strong>Identificador:</strong> app.flock.android</li>
+            <li>
+              <strong>Desarrollador o responsable:</strong> Cristian Martinez
+            </li>
+            <li>
+              <strong>Contacto de privacidad:</strong>
+              <a class="contact-link" href="mailto:cristianmartinez.app@gmail.com">cristianmartinez.app@gmail.com</a>
+            </li>
+          </ul>
+        </div>
+        <p>
+          Esta política explica qué información se utiliza, dónde se almacena y con quién puede
+          compartirse cuando utilizas FLOCK.
+        </p>
+
+        <h2>2. Funcionamiento y almacenamiento de los datos</h2>
+        <p>
+          FLOCK está diseñada para funcionar sin necesidad de crear una cuenta ni utilizar un
+          servicio centralizado de almacenamiento de datos.
+        </p>
+        <p>La información que introduces en la aplicación se almacena principalmente en el propio dispositivo.</p>
+        <p>Puede incluir:</p>
+        <ul>
+          <li>Información sobre gallineros y grupos de gallinas.</li>
+          <li>Registros de recogida y producción de huevos.</li>
+          <li>Información sobre alimentación, salud y cuidados de los animales.</li>
+          <li>Gastos, ingresos y estadísticas.</li>
+          <li>Nombres y datos de contacto de clientes que decidas registrar.</li>
+          <li>Pedidos, entregas, pagos y autoconsumo.</li>
+          <li>Fotografías de gallinas.</li>
+          <li>Preferencias, recordatorios y configuración de la aplicación.</li>
+          <li>Progreso de la colección y créditos de la aplicación.</li>
+        </ul>
+        <p>Estos datos se utilizan exclusivamente para ofrecer las funciones de gestión de FLOCK.</p>
+        <p>El desarrollador no recibe automáticamente estos registros mediante un servidor propio.</p>
+
+        <h2>3. Copias de seguridad</h2>
+        <p>
+          FLOCK permite exportar e importar copias de seguridad para que puedas conservar o
+          trasladar tus datos.
+        </p>
+        <p>
+          Los archivos exportados se guardan o comparten mediante las funciones disponibles en tu
+          dispositivo.
+        </p>
+        <p>
+          Si decides guardar una copia en un servicio externo, como Google Drive u otro proveedor,
+          el tratamiento de ese archivo también estará sujeto a las condiciones y políticas de dicho
+          proveedor.
+        </p>
+        <p>El desarrollador no recibe automáticamente las copias de seguridad exportadas.</p>
+
+        <h2>4. Ubicación y meteorología</h2>
+        <p>FLOCK incluye una función meteorológica opcional.</p>
+        <p>
+          Si decides utilizarla, puedes proporcionar una localidad manualmente o autorizar el acceso
+          a la ubicación aproximada del dispositivo.
+        </p>
+        <p>
+          La ubicación se utiliza para consultar información meteorológica y mostrar previsiones
+          relacionadas con tu zona.
+        </p>
+        <p>
+          Dependiendo de la plataforma y del servicio disponible, las consultas pueden utilizar
+          proveedores externos como:
+        </p>
+        <ul>
+          <li>OpenWeatherMap.</li>
+          <li>MET Norway.</li>
+          <li>BigDataCloud.</li>
+        </ul>
+        <p>
+          Estos proveedores pueden recibir información técnica de la solicitud y datos de ubicación
+          necesarios para ofrecer el servicio.
+        </p>
+        <p>
+          La ubicación no es necesaria para utilizar las funciones principales de gestión del
+          gallinero.
+        </p>
+        <p>
+          Puedes denegar el permiso de ubicación y utilizar una localidad introducida manualmente.
+        </p>
+
+        <h2>5. Publicidad y Google AdMob</h2>
+        <p>
+          FLOCK utiliza Google Mobile Ads (AdMob) para ofrecer anuncios de vídeo recompensados.
+        </p>
+        <p>La publicidad es voluntaria. El usuario decide cuándo desea ver un anuncio.</p>
+        <p>
+          Al completar correctamente un anuncio recompensado, FLOCK concede un crédito para utilizar
+          en la colección de gallinas.
+        </p>
+        <p>
+          La visualización de anuncios no es necesaria para utilizar las funciones principales de
+          gestión del gallinero.
+        </p>
+        <p>
+          El SDK de Google Mobile Ads puede recopilar y compartir determinados datos técnicos, entre
+          ellos:
+        </p>
+        <ul>
+          <li>Dirección IP, que puede utilizarse para estimar la ubicación general.</li>
+          <li>Identificadores del dispositivo y publicitarios.</li>
+          <li>Interacciones con la aplicación y los anuncios.</li>
+          <li>Información de diagnóstico y rendimiento.</li>
+        </ul>
+        <p>
+          Estos datos pueden utilizarse para proporcionar publicidad, medir su rendimiento, realizar
+          análisis y prevenir el fraude.
+        </p>
+        <p>Google trata esta información conforme a sus propias políticas de privacidad y condiciones.</p>
+
+        <h2>6. Consentimiento y preferencias publicitarias</h2>
+        <p>
+          FLOCK integra la plataforma Google User Messaging Platform (UMP) para gestionar las
+          preferencias de consentimiento publicitario cuando corresponda.
+        </p>
+        <p>
+          En función de la ubicación del usuario y de los requisitos aplicables, Google puede
+          mostrar un formulario para solicitar o gestionar el consentimiento.
+        </p>
+        <p>
+          Puedes volver a consultar las opciones de privacidad publicitaria desde los ajustes de
+          FLOCK cuando estén disponibles.
+        </p>
+        <p>
+          La disponibilidad de anuncios y su personalización dependerá de las decisiones de
+          consentimiento, la configuración aplicable y las condiciones del servicio publicitario.
+        </p>
+
+        <h2>7. Notificaciones</h2>
+        <p>
+          FLOCK puede utilizar notificaciones locales para recordatorios relacionados con la
+          recogida de huevos, las tareas del gallinero y los retos de la colección.
+        </p>
+        <p>Estas notificaciones se programan en el propio dispositivo.</p>
+        <p>
+          El permiso de notificaciones es opcional y puedes modificarlo desde los ajustes de Android.
+        </p>
+
+        <h2>8. Compartición de información</h2>
+        <p>
+          FLOCK no vende los registros del gallinero, los datos de clientes ni la información de
+          gestión introducida por el usuario.
+        </p>
+        <p>Los datos pueden salir del dispositivo en los siguientes casos:</p>
+        <ul>
+          <li>Cuando se realizan consultas meteorológicas a los proveedores correspondientes.</li>
+          <li>Cuando se utiliza Google AdMob para mostrar publicidad.</li>
+          <li>Cuando el usuario decide exportar o compartir una copia de seguridad.</li>
+          <li>Cuando una obligación legal exige facilitar determinada información.</li>
+        </ul>
+        <p>
+          Los proveedores externos aplican sus propias políticas de privacidad y condiciones de
+          tratamiento de datos.
+        </p>
+
+        <h2>9. Seguridad</h2>
+        <p>
+          FLOCK utiliza almacenamiento local en el dispositivo y las comunicaciones con servicios
+          externos se realizan mediante conexiones de red seguras cuando dichos servicios las
+          proporcionan.
+        </p>
+        <p>El usuario debe proteger su dispositivo y las copias de seguridad que exporte.</p>
+        <p>
+          Ningún sistema de almacenamiento o transmisión de información puede garantizar una
+          seguridad absoluta.
+        </p>
+
+        <h2>10. Conservación y eliminación de datos</h2>
+        <p>
+          Los registros de gestión se conservan en el dispositivo mientras permanezcan almacenados
+          en la aplicación.
+        </p>
+        <p>
+          Puedes modificar o eliminar la información desde las funciones disponibles en FLOCK o
+          eliminar los datos de la aplicación mediante los ajustes del dispositivo.
+        </p>
+        <p>
+          La desinstalación de FLOCK puede eliminar los datos locales que no se hayan guardado
+          previamente en una copia de seguridad.
+        </p>
+        <p>
+          Las copias de seguridad exportadas deben eliminarse por separado desde el lugar donde se
+          hayan guardado.
+        </p>
+        <p>
+          Los datos tratados por proveedores externos se conservarán conforme a sus propias
+          políticas y plazos.
+        </p>
+
+        <h2>11. Derechos de privacidad</h2>
+        <p>
+          Cuando resulte aplicable la normativa de protección de datos, puedes ejercer tus derechos
+          de acceso, rectificación, supresión, limitación del tratamiento, oposición y portabilidad.
+        </p>
+        <p>
+          Para realizar una consulta o ejercer tus derechos respecto a los tratamientos de los que
+          sea responsable el desarrollador, puedes escribir a:
+        </p>
+        <p>
+          <a class="contact-link" href="mailto:cristianmartinez.app@gmail.com">cristianmartinez.app@gmail.com</a>
+        </p>
+        <p>
+          Si consideras que tus derechos no han sido atendidos correctamente, puedes presentar una
+          reclamación ante la autoridad de protección de datos competente.
+        </p>
+
+        <h2>12. Privacidad de menores</h2>
+        <p>
+          FLOCK es una herramienta de gestión dirigida al público general y no está diseñada
+          específicamente para niños.
+        </p>
+        <p>No se solicita deliberadamente información personal de menores.</p>
+
+        <h2>13. Cambios en esta política</h2>
+        <p>
+          Esta política puede actualizarse cuando se incorporen nuevas funciones, cambien los
+          proveedores externos o se modifiquen las prácticas de tratamiento de datos.
+        </p>
+        <p>
+          La versión vigente estará disponible en la dirección pública de la política de privacidad
+          de FLOCK.
+        </p>
+
+        <h2>14. Contacto</h2>
+        <p>Para cualquier pregunta relacionada con esta política o con la privacidad de FLOCK:</p>
+        <div class="meta-box">
+          <ul>
+            <li>
+              <strong>Responsable:</strong> Cristian Martinez
+            </li>
+            <li>
+              <strong>Correo electrónico:</strong>
+              <a class="contact-link" href="mailto:cristianmartinez.app@gmail.com">cristianmartinez.app@gmail.com</a>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <footer class="footer">FLOCK · app.flock.android</footer>
+    </main>
+  </body>
+</html>

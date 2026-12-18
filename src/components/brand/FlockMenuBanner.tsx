@@ -20,54 +20,38 @@ interface BannerPaletteStyle {
   shadow: string;
 }
 
+const UNIFIED_BANNER_PALETTE: Omit<BannerPaletteStyle, "imageSrc"> = {
+  bg: "#F9F5EC",
+  border: "#D8D0BE",
+  titleColor: "#1B4D3E",
+  subtitleColor: "#3D4942",
+  shadow: "0 4px 14px rgba(27, 77, 62, 0.08)",
+};
+
 const BANNER_STYLES: Record<FlockMenuBannerVariant, BannerPaletteStyle> = {
   inicio: {
-    bg: "#F6F7F1",
-    border: "#BFD4C7",
-    titleColor: "#1B4D3E",
-    subtitleColor: "#2E3E37",
+    ...UNIFIED_BANNER_PALETTE,
     imageSrc: inicioArt,
-    shadow: "0 4px 16px rgba(27, 77, 62, 0.08)",
   },
   gallinas: {
-    bg: "#1F4E3A",
-    border: "#184130",
-    titleColor: "#FAF8F4",
-    subtitleColor: "#DCEAE2",
+    ...UNIFIED_BANNER_PALETTE,
     imageSrc: gallinasArt,
-    shadow: "0 6px 18px rgba(20, 58, 43, 0.22)",
   },
   produccion: {
-    bg: "#F9F5EC",
-    border: "#1B4D3E",
-    titleColor: "#1B4D3E",
-    subtitleColor: "#2E3E37",
+    ...UNIFIED_BANNER_PALETTE,
     imageSrc: produccionArt,
-    shadow: "0 4px 14px rgba(27, 77, 62, 0.08)",
   },
   economia: {
-    bg: "#1F4E3A",
-    border: "#184130",
-    titleColor: "#FAF8F4",
-    subtitleColor: "#E4C47A",
+    ...UNIFIED_BANNER_PALETTE,
     imageSrc: economiaArt,
-    shadow: "0 6px 18px rgba(20, 58, 43, 0.22)",
   },
   coleccion: {
-    bg: "#F6E6D7",
-    border: "#D4A78B",
-    titleColor: "#1B4D3E",
-    subtitleColor: "#333C38",
+    ...UNIFIED_BANNER_PALETTE,
     imageSrc: coleccionArt,
-    shadow: "0 4px 14px rgba(176, 126, 94, 0.14)",
   },
   modulos: {
-    bg: "#E1EDE3",
-    border: "#9EBFAB",
-    titleColor: "#1B4D3E",
-    subtitleColor: "#2D3D36",
+    ...UNIFIED_BANNER_PALETTE,
     imageSrc: modulosArt,
-    shadow: "0 4px 14px rgba(27, 77, 62, 0.10)",
   },
 };
 

@@ -58,6 +58,7 @@ export interface CollectionCopyPack {
     privacyOptionsTitle: string;
     privacyOptionsSubtitle: string;
     privacyOptionsCta: string;
+    privacyPolicyCta: string;
     cooldownMsg: (seconds: number) => string;
     closeCta: string;
     termsNote: string;
@@ -251,6 +252,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       privacyOptionsSubtitle:
         "Gestiona tus preferencias de consentimiento para anuncios recompensados en FLOCK.",
       privacyOptionsCta: "Opciones de privacidad de anuncios",
+      privacyPolicyCta: "Política de privacidad",
       cooldownMsg: (s) => `Ahora mismo no hay anuncios disponibles. Inténtalo de nuevo en ${s} s.`,
       closeCta: "Cerrar",
       termsNote:
@@ -484,6 +486,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       privacyOptionsSubtitle:
         "Manage your consent preferences for optional rewarded ads in FLOCK.",
       privacyOptionsCta: "Ad privacy options",
+      privacyPolicyCta: "Privacy Policy",
       cooldownMsg: (s) => `No ads available right now. Try again in ${s}s.`,
       closeCta: "Close",
       termsNote:
@@ -717,6 +720,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       privacyOptionsSubtitle:
         "Gérez vos préférences de consentement pour les annonces récompensées dans FLOCK.",
       privacyOptionsCta: "Options de confidentialité",
+      privacyPolicyCta: "Politique de confidentialité",
       cooldownMsg: (s) => `Aucune annonce disponible pour le moment ; réessayez dans ${s} s.`,
       closeCta: "Fermer",
       termsNote:
@@ -947,6 +951,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       privacyOptionsSubtitle:
         "Kudeatu FLOCKeko saritutako iragarkietarako baimen-lehentasunak.",
       privacyOptionsCta: "Pribatutasun-aukerak",
+      privacyPolicyCta: "Pribatutasun-politika",
       cooldownMsg: (s) => `Une honetan ez dago iragarkirik eskuragarri; saiatu ${s} s barru.`,
       closeCta: "Itxi",
       termsNote:
@@ -1172,6 +1177,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       privacyOptionsSubtitle:
         "Gerir as preferências de consentimento para anúncios premiados no FLOCK.",
       privacyOptionsCta: "Opções de privacidade",
+      privacyPolicyCta: "Política de privacidade",
       cooldownMsg: (s) => `Sem anúncios disponíveis neste momento; tente novamente em ${s}s.`,
       closeCta: "Fechar",
       termsNote:

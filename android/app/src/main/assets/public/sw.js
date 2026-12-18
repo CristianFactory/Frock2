@@ -86,8 +86,11 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "url": "pwa-192x192.png",
     "revision": "02c2c54244469d6560641e3f0be87569"
   }, {
+    "url": "privacy.html",
+    "revision": "878f83607f5d49a78dc1d98e97e7657a"
+  }, {
     "url": "index.html",
-    "revision": "40fb1b60c0f959501030f33e1c152484"
+    "revision": "ce6a4a9d54f5444a1e4abe111fe35a04"
   }, {
     "url": "favicon.svg",
     "revision": "ee4f9ddcb3c5ecd3dd4c9054e86026af"
@@ -260,37 +263,37 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "url": "flock-collection/badges/expert.png",
     "revision": "a743449ed7b7929f6cb3b315c0eb55bc"
   }, {
-    "url": "assets/web-mXCTwM7_.js",
+    "url": "assets/web-kjtuZISb.js",
     "revision": null
   }, {
-    "url": "assets/web-ho129aFy.js",
+    "url": "assets/web-Ok93r8cL.js",
     "revision": null
   }, {
-    "url": "assets/web-Dogs1urt.js",
+    "url": "assets/web-DGR3sAFm.js",
     "revision": null
   }, {
-    "url": "assets/web-DDLvYJ_l.js",
+    "url": "assets/web-CCspRV3f.js",
     "revision": null
   }, {
-    "url": "assets/web-D6yFTFOa.js",
+    "url": "assets/web-BUM1re6w.js",
     "revision": null
   }, {
-    "url": "assets/web-C_5GmOYB.js",
+    "url": "assets/web-BOpTSed5.js",
     "revision": null
   }, {
-    "url": "assets/web-C0aqlLmV.js",
+    "url": "assets/web-BO617QTK.js",
     "revision": null
   }, {
-    "url": "assets/web-BypbdhjL.js",
+    "url": "assets/web-9ujydIA2.js",
     "revision": null
   }, {
-    "url": "assets/web-B0jfcwCI.js",
+    "url": "assets/web-9DGYXIhH.js",
     "revision": null
   }, {
-    "url": "assets/index-aT--DexV.js",
+    "url": "assets/index-XWtgmbxl.css",
     "revision": null
   }, {
-    "url": "assets/index-Cj8ysuyA.css",
+    "url": "assets/index-BGat5efS.js",
     "revision": null
   }, {
     "url": "assets/images/splash-icon.png",

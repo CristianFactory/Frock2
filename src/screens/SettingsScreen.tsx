@@ -921,6 +921,20 @@ export function SettingsScreen() {
             <div className="pt-2">
               <PWAInstallButton />
             </div>
+            <div className="pt-2 mt-2 border-t" style={{ borderColor: palette.border }}>
+              <a
+                href="./privacy.html"
+                className="min-h-[40px] px-3.5 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 no-underline"
+                style={{
+                  backgroundColor: palette.surface,
+                  borderColor: palette.border,
+                  color: palette.primary,
+                }}
+              >
+                <ShieldCheck size={14} />
+                <span>{collectionCopy.creditsModal.privacyPolicyCta}</span>
+              </a>
+            </div>
             {privacyOptionsRequired ? (
               <div className="pt-2 mt-2 border-t" style={{ borderColor: palette.border }}>
                 <div className="text-xs font-bold mb-1" style={{ color: palette.text }}>
