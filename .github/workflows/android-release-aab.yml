@@ -1,4 +1,4 @@
-name: FLOCK Android Release AAB + APK
+name: FLOCK Android APK
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   build-release:
-    name: Build and sign Google Play AAB and test APK
+    name: Build and sign FLOCK APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -80,25 +80,17 @@ jobs:
           keyPassword=$KEY_PASSWORD
           EOF
 
-      - name: Build signed Android App Bundle
-        working-directory: android
-        run: ./gradlew bundleRelease --no-daemon
-
-      - name: Build signed Android APK for testing
+      - name: Build signed Android APK
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon
 
-      - name: Verify release files exist
-        run: |
-          test -s android/app/build/outputs/bundle/release/app-release.aab
-          test -s android/app/build/outputs/apk/release/app-release.apk
+      - name: Verify APK exists
+        run: test -s android/app/build/outputs/apk/release/app-release.apk
 
-      - name: Upload signed AAB and APK
+      - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: FLOCK-Android-Release-AAB-APK
-          path: |
-            android/app/build/outputs/bundle/release/app-release.aab
-            android/app/build/outputs/apk/release/app-release.apk
+          name: FLOCK-Android-APK
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
