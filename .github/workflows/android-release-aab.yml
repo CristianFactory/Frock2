@@ -1,0 +1,91 @@
+name: FLOCK Android Release AAB
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-release:
+    name: Build and sign Google Play AAB
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate release signing secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.FLOCK_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.FLOCK_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.FLOCK_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.FLOCK_KEY_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_BASE64" || (echo "::error::Missing FLOCK_KEYSTORE_BASE64 secret" && exit 1)
+          test -n "$KEYSTORE_PASSWORD" || (echo "::error::Missing FLOCK_KEYSTORE_PASSWORD secret" && exit 1)
+          test -n "$KEY_ALIAS" || (echo "::error::Missing FLOCK_KEY_ALIAS secret" && exit 1)
+          test -n "$KEY_PASSWORD" || (echo "::error::Missing FLOCK_KEY_PASSWORD secret" && exit 1)
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Run tests
+        run: bun run test
+
+      - name: TypeScript validation
+        run: bun run lint
+
+      - name: Build web assets
+        run: bun run build
+
+      - name: Sync Capacitor Android
+        run: bunx cap sync android
+
+      - name: Configure release signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.FLOCK_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.FLOCK_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.FLOCK_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.FLOCK_KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/flock-release-key.keystore
+          cat > android/keystore.properties <<EOF
+          storeFile=flock-release-key.keystore
+          storePassword=$KEYSTORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
+          EOF
+
+      - name: Build signed Android App Bundle
+        working-directory: android
+        run: ./gradlew bundleRelease --no-daemon
+
+      - name: Verify AAB exists
+        run: test -s android/app/build/outputs/bundle/release/app-release.aab
+
+      - name: Upload signed AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: FLOCK-Android-Release-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14
