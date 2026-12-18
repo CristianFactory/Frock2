@@ -4,6 +4,7 @@ import {
   Check,
   Database,
   Download,
+  ExternalLink,
   FileSpreadsheet,
   Plus,
   ShieldCheck,
@@ -903,6 +904,20 @@ export function SettingsScreen() {
                 {t.settings.offlineStatusValue}
               </span>
             </div>
+            <a
+              href="https://cristianfactory.github.io/Frock2/privacy-policy.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[40px] px-3.5 py-2 rounded-xl border text-xs font-bold inline-flex items-center justify-between gap-2 mt-2"
+              style={{
+                backgroundColor: palette.surface,
+                borderColor: palette.border,
+                color: palette.primary,
+              }}
+            >
+              <span>{{ es: "Política de privacidad", en: "Privacy policy", fr: "Politique de confidentialité", eu: "Pribatutasun-politika", pt: "Política de privacidade" }[locale] ?? "Privacy policy"}</span>
+              <ExternalLink size={14} />
+            </a>
             <div className="pt-2">
               <PWAInstallButton />
             </div>
