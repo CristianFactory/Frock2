@@ -6,6 +6,7 @@
   body,
   #root {
     min-height: 100%;
+    min-height: 100dvh;
     font-family: "Plus Jakarta Sans", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -27,6 +28,12 @@
 
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Keep the native Android tab bar above the system navigation controls.
+   Android WebView may report a zero safe-area inset even with edge-to-edge enabled. */
+.flock-native-bottom-nav {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 48px);
 }
 
 @keyframes flockPop {
