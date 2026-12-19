@@ -26,7 +26,7 @@
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-5760333663325751~9784636343" />
+            android:value="ca-app-pub-5760333663325751~5551146788" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
