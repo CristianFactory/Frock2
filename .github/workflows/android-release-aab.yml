@@ -1,4 +1,4 @@
-name: FLOCK Android APK
+name: OILOAK Android APK
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   build-release:
-    name: Build and sign FLOCK APK
+    name: Build and sign OILOAK APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -90,7 +90,7 @@ jobs:
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: FLOCK-Android-APK
+          name: OILOAK-Android-APK
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
