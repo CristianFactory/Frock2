@@ -36,7 +36,7 @@ export function SplashScreen({ locale = "es" }: { locale?: SupportedLocale }) {
             className="font-brand text-4xl sm:text-5xl font-bold tracking-[0.06em] leading-none"
             style={{ color: resolvedScheme === "dark" ? "#FAF8F4" : "#1B4D3E" }}
           >
-            FLOCK
+            OILOAK
           </h1>
           <p
             className="mt-2.5 text-base sm:text-lg font-semibold tracking-tight"
