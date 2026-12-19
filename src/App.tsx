@@ -334,7 +334,7 @@ function FlockAppShell() {
             config: settings.collectionReminder,
             collectionState: colState,
             creditBalance,
-            title: `FLOCK · ${collectionCopy.weeklyChallenge.title}`,
+            title: `OILOAK · ${collectionCopy.weeklyChallenge.title}`,
             messages: collectionCopy.collectionReminders.messages,
           }),
         ]);
@@ -395,7 +395,7 @@ function FlockAppShell() {
       if (lastCollectionNotifKeyRef.current === dedupeKey) return;
       lastCollectionNotifKeyRef.current = dedupeKey;
 
-      const title = `FLOCK · ${collectionCopy.weeklyChallenge.title}`;
+      const title = `OILOAK · ${collectionCopy.weeklyChallenge.title}`;
       const body = collectionCopy.collectionReminders.messages[evaluation.slot];
       await updateSettings({
         collectionReminder: markCollectionReminderNotified(settings.collectionReminder, now),
