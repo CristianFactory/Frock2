@@ -56,8 +56,8 @@ export default defineConfig(({mode}) => {
         ],
         manifest: {
           id: '/',
-          name: 'FLOCK — Tu granja en el móvil',
-          short_name: 'FLOCK',
+          name: 'OILOAK — Tu granja en el móvil',
+          short_name: 'OILOAK',
           description:
             'Gestión integral de gallineros, producción de huevos, salud, alimentación y economía avícola.',
           theme_color: '#1B4D3E',
