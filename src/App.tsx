@@ -573,7 +573,7 @@ function FlockAppShell() {
 
   return (
     <div
-      className="min-h-screen flex flex-col lg:flex-row transition-colors"
+      className="min-h-[100dvh] flex flex-col lg:flex-row transition-colors"
       style={{ backgroundColor: palette.background, color: palette.text }}
     >
       {/* Desktop Sidebar aligned to Modules Drawer visual design */}
@@ -697,11 +697,11 @@ function FlockAppShell() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0">{renderScreen()}</main>
+      <main className="flex-1 min-w-0 min-h-0">{renderScreen()}</main>
 
       {/* Mobile 6-Tab Bottom Bar with real env(safe-area-inset-bottom) */}
       <nav
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t pb-safe transition-colors"
+        className={`lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t transition-colors ${isNativeAndroidRuntime() ? "flock-native-bottom-nav" : "pb-safe"}`}
         style={{
           backgroundColor: palette.surface,
           borderColor: palette.border,
