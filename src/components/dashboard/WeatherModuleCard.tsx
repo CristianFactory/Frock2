@@ -570,8 +570,8 @@ export function WeatherModuleCard({
             <div className="text-[11px] font-bold" style={{ color: palette.textMuted }}>
               {weatherCopy.upcomingDaysTitle}
             </div>
-            <div className="grid grid-cols-4 sm:grid-cols-5 gap-1.5">
-              {activeForecast.daily.slice(0, 5).map((day) => (
+            <div className="grid grid-cols-4 gap-1.5">
+              {activeForecast.daily.slice(0, 4).map((day) => (
                 <div
                   key={day.dateIso}
                   className="rounded-xl border px-2 py-2 flex flex-col items-center text-center gap-1"
