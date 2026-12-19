@@ -7,7 +7,7 @@ import { useFlockTheme } from "../../theme/ThemeProvider";
 import { FlockOfficialMark } from "./FlockArtwork";
 
 /**
- * Official FLOCK brand emblem slot rendered across sidebars, drawers,
+ * Official OILOAK brand emblem slot rendered across sidebars, drawers,
  * settings brand preview, and module headers.
  */
 export function FlockLogoSlot({
@@ -34,7 +34,7 @@ export function FlockLogoSlot({
       >
         <img
           src={logoSrc}
-          alt="FLOCK"
+          alt="OILOAK"
           referrerPolicy="no-referrer"
           className="w-full h-full object-contain p-1"
         />
@@ -167,7 +167,7 @@ export function FlockBrandDivider({ className = "" }: { className?: string }) {
 /**
  * Redesigned Dashboard Brand Header combining:
  * - Reserved logo crest slot
- * - Characteristic editorial FLOCK wordmark
+ * - Characteristic editorial OILOAK wordmark
  * - Configurable & translated brand phrase + optional farm name
  * - Secondary hen & egg botanical line art
  * - Clean integrated farm status row
@@ -216,7 +216,7 @@ export function FlockBrandHeader({
                 className="font-brand text-[25px] sm:text-[28px] font-bold tracking-[0.03em] leading-none"
                 style={{ color: palette.primary }}
               >
-                FLOCK
+                OILOAK
               </span>
               {farmName ? (
                 <span
@@ -290,7 +290,7 @@ export function FlockBrandHeader({
 
 /**
  * Cohesive module intro strip used across secondary modules so every screen
- * shares FLOCK's natural rural tone without heavy vertical overhead.
+ * shares OILOAK's natural rural tone without heavy vertical overhead.
  */
 export function FlockModuleBanner({
   title,
