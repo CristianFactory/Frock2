@@ -3,7 +3,7 @@ import { KeyboardResize } from "@capacitor/keyboard";
 
 const config: CapacitorConfig = {
   appId: "app.flock.android",
-  appName: "FLOCK",
+  appName: "OILOAK",
   webDir: "dist",
   server: {
     androidScheme: "https",
