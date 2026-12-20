@@ -163,10 +163,10 @@ function setupCapacitorAdMobWindow(options: {
 
 describe("FLOCK — AdMob Rewarded Video Ads (13 pruebas obligatorias)", () => {
   it("verifica configuración definitiva, AndroidManifest.xml, copia exacta y ausencia del ID 0216", () => {
-    assert.equal(FLOCK_ADMOB_APP_ID, "ca-app-pub-5760333663325751~5551146788");
-    assert.equal(FLOCK_ADMOB_REWARDED_UNIT_ID, "ca-app-pub-5760333663325751/2484471060");
-    assert.equal(AD_CONFIG.productionAppId, "ca-app-pub-5760333663325751~5551146788");
-    assert.equal(AD_CONFIG.productionRewardedUnitId, "ca-app-pub-5760333663325751/2484471060");
+    assert.equal(FLOCK_ADMOB_APP_ID, "ca-app-pub-5760333663325751~9784636343");
+    assert.equal(FLOCK_ADMOB_REWARDED_UNIT_ID, "ca-app-pub-5760333663325751/7482585256");
+    assert.equal(AD_CONFIG.productionAppId, "ca-app-pub-5760333663325751~9784636343");
+    assert.equal(AD_CONFIG.productionRewardedUnitId, "ca-app-pub-5760333663325751/7482585256");
     assert.equal(AD_CONFIG.adType, "rewarded_video");
     assert.equal(AD_CONFIG.rewardCreditsAmount, 1);
     assert.equal(COLLECTION_CONFIG.unlockCostCredits, 10);
@@ -182,7 +182,7 @@ describe("FLOCK — AdMob Rewarded Video Ads (13 pruebas obligatorias)", () => {
     );
     const manifest = fs.readFileSync(manifestPath, "utf8");
     assert.ok(manifest.includes('com.google.android.gms.ads.APPLICATION_ID'));
-    assert.ok(manifest.includes("ca-app-pub-5760333663325751~5551146788"));
+    assert.ok(manifest.includes("ca-app-pub-5760333663325751~9784636343"));
 
     // Exact Spanish UX strings required by FLOCK spec
     const es = COLLECTION_COPY.es.creditsModal;
@@ -539,14 +539,14 @@ describe("FLOCK — AdMob Rewarded Video Ads (13 pruebas obligatorias)", () => {
     const prodService = new RewardedAdService(credits, { isTestModeOverride: false });
 
     assert.equal(prodService.isUsingTestAds(), false);
-    assert.equal(prodService.getActiveAppId(), "ca-app-pub-5760333663325751~5551146788");
-    assert.equal(prodService.getActiveAdUnitId(), "ca-app-pub-5760333663325751/2484471060");
+    assert.equal(prodService.getActiveAppId(), "ca-app-pub-5760333663325751~9784636343");
+    assert.equal(prodService.getActiveAdUnitId(), "ca-app-pub-5760333663325751/7482585256");
 
     const { controls, restore } = setupCapacitorAdMobWindow({});
     try {
       await prodService.initializeAndPreload();
       assert.equal(controls.initCalls[0]?.initializeForTesting, false);
-      assert.equal(controls.prepareCalls[0]?.adId, "ca-app-pub-5760333663325751/2484471060");
+      assert.equal(controls.prepareCalls[0]?.adId, "ca-app-pub-5760333663325751/7482585256");
       assert.equal(controls.prepareCalls[0]?.isTesting, false);
     } finally {
       restore();
