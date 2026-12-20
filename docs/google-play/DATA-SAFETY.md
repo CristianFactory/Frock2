@@ -1,69 +1,78 @@
-# Data safety — análisis previo de OILOAK
+# OILOAK — Guía para Seguridad de los Datos (Data Safety)
 
-**Importante:** este documento es una guía de análisis, no una declaración ya presentada ni una garantía de que Google clasifique automáticamente cada dato de una forma concreta. La declaración debe reflejar el comportamiento de la versión exacta enviada y las prácticas de todos los SDK integrados.
+Basado directamente en la inspección del código real de OILOAK (`AndroidManifest.xml`, `src/core/ads/rewardedAdService.ts`, `src/core/weather/weatherService.ts`, `src/core/notifications/`, `src/core/database/` y `src/core/backup/`).
 
-## Arquitectura y datos propios
+> **Importante:** No declares que «la aplicación no recopila ni comparte ningún dato». Aunque los datos de gestión del gallinero se guardan únicamente en local, **el SDK de Google Mobile Ads (AdMob) y los servicios meteorológicos opcionales sí transmiten datos a terceros**.
 
-La aplicación no requiere una cuenta ni un servidor propio para su gestión ordinaria. Según la auditoría, los registros de gallinero se guardan en SQLite local; ajustes y estado en Preferences; fotografías y archivos en el sistema de archivos del dispositivo.
+---
 
-Los datos introducidos por el usuario pueden incluir:
-- Información de gallinas, grupos y gallineros.
-- Producción y recogida de huevos.
-- Alimentación, agua, salud y cuidados.
-- Autoconsumo.
-- Clientes, pedidos, entregas, pagos, gastos e ingresos.
-- Fotografías, recordatorios, preferencias y progreso de colección.
+## 1. Separación real de datos en OILOAK
 
-El almacenamiento local por sí solo no equivale a recopilación o transmisión al desarrollador. Sin embargo, las copias exportadas pueden contener datos personales y, si el usuario las comparte con otro proveedor, ese proveedor puede tratarlas.
+### A. Datos almacenados ÚNICAMENTE en el dispositivo (NO salen al desarrollador)
+- Gallineros, grupos de gallinas, fichas individuales y fotografías (`Directory.Data/flock-photos/`).
+- Registros de puesta de huevos, roturas y autoconsumo.
+- Alimentación, stock de pienso, agua, salud, tratamientos y botiquín.
+- Clientes, pedidos, entregas, ventas, pagos, ingresos, gastos y recordatorios.
+- Ajustes de la app (idioma, tema, tamaño de interfaz S/M/L/XL, diseño modular), saldo de créditos y colección de 50 razas.
+- Copias de seguridad JSON exportadas manualmente por el usuario (solo salen del dispositivo si el usuario decide compartirlas o guardarlas en otro servicio).
+- **Motor:** SQLite nativo (`@capacitor-community/sqlite`), Preferences (`@capacitor/preferences`) y Filesystem (`@capacitor/filesystem`). **No hay cuentas de usuario ni servidor propio del desarrollador.**
 
-## Tratamientos de terceros identificados en la política
+### B. Datos transmitidos a proveedores externos (solo cuando se usa la función)
+1. **Servicios meteorológicos (opcionales, desactivados hasta que el usuario los configura)** — `src/core/weather/weatherService.ts`:
+   - **OpenWeatherMap** (`api.openweathermap.org`), **MET Norway** (`api.met.no`) y **BigDataCloud** (`api.bigdatacloud.net`).
+   - Reciben las **coordenadas aproximadas redondeadas** (`roundCoord` a 3 decimales, ~100 m) o el nombre de la localidad buscada, además de datos técnicos de conexión (**dirección IP**).
+   - El permiso `ACCESS_COARSE_LOCATION` solo se solicita si el usuario pulsa «Detectar mi zona ahora».
+2. **Notificaciones locales** (`@capacitor/local-notifications`):
+   - Se programan **únicamente en el dispositivo** (`POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`). No utilizan Firebase Cloud Messaging ni servidores push.
 
-### Google Mobile Ads / AdMob
-La política informa que el SDK publicitario puede tratar dirección IP, identificadores de dispositivo o publicitarios, interacciones con anuncios e información de diagnóstico. Revisar la declaración de Google Play SDK Index y la sección Data safety aplicable a la versión exacta de Google Mobile Ads SDK incorporada en el AAB.
+### C. Datos recopilados/compartidos por SDK de terceros (Google Mobile Ads / AdMob + UMP)
+Según la [documentación oficial de Google para Data Safety de Mobile Ads SDK](https://developers.google.com/admob/android/privacy/play-data-disclosure), la versión Android integra `@capacitor-community/admob@8.5.1` (Google Mobile Ads SDK + UMP), que puede recopilar y compartir automáticamente al inicializar/solicitar anuncios o consentimiento:
+- **Dirección IP** (que puede utilizarse para estimar la **ubicación aproximada**).
+- **Identificadores del dispositivo u otros identificadores** (incluido el **ID de publicidad de Android**, `AD_ID`, y otros IDs de instancia/SDK).
+- **Interacciones con la aplicación / anuncios** (impresiones, toques, finalización de anuncio recompensado).
+- **Registros de fallos y diagnósticos / rendimiento** (métricas técnicas del SDK de anuncios y prevención de fraude).
 
-Comprobar específicamente:
-- Si se recopilan o comparten identificadores de dispositivo u otros identificadores.
-- Si se procesan datos de actividad/interacción con anuncios.
-- Datos de diagnóstico y registros.
-- Dirección IP y datos aproximados de ubicación derivados.
-- Finalidades: publicidad, medición, prevención de fraude y seguridad.
-- Si los datos se cifran en tránsito y si existe mecanismo de solicitud de eliminación aplicable.
+*(En la versión web/PWA no se ejecuta el SDK nativo de AdMob).*
 
-No marcar una respuesta basándose únicamente en que los anuncios son voluntarios: el carácter voluntario del anuncio no elimina el tratamiento de datos del SDK.
+---
 
-### Google UMP
-UMP gestiona el consentimiento y las opciones de privacidad. Revisar qué información procesa el SDK y cómo se presenta el consentimiento en las regiones correspondientes. No confundir la interfaz de consentimiento con una garantía de que no se recopilan datos.
+## 2. Respuestas guía para el formulario Data Safety de Play Console
 
-### Meteorología y geocodificación
-La función meteorológica es opcional. La política identifica OpenWeatherMap, MET Norway y BigDataCloud y explica que puede enviarse una localidad o coordenadas y datos técnicos como la IP. Determinar en el código de la versión final qué proveedor recibe cada solicitud, si se utiliza ubicación del dispositivo o localidad manual y si las coordenadas se transmiten a terceros.
+### Preguntas iniciales
+| Pregunta | Respuesta recomendada | Motivo real |
+|---|---|---|
+| ¿Tu aplicación recopila o comparte alguno de los tipos de datos de usuario obligatorios? | **Sí** | Por el SDK de Google Mobile Ads (AdMob/UMP) y, opcionalmente, la consulta meteorológica. |
+| ¿Todos los datos de usuario recopilados por tu aplicación se cifran en tránsito? | **Sí** | Todas las llamadas (`api.openweathermap.org`, `api.met.no`, `api.bigdatacloud.net`, Google Mobile Ads y UMP) usan **HTTPS/TLS**. |
+| ¿Ofreces una forma para que los usuarios soliciten la eliminación de sus datos? | Revisar según texto vigente de Play Console (no hay cuentas de usuario) | OILOAK **no permite crear cuentas**; todos los datos de gestión se borran desde la app o desinstalándola / borrando datos de Android. Los datos del SDK de Google se gestionan vía Google/UMP. |
 
-### Notificaciones
-Las notificaciones son recordatorios locales. Confirmar que no se usa un servicio push remoto y que los datos de programación permanecen en el dispositivo.
+### Tipos de datos a marcar
 
-## Matriz preliminar para rellenar en Play Console
+#### 1. Ubicación → **Ubicación aproximada**
+- **¿Recopilado?** Sí (opcional — función meteorológica y estimación general por IP del SDK de AdMob).
+- **¿Compartido?** Sí (con Google Mobile Ads y, si el usuario activa la meteo, con el proveedor meteorológico correspondiente).
+- **¿Tratado de forma efímera?** No (AdMob puede retener registros según su política; en OILOAK se guarda localmente en caché 3 h para la previsión).
+- **¿Obligatorio u opcional?** **Opcional** (el usuario puede denegar el permiso de ubicación y/o no usar el tiempo; la meteo también admite ciudad manual).
+- **Finalidad:** Funcionalidad de la aplicación (previsión meteorológica) · Publicidad o marketing y Prevención de fraude/seguridad (AdMob).
 
-| Tipo de dato / actividad | Evidencia y decisión pendiente |
-|---|---|
-| Datos personales introducidos en registros | Guardado local según arquitectura auditada. Confirmar si algún campo o exportación se transmite fuera del dispositivo. |
-| Fotos y archivos | Almacenamiento local. Confirmar si se comparten mediante servicios externos o solo por acción del usuario. |
-| Ubicación aproximada | Permiso ACCESS_COARSE_LOCATION. Determinar si se obtiene ubicación del dispositivo, cuándo se solicita y a qué proveedor se envía. |
-| Identificadores de dispositivo/publicidad | Revisar el manifiesto combinado y la documentación/versión del SDK de AdMob. |
-| Interacciones con anuncios | Revisar declaración del SDK de Google Mobile Ads y las opciones de consentimiento. |
-| Diagnósticos | Revisar declaración del SDK y datos de fallos efectivamente transmitidos. |
-| Dirección IP | Puede ser recibida por servicios externos al realizar solicitudes de red; revisar cada proveedor y el SDK. |
-| Datos de notificaciones | Recordatorios locales; confirmar ausencia de push remoto. |
+#### 2. Actividad en la aplicación → **Interacciones con la aplicación**
+- **¿Recopilado y compartido?** Sí (SDK de Google Mobile Ads: visualización, interacción y finalización de anuncios recompensados).
+- **¿Obligatorio u opcional?** Depende del consentimiento y de si el usuario inicia anuncios recompensados en Android (se recomienda marcar según la guía oficial vigente de Google Mobile Ads; revisar al final si el SDK inicializa UMP/Ads automáticamente).
+- **Finalidad:** Publicidad o marketing · Análisis · Prevención de fraude, seguridad y cumplimiento.
 
-## Preguntas que deben resolverse antes de enviar
+#### 3. Información y rendimiento de la aplicación → **Registros de fallos** y **Diagnósticos**
+- **¿Recopilado y compartido?** Sí (SDK de Google Mobile Ads / UMP).
+- **Finalidad:** Análisis · Prevención de fraude, seguridad y cumplimiento · Funcionalidad de la aplicación (publicidad).
 
-1. ¿Qué versión exacta del SDK de Google Mobile Ads queda incluida en el AAB?
-2. ¿Qué datos y finalidades declara Google para esa versión en su formulario oficial de Data safety?
-3. ¿La ubicación aproximada se solicita solo al activar meteorología? ¿Se transmite al proveedor o se usa localmente?
-4. ¿Qué proveedores se invocan realmente en la compilación final?
-5. ¿Se transmiten diagnósticos o informes de fallos por alguna dependencia?
-6. ¿Se comparte algún dato con terceros además de los servicios descritos?
-7. ¿Qué medidas de cifrado en tránsito aplican a cada conexión?
-8. ¿Existe alguna solicitud de eliminación que deba ofrecerse, dado que no hay cuenta?
+#### 4. Identificadores del dispositivo u otros identificadores
+- **¿Recopilado y compartido?** Sí (Google Mobile Ads SDK: `AD_ID` / IDs de dispositivo y app).
+- **Finalidad:** Publicidad o marketing · Análisis · Prevención de fraude, seguridad y cumplimiento.
 
-## Regla de cumplimentación
+### Tipos de datos que **NO** deben marcarse (salvo que cambie la app)
+- Nombre, correo electrónico, dirección física, teléfono del usuario (no hay registro de cuenta ni envío al desarrollador). *(Los datos de clientes que el propio usuario escribe se guardan solo localmente en el dispositivo).*
+- Fotos y vídeos (se guardan solo en `Directory.Data/flock-photos/` en el dispositivo; no se suben a servidores).
+- Datos financieros de usuario (no hay compras dentro de la app ni pasarelas de pago; las ventas anotadas son registros locales).
+- Contactos, SMS, micrófono, salud del usuario.
 
-Completar Data safety con las respuestas exactas que correspondan a los SDK y al comportamiento real. Si no puede determinarse una respuesta, no adivinar: revisar documentación del proveedor, dependencias y tráfico de la versión de producción antes de enviar. La política de privacidad y el formulario deben ser coherentes.
+> **Importante:** Antes de enviar el formulario, contrasta las casillas exactas con la versión más reciente de la guía oficial de Google:  
+> `https://developers.google.com/admob/android/privacy/play-data-disclosure`
+> porque Google exige declarar el comportamiento del SDK de Mobile Ads incluido en el AAB.

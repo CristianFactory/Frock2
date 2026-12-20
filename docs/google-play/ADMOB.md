@@ -1,66 +1,71 @@
-# AdMob y app-ads.txt — OILOAK
+# OILOAK — Configuración de Google AdMob, `app-ads.txt` y Consentimiento UMP
 
-## Identificadores oficiales
+## 1. Identificadores oficiales (verificados en código)
 
-- **AdMob App ID:** `ca-app-pub-5760333663325751~9784636343`
-- **Rewarded Ad Unit ID:** `ca-app-pub-5760333663325751/7482585256`
-- **Publisher ID:** `pub-5760333663325751`
+| Parámetro | Valor oficial | Ubicación en el repositorio |
+|---|---|---|
+| **Publisher ID** | `pub-5760333663325751` | `docs/app-ads.txt`, `public/app-ads.txt` |
+| **App ID** | `ca-app-pub-5760333663325751~9784636343` | `android/app/src/main/AndroidManifest.xml`, `src/core/ads/adConfig.ts` |
+| **Rewarded Ad Unit ID** | `ca-app-pub-5760333663325751/7482585256` | `src/core/ads/adConfig.ts` |
+| **Formato integrado** | Exclusivamente **Vídeo recompensado** (`rewarded_video`) | Sin banners ni intersticiales |
+| **Economía actual** | `+1` crédito por anuncio completado · `10` créditos por gallina · `20` créditos iniciales · `50` razas | `src/core/collection/collectionConfig.ts` |
 
-No sustituir estos identificadores ni utilizar identificadores pertenecientes a otros proyectos.
+> En desarrollo (`npm run dev`), `adConfig.ts` usa automáticamente los IDs oficiales de prueba de Google. En compilaciones de producción (`import.meta.env.PROD`) usa los IDs reales de OILOAK. **No modifiques estos identificadores.**
 
-## Formato publicitario
+---
 
-La integración documentada es exclusivamente de anuncios de vídeo recompensados. La recompensa se concede solo tras la confirmación de finalización:
-- 1 anuncio completado = 1 crédito.
-- 10 créditos = desbloqueo de una gallina.
-- Créditos iniciales configurados: 20.
+## 2. Estado de `app-ads.txt`
 
-No se deben describir banners o intersticiales como formatos integrados si no existen.
+- **URL pública:** `https://cristianfactory.github.io/Frock2/app-ads.txt`
+- **Archivo fuente en el repositorio:** `docs/app-ads.txt` (y copia idéntica en `public/app-ads.txt`).
+- **Contenido exacto verificado:**
+  ```
+  google.com, pub-5760333663325751, DIRECT, f08c47fec0942fa0
+  ```
+- **Estado de accesibilidad:** **Verificado `HTTP/2 200` (`text/plain; charset=utf-8`)** en GitHub Pages.
+- **Estado de validación en AdMob Console:** **PENDIENTE DE CONFIRMACIÓN POR EL PROPIETARIO.** *(Que el archivo responda `200` en GitHub Pages no confirma automáticamente que AdMob lo haya rastreado y marcado como «Autorizado»).*
 
-## app-ads.txt
+### Importante sobre el dominio para `app-ads.txt`
+- En la ficha de **Google Play Console → Configuración de la tienda → Datos de contacto → Sitio web**, introduce la URL del desarrollador en GitHub Pages: `https://cristianfactory.github.io/Frock2/` (no usar `flocksocial.app` ni inventar otro dominio).
+- Una vez que OILOAK esté publicada o en prueba vinculada en Google Play y enlazada desde AdMob, el rastreador de AdMob buscará `app-ads.txt` en la raíz del dominio del desarrollador.
+- **Matiz importante sobre subrutas de GitHub Pages (`github.io`):** Google AdMob busca `app-ads.txt` específicamente en el **subdominio completo** (`https://cristianfactory.github.io/app-ads.txt` vs `/Frock2/app-ads.txt`). Comprueba en **AdMob → Aplicaciones → OILOAK → app-ads.txt** si AdMob detecta automáticamente `/Frock2/app-ads.txt` o si requiere que el archivo también esté en el repositorio raíz de usuario `CristianFactory/cristianfactory.github.io` (`https://cristianfactory.github.io/app-ads.txt`). *No afirmes que está validado hasta que AdMob muestre estado verde / autorizado.*
 
-Archivo del repositorio:
-- `docs/app-ads.txt`
-- `public/app-ads.txt`
+---
 
-Contenido exacto:
+## 3. Cómo solucionar el error de consentimiento UMP (acción manual en AdMob)
 
-```text
-google.com, pub-5760333663325751, DIRECT, f08c47fec0942fa0
+### Error detectado en dispositivo real
+```
+Publisher misconfiguration: Failed to read publisher's account configuration;
+no form(s) configured for the input app ID.
+Verify that you have configured one or more forms for this application and try again.
+Received app ID: ca-app-pub-5760333663325751~9784636343.
 ```
 
-URL pública en GitHub Pages:
-https://cristianfactory.github.io/Frock2/app-ads.txt
+### Causa real
+El código de OILOAK (`rewardedAdService.ts`) llama correctamente a Google UMP (`requestConsentInfo()`). El error significa **únicamente** que en tu cuenta de Google AdMob **todavía no existe un formulario/mensaje RGPD publicado** asociado a la app `ca-app-pub-5760333663325751~9784636343`. **No requiere cambios de código.**
 
-La auditoría informó que la URL responde HTTP 200 y contiene la línea exacta. Esto confirma accesibilidad pública, no que AdMob haya rastreado o autorizado el archivo.
+### Pasos exactos en AdMob Console
+1. Inicia sesión en **https://apps.admob.com/** con la cuenta propietaria de `pub-5760333663325751`.
+2. Ve a **Aplicaciones** y comprueba que existe **OILOAK** con ID `ca-app-pub-5760333663325751~9784636343` (cuando subas la app a Play Store, vincúlala desde *Configuración de la aplicación → Detalles de la tienda*).
+3. En el menú izquierdo entra en **Privacidad y mensajes**.
+4. Haz clic en **Reglamentos europeos (RGPD)** → **Crear mensaje** (o *Gestionar* si ya existe un borrador).
+5. En **Seleccionar aplicaciones**, marca **OILOAK (`app.oiloak.android`)**.
+6. En **URL de la política de privacidad**, introduce exactamente:
+   ```
+   https://cristianfactory.github.io/Frock2/privacy-policy.html
+   ```
+7. Configura el idioma principal (Español) y los idiomas adicionales deseados (Francés, Inglés).
+8. Selecciona las opciones de consentimiento habituales (Consentir / Gestionar opciones; activar *No consentir* si procede según normativa europea) y revisa los socios publicitarios.
+9. Pulsa **Publicar** *(asegúrate de que el estado pase a **Publicado / Activo**, no en borrador)*.
+10. *(Opcional si distribuyes en EE. UU.)*: en **Privacidad y mensajes → Reglamentos estatales de EE. UU.**, crea y publica también el mensaje si corresponde.
+11. Espera entre **15 y 30 minutos** (puede tardar un poco en propagarse) y prueba de nuevo en un teléfono Android real: al abrir *Conseguir créditos* o pulsar *Revisar privacidad*, UMP deberá cargar el formulario sin el error `Publisher misconfiguration`.
 
-**Dominio ajeno expresamente descartado:** no usar `flocksocial.app`. No es un dominio del proyecto.
+---
 
-## Configuración en AdMob que debe completar el propietario
-
-1. Acceder a AdMob con la cuenta propietaria de la aplicación.
-2. Comprobar que la app Android corresponde a `app.oiloak.android` y al App ID indicado.
-3. Configurar el sitio web del desarrollador en los detalles de la app con la URL de GitHub Pages que se haya decidido usar y que AdMob acepte.
-4. Comprobar el estado de app-ads.txt en AdMob después del rastreo.
-5. Resolver cualquier advertencia del rastreador sin cambiar el Publisher ID ni el contenido autorizado.
-
-## Consentimiento UMP
-
-Se informó del error:
-
-`Publisher misconfiguration: Failed to read publisher's account configuration; no form(s) configured for the input app ID.`
-
-La causa indicada es que no hay un formulario configurado/publicado para el App ID recibido. En AdMob > Privacidad y mensajes:
-1. Crear el mensaje de consentimiento aplicable a las regiones de distribución.
-2. Asociarlo a la aplicación OILOAK / App ID correcto.
-3. Revisar los proveedores de tecnología publicitaria y las opciones de privacidad.
-4. Publicar el mensaje.
-5. Probar el flujo en entorno de prueba y confirmar que UMP permite solicitar anuncios cuando corresponde.
-
-No declarar resuelto el error hasta verificarlo en AdMob y en la aplicación.
-
-## Política de privacidad
-
-https://cristianfactory.github.io/Frock2/privacy-policy.html
-
-Mantener esta URL coherente en AdMob, Play Console y documentación pública.
+## 4. Tareas manuales pendientes en AdMob
+- [ ] Confirmar que el mensaje **RGPD** esté **Publicado** y vinculado a `ca-app-pub-5760333663325751~9784636343`.
+- [ ] Confirmar que el bloque recompensado `ca-app-pub-5760333663325751/7482585256` esté **Activo** (sin estado de prueba o pausa).
+- [ ] Vincular OILOAK con su ficha de Google Play en **AdMob → Configuración de la aplicación** tras subir el primer AAB.
+- [ ] Comprobar en **AdMob → Aplicaciones → Ver todas → app-ads.txt** si el archivo queda **Verificado/Autorizado** o si es necesario duplicar `app-ads.txt` en la raíz `cristianfactory.github.io`.
+- [ ] Realizar una prueba real en móvil Android: aceptar consentimiento → ver vídeo completo (`+1` crédito) → cerrar vídeo antes de tiempo (`0` créditos) → reabrir *Opciones de privacidad* desde Ajustes.

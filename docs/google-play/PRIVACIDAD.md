@@ -1,42 +1,39 @@
-# Privacidad y RGPD — preparación de OILOAK
+# OILOAK — Revisión de Privacidad y Textos Legales (RGPD)
 
-## Política publicada
+## 1. Estado de la política publicada
 
-https://cristianfactory.github.io/Frock2/privacy-policy.html
+| Comprobación | Resultado |
+|---|---|
+| URL oficial | `https://cristianfactory.github.io/Frock2/privacy-policy.html` |
+| Accesibilidad pública verificada | **HTTP/2 200** (`text/html; charset=utf-8`) vía GitHub Pages |
+| Sincronización local | `docs/privacy-policy.html` y `public/privacy-policy.html` son **idénticos** |
+| Referencias residuales a `FLOCK` | **0 ocurrencias** (comprobado en archivo local y en URL pública) |
+| Identificación de la app | **OILOAK** (`app.oiloak.android`) |
+| Responsable y contacto | **Cristian Martinez** · `cristianmartinez.app@gmail.com` |
+| Fecha de actualización visible | `18 de diciembre de 2026` |
 
-La política identifica OILOAK y el paquete Android `app.oiloak.android`, al responsable indicado en el documento y un correo de contacto. Describe almacenamiento local, copias de seguridad, servicios meteorológicos, publicidad AdMob/UMP, notificaciones y derechos de privacidad.
+## 2. Cobertura real frente al código de OILOAK
 
-## Principios que debe respetar la publicación
+| Tema exigido | Cubierto en `privacy-policy.html` | Correspondencia con el código |
+|---|---|---|
+| Almacenamiento local sin cuenta | Sí (Sección 2) | SQLite + Preferences + Filesystem (`Directory.Data/flock-photos/`). |
+| Copias de seguridad manuales | Sí (Sección 3) | Exportación/importación JSON portable; no se envía al desarrollador. |
+| Ubicación aproximada opcional | Sí (Sección 4) | `ACCESS_COARSE_LOCATION` solo si el usuario solicita detectar su zona en Meteorología. |
+| Proveedores meteorológicos | Sí (Sección 4) | OpenWeatherMap, MET Norway y BigDataCloud (enlaces a sus políticas incluidos). |
+| Publicidad recompensada Google AdMob | Sí (Sección 5) | Anuncios voluntarios solo en Android; explica IP, IDs publicitarios, interacciones y diagnósticos; enlaza a Google Privacy y Play Data Disclosure. |
+| Consentimiento Google UMP | Sí (Sección 6) | Explica `requestConsentInfo`, formulario de consentimiento y opciones de privacidad desde Ajustes. |
+| Notificaciones locales | Sí (Sección 7) | `POST_NOTIFICATIONS` y `RECEIVE_BOOT_COMPLETED` para recordatorios locales. |
+| Comunicación a terceros / no venta | Sí (Sección 8) | Clarifica qué datos van a meteo, Google AdMob o servicios elegidos al exportar backups. |
+| Conservación y eliminación | Sí (Sección 9) | Borrado desde la app, ajustes de Android o desinstalación. |
+| Derechos RGPD y reclamaciones | Sí (Sección 11) | Acceso, rectificación, supresión, limitación, oposición, portabilidad y reclamación ante autoridad de control. |
+| Menores | Sí (Sección 12) | Público general; no dirigida a menores. |
+| Contacto directo | Sí (Secciones 1 y 14) | `cristianmartinez.app@gmail.com`. |
 
-- Transparencia: explicar qué datos se procesan, con qué finalidad y qué proveedores intervienen.
-- Minimización: pedir ubicación solo cuando el usuario utiliza la función meteorológica que la necesita.
-- Elección: permitir usar las funciones principales sin habilitar meteorología ni iniciar anuncios recompensados.
-- Seguridad: no incluir datos personales o copias de seguridad en registros públicos ni repositorios.
-- Coherencia: mantener alineados política, Data safety, permisos Android y comportamiento real.
-
-## Datos locales y copias
-
-Los registros de gallinero se almacenan localmente. La aplicación permite exportar/importar copias de seguridad; el usuario debe comprender que una copia puede contener información de clientes y actividad. Cuando el usuario decide guardarla en un proveedor externo, se aplican también las condiciones de ese proveedor.
-
-## Ubicación y meteorología
-
-La ubicación es opcional. La política explica el uso de localidad manual o ubicación aproximada y la posible comunicación con OpenWeatherMap, MET Norway y BigDataCloud. Antes de publicar, comprobar el flujo exacto en código: proveedor invocado, datos enviados, permisos solicitados y momento de la solicitud.
-
-## Publicidad y consentimiento
-
-OILOAK integra anuncios recompensados de Google AdMob. En el EEE, Reino Unido y Suiza, configurar en AdMob los mensajes de consentimiento aplicables y las opciones de privacidad. El error comunicado de UMP (“no form(s) configured”) requiere crear/configurar y publicar el formulario correspondiente en AdMob; no se soluciona cambiando el texto de la política.
-
-No afirmar que el consentimiento ya funciona hasta probarlo en dispositivos/regiones de prueba y verificar el estado del formulario en AdMob.
-
-## Derechos y contacto
-
-La política pública incluye el correo `cristianmartinez.app@gmail.com`. El propietario debe confirmar que está operativo y que puede atender solicitudes relacionadas con los datos que controla. Para datos tratados por Google u otros proveedores, orientar al usuario a los mecanismos de privacidad del proveedor cuando corresponda.
-
-## Antes de publicar
-
-- [ ] Comparar política con la compilación Android exacta.
-- [ ] Confirmar proveedores meteorológicos realmente utilizados.
-- [ ] Confirmar datos procesados por Google Mobile Ads y UMP.
-- [ ] Confirmar si existen diagnósticos/telemetría de otras dependencias.
-- [ ] Comprobar los enlaces externos y el correo de contacto.
-- [ ] Mantener la misma URL en Play Console y en los materiales de soporte.
+## 3. Observaciones menores (no bloqueantes)
+1. **Doble enlace dentro de la app (`src/screens/SettingsScreen.tsx`)**:
+   - Línea 927 enlaza a `https://cristianfactory.github.io/Frock2/privacy-policy.html` (la política oficial).
+   - Línea 945 enlaza a `./privacy.html` (copia local estilizada para uso offline, también sin referencias a `FLOCK` y con el mismo correo de contacto).
+   - *Recomendación opcional futura:* unificar textos y fecha de actualización si se modifica cualquiera de las dos.
+2. **Confirmar correo de contacto público**: verificar antes de publicar que `cristianmartinez.app@gmail.com` esté activo y monitorizado para solicitudes RGPD y avisos de Google Play.
+3. **Versión en otros idiomas (opcional)**: la política publicada está en español; es válida para Google Play si se enlaza como URL principal, y en el futuro puede añadirse una sección en inglés/francés si se espera alto tráfico internacional.
+4. **No usar `flocksocial.app`**: verificado que no aparece en ninguna política ni archivo del proyecto.

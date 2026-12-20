@@ -1,51 +1,53 @@
-# Recursos gráficos para Google Play — OILOAK
+# OILOAK — Inventario de Recursos Gráficos para Google Play
 
-## Estado según la auditoría
+Los nuevos recursos generados se han guardado de forma independiente en `docs/google-play/assets/` **sin modificar** los iconos ni recursos actuales de la aplicación.
 
-| Recurso | Requisito / recomendación | Estado informado |
-|---|---|---|
-| Icono de ficha | 512 × 512 px, PNG, cuadrado sin esquinas redondeadas preaplicadas | Revisar. `public/pwa-512x512.png` tiene esquinas redondeadas transparentes; `public/pwa-maskable-512x512.png` tiene fondo sólido y puede servir de base. |
-| Imagen destacada | 1024 × 500 px | No localizada; pendiente. |
-| Capturas de teléfono | Al menos 2; recomendable preparar 4–8 representativas | No localizadas capturas limpias de la app; pendientes. |
-| Capturas de tablet | Si se distribuye y se dispone de interfaz adaptada | Evaluar tras revisar la app real. |
+---
 
-## Reglas para los materiales
+## 1. Recursos YA LISTOS para subir a Google Play Console
 
-- Utilizar únicamente capturas de la versión actual de OILOAK.
-- No usar el mockup antiguo identificado como `Interfaz_m_vil_FLOCK_para_granjas_av_colas_...`.
-- No mostrar datos personales reales de clientes, teléfonos, direcciones ni información privada.
-- No incluir botones, funcionalidades o pantallas que no existan en la versión publicada.
-- Mantener la identidad visual actual de OILOAK.
-- No colocar marcos, dispositivos ni texto promocional de forma que oculten la interfaz.
-- Verificar las dimensiones, formato y límites de tamaño que Play Console muestre al cargar cada recurso.
+| Recurso | Archivo | Dimensiones | Formato | Estado |
+|---|---|---|---|---|
+| **Icono de alta resolución** | `docs/google-play/assets/oiloak-play-icon-512x512.png` | `512 × 512 px` | PNG 8-bit sRGB **opaco** (`alpha=False`, ~11,8 KB) | **Listo** — Derivado directamente del icono oficial `public/pwa-maskable-512x512.png`. Cuadrado a sangre con fondo `#1B4D3E`, sin esquinas redondeadas transparentes (Google Play aplica su propia máscara). |
+| **Imagen destacada (Feature Graphic)** | `docs/google-play/assets/oiloak-feature-graphic-1024x500.png` | `1024 × 500 px` | PNG 8-bit sRGB **opaco** (`alpha=False`, ~423 KB) | **Listo** — Identidad visual OILOAK (`#1B4D3E`, `#42B883`, `#FAF8F4`), emblema oficial y escena de gallinero con huevos frescos, sin `FLOCK` ni UI inventada. |
 
-## Capturas sugeridas
+---
 
-1. Inicio / resumen de actividad.
-2. Registro y recogida de huevos.
-3. Gestión de gallinas o grupos.
-4. Alimentación y autoconsumo.
-5. Clientes, pedidos y pagos.
-6. Estadísticas e historial.
-7. Salud y cuidados.
-8. Mi colección.
+## 2. Recursos EXISTENTES en el repo que **NO** deben subirse a Google Play
 
-Las capturas deben ser imágenes reales de la app en ejecución, con datos ficticios de demostración y sin información identificable.
+| Archivo | Motivo |
+|---|---|
+| `public/pwa-512x512.png` | Tiene esquinas pre-redondeadas transparentes; Google Play rechaza o afea el recorte. Usa `docs/google-play/assets/oiloak-play-icon-512x512.png`. |
+| `public/assets/aistudio/Interfaz_m_vil_FLOCK_para_granjas_av_colas_*.png` | Mockup antiguo con la marca **FLOCK**. No utilizar. |
+| `public/assets/aistudio/Screenshot_2026-12-19-*.jpg` | Captura comparativa antigua de diagnóstico con marca **FLOCK**. No utilizar. |
+| `public/assets/images/*.png` | 6 archivos placeholder de `1 × 1 px`. |
 
-## Imagen destacada
+---
 
-Preparar un diseño de 1024 × 500 px que presente OILOAK y su propósito con una composición clara. No reutilizar logos o referencias de FLOCK. Evitar afirmar que se trata de una plataforma conectada o de una red social.
+## 3. Capturas de pantalla **PENDIENTES** (debe realizarlas el propietario en la app real)
 
-## Icono
+> Google Play exige entre **2 y 8 capturas reales de teléfono** (recomendable **6–8**). No se han inventado ni simulado pantallas para cumplir estrictamente con la autenticidad de la ficha.
 
-Partir del arte original de OILOAK y exportar una imagen cuadrada de 512 × 512 px. No entregar a Play Store un icono que ya tenga esquinas redondeadas transparentes o una máscara aplicada. Comprobar legibilidad a tamaños pequeños y márgenes de seguridad.
+### Especificaciones técnicas recomendadas
+- **Formato:** PNG o JPEG (sin canal alfa).
+- **Relación de aspecto:** `9:16` vertical (p. ej. **`1080 × 1920 px`** o **`1080 × 2400 px`**).
+- **Tamaño máximo:** 8 MB por imagen.
+- **Lado mínimo / máximo:** entre 320 px y 3.840 px.
+- **Privacidad:** Activar **Modo demostración** en *Ajustes* (o usar datos ficticios) para no mostrar nombres ni teléfonos de clientes reales.
+- **Configuración recomendada:** Tema **claro**, idioma **español**, tamaño de interfaz **S — 100 %**, barra de estado limpia.
 
-## Checklist
+### Lista de capturas recomendadas (en orden de subida)
+1. `01-inicio-panel.png` — **Panel principal (Inicio)**: tarjetas modulares, huevos disponibles, tiempo y resumen diario.
+2. `02-produccion-huevos.png` — **Registro / control de huevos**: gráfica mensual/semanal y existencias en unidades y docenas.
+3. `03-gallinas-gallineros.png` — **Gestión de gallinas y gallineros**: grupos de aves y capacidad.
+4. `04-alimentacion-agua.png` — **Alimentación y agua**: tipos de pienso y seguimiento de stock.
+5. `05-autoconsumo.png` — **Autoconsumo / salud**: control de autoconsumo doméstico o cuidados/botiquín.
+6. `06-clientes-pedidos.png` — **Clientes y pedidos**: lista de pedidos o modal de *Apuntar pedido* mostrando huevos disponibles.
+7. `07-estadisticas.png` — **Estadísticas y beneficios**: evolución de producción, ingresos y gastos.
+8. `08-coleccion-gallinas.png` — **Colección de gallinas**: álbum ilustrado de las 50 razas y saldo de créditos.
 
-- [ ] Icono 512 × 512 definitivo.
-- [ ] Imagen destacada 1024 × 500.
-- [ ] Mínimo dos capturas de teléfono.
-- [ ] Capturas adicionales que cubran las funciones principales.
-- [ ] Datos de demostración, sin datos personales.
-- [ ] Sin marca FLOCK ni mockups antiguos.
-- [ ] Todos los recursos comprobados visualmente antes de subirlos.
+### Capturas de tableta (opcionales)
+- Google Play solo las **exige** si publicas o promocionas diseño específico para tabletas (7" o 10"). Si deseas subirlas, se recomiendan 2–4 capturas reales con relación `16:9` o `16:10` (lado mínimo ≥ 1.080 px).
+
+### Nota sobre el archivo de fondo auxiliar
+- Para generar `oiloak-feature-graphic-1024x500.png` se guardó un fondo sin texto en `src/assets/images/oiloak_banner_bg_1797794614291.jpg`. No está importado en la aplicación ni altera ninguna pantalla.
