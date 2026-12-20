@@ -14,6 +14,7 @@ export interface EarnCreditsFeedback {
   kind: "success" | "warning" | "error" | "info";
   title?: string;
   text: string;
+  detail?: string;
   canRetry?: boolean;
   canReviewPrivacy?: boolean;
 }
@@ -48,9 +49,14 @@ export function mapRewardedCompletionToFeedback(
     };
   }
   if (res.reasonCode === "consent_required") {
+    const detail =
+      res.errorMessage && res.errorMessage !== "Ad consent not obtained"
+        ? res.errorMessage
+        : undefined;
     return {
       kind: "warning",
       text: copy.creditsModal.consentRequiredMsg,
+      detail,
       canRetry: false,
       canReviewPrivacy: true,
     };
@@ -99,6 +105,7 @@ export function EarnCreditsModal({
   const [phase, setPhase] = useState<"ready" | "loading" | "showing">("ready");
   const [adReady, setAdReady] = useState<boolean>(false);
   const [preloadingOnOpen, setPreloadingOnOpen] = useState<boolean>(false);
+  const [reviewingPrivacy, setReviewingPrivacy] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<EarnCreditsFeedback | null>(null);
 
   const inFlightRef = useRef(false);
@@ -236,16 +243,44 @@ export function EarnCreditsModal({
   };
 
   const handleReviewPrivacy = async () => {
-    const opened = await rewardedAdService.openPrivacyOptionsForm();
-    if (!opened) {
-      await rewardedAdService.ensureConsentGathered({ forceRefresh: true });
-    }
-    const consent = rewardedAdService.getConsentSummary();
-    if (consent?.canRequestAds && mountedRef.current) {
-      setFeedback(null);
-      void rewardedAdService.preloadRewardedAd(AD_CONFIG.defaultPlacement).then((loaded) => {
-        if (mountedRef.current) setAdReady(loaded);
-      });
+    if (reviewingPrivacy) return;
+    setReviewingPrivacy(true);
+    try {
+      const currentConsent = rewardedAdService.getConsentSummary();
+      let opened = false;
+      if (currentConsent?.privacyOptionsRequirementStatus === "REQUIRED") {
+        opened = await rewardedAdService.openPrivacyOptionsForm();
+      }
+      if (!opened) {
+        await rewardedAdService.ensureConsentGathered({ forceRefresh: true });
+      }
+      const consent = rewardedAdService.getConsentSummary();
+      if (consent?.canRequestAds && mountedRef.current) {
+        setFeedback(null);
+        void rewardedAdService.preloadRewardedAd(AD_CONFIG.defaultPlacement).then((loaded) => {
+          if (mountedRef.current) setAdReady(loaded);
+        });
+        return;
+      }
+      if (mountedRef.current) {
+        const lastError = rewardedAdService.getLastConsentError();
+        const detail =
+          lastError ||
+          (consent
+            ? `UMP: ${consent.status}${consent.isConsentFormAvailable === false ? " · form unavailable" : ""}`
+            : undefined);
+        setFeedback({
+          kind: "warning",
+          text: copy.creditsModal.consentRequiredMsg,
+          detail,
+          canRetry: false,
+          canReviewPrivacy: true,
+        });
+      }
+    } finally {
+      if (mountedRef.current) {
+        setReviewingPrivacy(false);
+      }
     }
   };
 
@@ -442,18 +477,28 @@ export function EarnCreditsModal({
           >
             {feedback.title ? <span className="text-[11px] uppercase tracking-wide">{feedback.title}</span> : null}
             <span>{feedback.text}</span>
+            {feedback.detail ? (
+              <span className="text-[11px] font-medium opacity-80 break-words">
+                {feedback.detail}
+              </span>
+            ) : null}
             {feedback.canReviewPrivacy ? (
               <button
                 type="button"
                 onClick={handleReviewPrivacy}
-                className="self-start px-3 py-1.5 rounded-lg border text-[11px] font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
+                disabled={reviewingPrivacy}
+                className="self-start px-3 py-1.5 rounded-lg border text-[11px] font-extrabold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                 style={{
                   backgroundColor: palette.surface,
                   borderColor: palette.border,
                   color: palette.primary,
                 }}
               >
-                <ShieldCheck size={13} />
+                {reviewingPrivacy ? (
+                  <Loader2 size={13} className="animate-spin" />
+                ) : (
+                  <ShieldCheck size={13} />
+                )}
                 <span>{copy.creditsModal.consentReviewCta}</span>
               </button>
             ) : null}

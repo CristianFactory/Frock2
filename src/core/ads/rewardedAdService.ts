@@ -296,6 +296,7 @@ export class RewardedAdService {
   private preloadPromise: Promise<boolean> | null = null;
   private executingSessionId: string | null = null;
   private lastConsentInfo: CapacitorConsentInfo | null = null;
+  private lastConsentError: string | null = null;
   private consentPromise: Promise<CapacitorConsentInfo | null> | null = null;
   private consentListeners = new Set<(info: CapacitorConsentInfo | null) => void>();
   private statusListeners = new Set<(status: RewardedAdStatus) => void>();
@@ -430,6 +431,10 @@ export class RewardedAdService {
     return this.lastConsentInfo;
   }
 
+  getLastConsentError(): string | null {
+    return this.lastConsentError;
+  }
+
   /**
    * Requests genuine Google UMP consent information and shows the consent form
    * if required (EEA / UK / Switzerland). Never fabricates consent states.
@@ -474,6 +479,7 @@ export class RewardedAdService {
             prev.status !== info.status ||
             prev.canRequestAds !== info.canRequestAds;
           this.lastConsentInfo = info;
+          this.lastConsentError = null;
           if (info.canRequestAds !== true || consentChanged) {
             this.preloadedAdUnitId = null;
             this.preparedNativeAdId = null;
@@ -482,8 +488,10 @@ export class RewardedAdService {
           return info;
         }
         return this.lastConsentInfo;
-      } catch {
+      } catch (err) {
         // Offline, timeout, or UMP message unavailable; do NOT invent a consent status
+        const { message } = extractErrorDetails(err);
+        this.lastConsentError = message || "UMP consent unavailable";
         return this.lastConsentInfo;
       } finally {
         this.consentPromise = null;
@@ -503,12 +511,15 @@ export class RewardedAdService {
         this.timeouts.consentFormMs,
         "showPrivacyOptionsForm"
       );
+      this.lastConsentError = null;
       // Discard any ad prepared prior to updating privacy choices
       this.preloadedAdUnitId = null;
       this.preparedNativeAdId = null;
       await this.ensureConsentGathered({ forceRefresh: true });
       return true;
-    } catch {
+    } catch (err) {
+      const { message } = extractErrorDetails(err);
+      this.lastConsentError = message || "Privacy options form unavailable";
       return false;
     }
   }
@@ -832,7 +843,7 @@ export class RewardedAdService {
             outcome: "error",
             rewardConfirmed: false,
             reasonCode: "consent_required",
-            errorMessage: "Ad consent not obtained",
+            errorMessage: this.lastConsentError || "Ad consent not obtained",
           };
         }
       }
@@ -843,7 +854,7 @@ export class RewardedAdService {
           outcome: "error",
           rewardConfirmed: false,
           reasonCode: "consent_required",
-          errorMessage: "Ad consent not obtained",
+          errorMessage: this.lastConsentError || "Ad consent not obtained",
         };
       }
 
@@ -1325,6 +1336,7 @@ export class RewardedAdService {
     this.preloadPromise = null;
     this.executingSessionId = null;
     this.lastConsentInfo = null;
+    this.lastConsentError = null;
     this.consentPromise = null;
     this.consentListeners.clear();
     this.statusListeners.clear();

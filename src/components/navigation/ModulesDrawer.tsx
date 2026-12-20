@@ -16,6 +16,7 @@ import {
 import React, { useState } from "react";
 import type { SupportedLocale } from "../../core/models";
 import { useAppRouter } from "../../core/navigation/RouterContext";
+import { isNativeAndroidRuntime } from "../../core/platform/webStorage";
 import { useFlockApp } from "../../core/state/FlockAppContext";
 import { useTranslation } from "../../i18n/I18nProvider";
 import { getUiCopy } from "../../i18n/uiCopy";
@@ -188,7 +189,9 @@ export function ModulesDrawer({ open, onClose, onOpenCustomize }: ModulesDrawerP
 
           {/* Cream / Dark Drawer Panel */}
           <aside
-            className="relative z-10 w-[84%] max-w-[320px] h-full flex flex-col justify-between pt-safe pb-safe shadow-2xl overflow-y-auto"
+            className={`relative z-10 w-[84%] max-w-[320px] h-full flex flex-col justify-between pt-safe shadow-2xl overflow-y-auto ${
+              isNativeAndroidRuntime() ? "flock-native-bottom-nav" : "pb-safe"
+            }`}
             style={{
               backgroundColor: palette.background,
               color: palette.text,

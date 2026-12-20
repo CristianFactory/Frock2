@@ -708,7 +708,7 @@ function FlockAppShell() {
           boxShadow: "0 -2px 12px rgba(27, 77, 62, 0.06)",
         }}
       >
-        <div className="grid grid-cols-6 items-center h-[64px] w-full max-w-2xl mx-auto px-1">
+        <div className="grid grid-cols-6 items-center h-[54px] w-full max-w-2xl mx-auto px-1">
           {bottomTabs.map((tab) => {
             const active = isPrimaryTabActive(tab.path);
             const color = active ? palette.primary : palette.textMuted;
@@ -717,10 +717,10 @@ function FlockAppShell() {
                 key={tab.path}
                 type="button"
                 onClick={() => navigate(tab.path)}
-                className="w-full min-w-0 min-h-[54px] flex flex-col items-center justify-center gap-1 px-0.5 cursor-pointer transition-colors"
+                className="w-full min-w-0 min-h-[48px] flex flex-col items-center justify-center gap-0.5 px-0.5 cursor-pointer transition-colors"
                 style={{ color }}
               >
-                <span className="w-7 h-7 flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 flex items-center justify-center shrink-0">
                   {tab.renderIcon(active, color)}
                 </span>
                 <span

@@ -25,17 +25,54 @@
 }
 
 .pt-safe {
-  padding-top: env(safe-area-inset-top, 0px);
+  padding-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
 }
 
 .pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
 }
 
-/* Keep the native Android tab bar above the system navigation controls.
-   Android WebView may report a zero safe-area inset even with edge-to-edge enabled. */
+/* Keep the native Android tab bar and full-height drawers just above system navigation controls.
+   Capacitor 8 injects --safe-area-inset-bottom on WebView >= 140 (where DecorView padding is 0)
+   and leaves it unset on WebView < 140 (where DecorView already adds native bottom padding).
+   Avoid a hardcoded 48px floor so older WebViews never double-pad and compact/gesture bars fit tightly. */
 .flock-native-bottom-nav {
-  padding-bottom: max(env(safe-area-inset-bottom, 0px), 48px);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 1023px) {
+  .flock-screen-bottom-safe {
+    padding-bottom: calc(
+      68px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))
+    );
+  }
+}
+
+.flock-modal-sheet {
+  max-height: 90vh;
+  max-height: 90dvh;
+}
+
+/* Apply bottom/top safe-area offsets to bottom-sheet modals on mobile only
+   so centered desktop (sm+) modals retain compact padding. */
+@media (max-width: 639px) {
+  .flock-modal-backdrop-safe {
+    padding-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  }
+
+  .flock-modal-footer-safe,
+  .flock-native-modal-footer-safe {
+    padding-bottom: calc(
+      0.875rem + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))
+    );
+  }
+
+  .flock-modal-body-safe,
+  .flock-native-modal-body-safe {
+    padding-bottom: calc(
+      1.25rem + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))
+    );
+  }
 }
 
 @keyframes flockPop {

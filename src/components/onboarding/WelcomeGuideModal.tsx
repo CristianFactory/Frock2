@@ -1,6 +1,7 @@
 import { CheckCircle2, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import type { SupportedLocale } from "../../core/models";
+import { isNativeAndroidRuntime } from "../../core/platform/webStorage";
 import { getOnboardingAndWeatherCopy } from "../../i18n/onboardingAndWeatherCopy";
 import { useTranslation } from "../../i18n/I18nProvider";
 import { useFlockTheme } from "../../theme/ThemeProvider";
@@ -87,7 +88,9 @@ export function WelcomeGuideModal({
       aria-label={current.title}
       data-flock-modal="true"
       data-testid="welcome-guide-overlay"
-      className="fixed inset-0 z-[9500] flex flex-col justify-between pt-safe pb-safe overflow-y-auto"
+      className={`fixed inset-0 z-[9500] flex flex-col justify-between pt-safe overflow-y-auto ${
+        isNativeAndroidRuntime() ? "flock-native-bottom-nav" : "pb-safe"
+      }`}
       style={{
         backgroundColor: palette.background,
         color: palette.text,

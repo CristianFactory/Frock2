@@ -27,7 +27,6 @@ const config: CapacitorConfig = {
     },
     Keyboard: {
       resize: KeyboardResize.Body,
-      resizeOnFullScreen: true,
     },
     LocalNotifications: {
       iconColor: "#1B4D3E",

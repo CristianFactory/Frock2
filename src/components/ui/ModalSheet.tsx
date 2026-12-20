@@ -1,6 +1,7 @@
 import { X } from "lucide-react";
 import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
+import { isNativeAndroidRuntime } from "../../core/platform/webStorage";
 import { useFlockTheme } from "../../theme/ThemeProvider";
 
 interface ModalSheetProps {
@@ -19,6 +20,7 @@ export function ModalSheet({
   footer,
 }: ModalSheetProps) {
   const { palette } = useFlockTheme();
+  const isNativeAndroid = isNativeAndroidRuntime();
 
   useEffect(() => {
     if (!visible) return;
@@ -34,14 +36,14 @@ export function ModalSheet({
   const content = (
     <div
       data-flock-modal="true"
-      className="fixed inset-0 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-[2px] p-0 sm:p-4"
+      className="fixed inset-0 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-[2px] p-0 sm:p-4 flock-modal-backdrop-safe"
       style={{ position: "fixed", inset: 0, zIndex: 9000 }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
-        className="w-full sm:max-w-lg max-h-[90vh] rounded-t-3xl sm:rounded-2xl border flex flex-col overflow-hidden shadow-2xl"
+        className="w-full sm:max-w-lg flock-modal-sheet rounded-t-3xl sm:rounded-2xl border flex flex-col overflow-hidden shadow-2xl"
         style={{
           backgroundColor: palette.surface,
           borderColor: palette.border,
@@ -65,12 +67,24 @@ export function ModalSheet({
             <X size={18} />
           </button>
         </div>
-        <div className="p-5 overflow-y-auto flex-1 flex flex-col gap-3.5">
+        <div
+          className={`p-5 overflow-y-auto flex-1 flex flex-col gap-3.5 ${
+            !footer
+              ? isNativeAndroid
+                ? "flock-native-modal-body-safe"
+                : "flock-modal-body-safe"
+              : ""
+          }`}
+        >
           {children}
         </div>
         {footer ? (
           <div
-            className="px-5 py-3.5 border-t flex items-center justify-end gap-2.5 shrink-0"
+            className={`px-5 py-3.5 border-t flex items-center justify-end gap-2.5 shrink-0 ${
+              isNativeAndroid
+                ? "flock-native-modal-footer-safe"
+                : "flock-modal-footer-safe"
+            }`}
             style={{ borderColor: palette.border, backgroundColor: palette.background }}
           >
             {footer}
