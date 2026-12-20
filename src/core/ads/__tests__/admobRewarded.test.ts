@@ -182,7 +182,7 @@ describe("FLOCK — AdMob Rewarded Video Ads (13 pruebas obligatorias)", () => {
     );
     const manifest = fs.readFileSync(manifestPath, "utf8");
     assert.ok(manifest.includes('com.google.android.gms.ads.APPLICATION_ID'));
-    assert.ok(manifest.includes("ca-app-pub-5760333663325751~5551146788"));
+    assert.ok(manifest.includes("ca-app-pub-5760333663325751~9784636343"));
 
     // Exact Spanish UX strings required by FLOCK spec
     const es = COLLECTION_COPY.es.creditsModal;
