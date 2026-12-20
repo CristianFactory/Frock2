@@ -1,4 +1,4 @@
-name: OILOAK Android APK
+name: OILOAK Android AAB
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   build-release:
-    name: Build and sign OILOAK APK
+    name: Build and sign OILOAK AAB
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -81,36 +81,53 @@ jobs:
           keyPassword=$KEY_PASSWORD
           EOF
 
-      - name: Build signed Android APK
+      - name: Build signed Android AAB
         working-directory: android
-        run: ./gradlew assembleRelease --no-daemon
+        run: ./gradlew bundleRelease --no-daemon
 
-      - name: Verify APK exists
-        run: test -s android/app/build/outputs/apk/release/app-release.apk
+      - name: Verify AAB exists
+        run: test -s android/app/build/outputs/bundle/release/app-release.aab
 
-      - name: Verify APK signature, certificate, and package ID
+      - name: Verify AAB signature, certificate, and package ID
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.FLOCK_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.FLOCK_KEY_ALIAS }}
         run: |
-          SDK_DIR="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
-          APKSIGNER="$SDK_DIR/build-tools/36.0.0/apksigner"
-          AAPT2="$SDK_DIR/build-tools/36.0.0/aapt2"
-          APK_PATH="android/app/build/outputs/apk/release/app-release.apk"
+          AAB_PATH="android/app/build/outputs/bundle/release/app-release.aab"
 
-          echo "=== Verifying APK cryptographic signature and certificate ==="
-          VERIFY_OUTPUT="$("$APKSIGNER" verify --verbose --print-certs "$APK_PATH")"
+          echo "=== Verifying AAB cryptographic signature ==="
+          VERIFY_OUTPUT="$(LC_ALL=C jarsigner -verify "$AAB_PATH")"
           echo "$VERIFY_OUTPUT"
-          echo "$VERIFY_OUTPUT" | grep -q "Signer #1 certificate SHA-256 digest:" || (echo "::error::Missing signer certificate SHA-256 digest in apksigner output" && exit 1)
+          echo "$VERIFY_OUTPUT" | grep -q "jar verified." || (echo "::error::AAB signature verification failed" && exit 1)
 
-          echo "=== Verifying APK package ID ==="
-          BADGING="$("$AAPT2" dump badging "$APK_PATH")"
-          PKG_NAME="$(echo "$BADGING" | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -n 1)"
-          echo "Detected APK package: $PKG_NAME"
+          echo "=== Inspecting and verifying AAB signer certificate ==="
+          CERT_OUTPUT="$(LC_ALL=C keytool -printcert -jarfile "$AAB_PATH")"
+          echo "$CERT_OUTPUT"
+          AAB_SHA256="$(echo "$CERT_OUTPUT" | sed -n 's/^[[:space:]]*SHA256:[[:space:]]*//p' | head -n 1 | tr -d '[:space:]')"
+          echo "Detected AAB signer SHA-256: $AAB_SHA256"
+          test -n "$AAB_SHA256" || (echo "::error::Missing signer certificate SHA-256 fingerprint in AAB" && exit 1)
+
+          KEYSTORE_SHA256="$(LC_ALL=C keytool -list -v -keystore android/flock-release-key.keystore -alias "$KEY_ALIAS" -storepass:env KEYSTORE_PASSWORD | sed -n 's/^[[:space:]]*SHA256:[[:space:]]*//p' | head -n 1 | tr -d '[:space:]')"
+          echo "Expected keystore signer SHA-256: $KEYSTORE_SHA256"
+          test -n "$KEYSTORE_SHA256" || (echo "::error::Could not read signer certificate SHA-256 fingerprint from keystore" && exit 1)
+          test "$AAB_SHA256" = "$KEYSTORE_SHA256" || (echo "::error::AAB signer certificate does not match release keystore" && exit 1)
+
+          echo "=== Validating AAB structure and package ID with bundletool ==="
+          BUNDLETOOL_JAR="$RUNNER_TEMP/bundletool-all-1.18.3.jar"
+          curl -fsSL -o "$BUNDLETOOL_JAR" "https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar"
+          java -jar "$BUNDLETOOL_JAR" validate --bundle="$AAB_PATH"
+
+          PKG_NAME="$(java -jar "$BUNDLETOOL_JAR" dump manifest --bundle="$AAB_PATH" --xpath=/manifest/@package | tr -d '[:space:]')"
+          VERSION_CODE="$(java -jar "$BUNDLETOOL_JAR" dump manifest --bundle="$AAB_PATH" --xpath=/manifest/@android:versionCode | tr -d '[:space:]')"
+          VERSION_NAME="$(java -jar "$BUNDLETOOL_JAR" dump manifest --bundle="$AAB_PATH" --xpath=/manifest/@android:versionName | tr -d '[:space:]')"
+          echo "Detected AAB package: $PKG_NAME (versionName=$VERSION_NAME, versionCode=$VERSION_CODE)"
           test "$PKG_NAME" = "app.oiloak.android" || (echo "::error::Unexpected package ID '$PKG_NAME' (expected 'app.oiloak.android')" && exit 1)
 
-      - name: Upload signed APK
+      - name: Upload signed AAB
         uses: actions/upload-artifact@v4
         with:
-          name: OILOAK-Android-APK
-          path: android/app/build/outputs/apk/release/app-release.apk
+          name: OILOAK-Android-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 14
 
