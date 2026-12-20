@@ -99,10 +99,10 @@ function readOptionalViteAdEnv(which: "app" | "rewarded"): string | null {
 }
 
 /** Canonical FLOCK Google AdMob production App ID */
-export const FLOCK_ADMOB_APP_ID = "ca-app-pub-5760333663325751~5551146788";
+export const FLOCK_ADMOB_APP_ID = "ca-app-pub-5760333663325751~9784636343";
 
 /** Definitive FLOCK Google AdMob Rewarded Video Ad Unit ID */
-export const FLOCK_ADMOB_REWARDED_UNIT_ID = "ca-app-pub-5760333663325751/2484471060";
+export const FLOCK_ADMOB_REWARDED_UNIT_ID = "ca-app-pub-5760333663325751/7482585256";
 
 export const AD_PLACEMENTS: Record<AdPlacementId, AdPlacementSpec> = {
   collection_earn_credits: {
