@@ -1,6 +1,6 @@
 {
-	"appId": "app.flock.android",
-	"appName": "FLOCK",
+	"appId": "app.oiloak.android",
+	"appName": "OILOAK",
 	"webDir": "dist",
 	"server": {
 		"androidScheme": "https"

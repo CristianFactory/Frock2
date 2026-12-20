@@ -160,7 +160,7 @@ export function WelcomeSlideIllustration({ slideId }: { slideId: WelcomeSlideId 
                 className="text-[11px] font-extrabold px-2 py-0.5 rounded-full"
                 style={{ backgroundColor: palette.primarySoft, color: palette.primary }}
               >
-                FLOCK
+                OILOAK
               </span>
             </div>
           </div>
@@ -218,7 +218,7 @@ export function WelcomeSlideIllustration({ slideId }: { slideId: WelcomeSlideId 
             className="w-28 h-36 rounded-2xl border-2 p-2.5 flex flex-col justify-between shadow-sm -rotate-6"
             style={{ backgroundColor: "#1B4D3E", borderColor: "#42B883" }}
           >
-            <div className="text-[10px] font-extrabold text-[#FAF8F4] opacity-85">FLOCK</div>
+            <div className="text-[10px] font-extrabold text-[#FAF8F4] opacity-85">OILOAK</div>
             <div className="flex items-center justify-center">
               <FlockOfficialMark size={54} tone="dark" />
             </div>
@@ -259,7 +259,7 @@ export function WelcomeSlideIllustration({ slideId }: { slideId: WelcomeSlideId 
         <FlockOfficialMark size={58} tone="light" />
       </div>
       <div className="flex items-center gap-2 text-[#FAF8F4]">
-        <span className="font-brand text-2xl font-extrabold tracking-[0.06em]">FLOCK</span>
+        <span className="font-brand text-2xl font-extrabold tracking-[0.06em]">OILOAK</span>
         <span className="w-2.5 h-2.5 rounded-full bg-[#42B883]" />
       </div>
     </div>

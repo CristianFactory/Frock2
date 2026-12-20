@@ -40,7 +40,7 @@ function createHarness() {
   return { store, eggs, econ, backup };
 }
 
-describe("FLOCK Regular Customers & Recurring Egg Sales", () => {
+describe("OILOAK Regular Customers & Recurring Egg Sales", () => {
   it("1. Creates buyers without requiring optional fields and promotes/updates to regular customer", async () => {
     const { econ } = createHarness();
 
@@ -590,7 +590,7 @@ describe("FLOCK Regular Customers & Recurring Egg Sales", () => {
   });
 });
 
-describe("FLOCK Quick Orders & 1-Tap Deliveries (María workflow & Integrity)", () => {
+describe("OILOAK Quick Orders & 1-Tap Deliveries (María workflow & Integrity)", () => {
   it("Executes 10-step María scenario without premature stock or revenue mutation", async () => {
     const { econ, eggs } = createHarness();
     await eggs.createCollection({ collectedAt: "2026-06-01", quantity: 50 });

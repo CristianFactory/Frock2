@@ -593,7 +593,7 @@ function FlockAppShell() {
                 className="font-brand text-[20px] font-bold tracking-[0.04em] leading-none"
                 style={{ color: palette.primary }}
               >
-                FLOCK
+                OILOAK
               </div>
               <div className="text-[11px] font-medium truncate mt-1" style={{ color: palette.textMuted }}>
                 {settings.farmName?.trim() || brandTagline}

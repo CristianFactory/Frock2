@@ -1,4 +1,4 @@
-package app.flock.android;
+package app.oiloak.android;
 
 import com.getcapacitor.BridgeActivity;
 

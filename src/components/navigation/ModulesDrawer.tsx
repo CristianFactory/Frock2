@@ -61,11 +61,11 @@ const DRAWER_COPY: Record<
     settings: "Ajustes",
     backups: "Copias de seguridad",
     collection: "Mi colección",
-    about: "Acerca de FLOCK",
+    about: "Acerca de OILOAK",
     help: "Ayuda",
     motto: "Cuidado natural, vida saludable",
     aboutText:
-      "FLOCK es tu herramienta integral y 100% local para gestionar gallineros, producción de huevos, sanidad, alimentación y economía de la granja.",
+      "OILOAK es tu herramienta integral y 100% local para gestionar gallineros, producción de huevos, sanidad, alimentación y economía de la granja.",
     helpText:
       "Usa la barra inferior para moverte entre Inicio, Gallinas, Producción, Economía y Módulos. Todas tus anotaciones se guardan localmente y puedes exportar copias JSON o CSV desde Copias de seguridad.",
     close: "Cerrar",
@@ -80,11 +80,11 @@ const DRAWER_COPY: Record<
     settings: "Settings",
     backups: "Backups",
     collection: "My Collection",
-    about: "About FLOCK",
+    about: "About OILOAK",
     help: "Help",
     motto: "Natural care, healthy flock",
     aboutText:
-      "FLOCK is your offline-first companion to manage coops, egg production, flock health, feed supplies, and farm finances.",
+      "OILOAK is your offline-first companion to manage coops, egg production, flock health, feed supplies, and farm finances.",
     helpText:
       "Use the bottom bar to switch between Home, Hens, Production, Economy, and Modules. All data stays stored locally and can be backed up to JSON or CSV.",
     close: "Close",
@@ -99,11 +99,11 @@ const DRAWER_COPY: Record<
     settings: "Paramètres",
     backups: "Sauvegardes",
     collection: "Ma collection",
-    about: "À propos de FLOCK",
+    about: "À propos d'OILOAK",
     help: "Aide",
     motto: "Soins naturels, vie saine",
     aboutText:
-      "FLOCK est votre outil complet et local pour gérer vos poulaillers, la ponte, la santé, l'alimentation et l'économie de votre élevage.",
+      "OILOAK est votre outil complet et local pour gérer vos poulaillers, la ponte, la santé, l'alimentation et l'économie de votre élevage.",
     helpText:
       "Utilisez la barre inférieure pour naviguer entre Accueil, Poules, Production, Économie et Modules. Vos données restent locales et exportables en JSON ou CSV.",
     close: "Fermer",
@@ -118,11 +118,11 @@ const DRAWER_COPY: Record<
     settings: "Ezarpenak",
     backups: "Segurtasun kopiak",
     collection: "Nire bilduma",
-    about: "FLOCKi buruz",
+    about: "OILOAKi buruz",
     help: "Laguntza",
     motto: "Zainketa naturala, bizitza osasuntsua",
     aboutText:
-      "FLOCK oilategiak, arrautzen ekoizpena, osasuna, elikadura eta baserriko ekonomia tokian bertan kudeatzeko tresna osoa da.",
+      "OILOAK oilategiak, arrautzen ekoizpena, osasuna, elikadura eta baserriko ekonomia tokian bertan kudeatzeko tresna osoa da.",
     helpText:
       "Erabili beheko barra Hasiera, Oiloak, Ekoizpena, Ekonomia eta Moduluen artean mugitzeko. Datu guztiak tokian gordetzen dira eta JSON edo CSV formatuan esporta daitezke.",
     close: "Itxi",
@@ -137,11 +137,11 @@ const DRAWER_COPY: Record<
     settings: "Definições",
     backups: "Cópias de segurança",
     collection: "A minha coleção",
-    about: "Sobre o FLOCK",
+    about: "Sobre o OILOAK",
     help: "Ajuda",
     motto: "Cuidado natural, vida saudável",
     aboutText:
-      "FLOCK é a sua ferramenta completa e 100% local para gerir galinheiros, produção de ovos, saúde, alimentação e economia da quinta.",
+      "OILOAK é a sua ferramenta completa e 100% local para gerir galinheiros, produção de ovos, saúde, alimentação e economia da quinta.",
     helpText:
       "Use a barra inferior para navegar entre Início, Galinhas, Produção, Economia e Módulos. Tudo é guardado localmente e pode exportar cópias JSON ou CSV.",
     close: "Fechar",
@@ -205,7 +205,7 @@ export function ModulesDrawer({ open, onClose, onOpenCustomize }: ModulesDrawerP
                       className="font-brand text-[21px] font-bold tracking-[0.04em] leading-none"
                       style={{ color: palette.primary }}
                     >
-                      FLOCK
+                      OILOAK
                     </div>
                     <div className="text-[11px] font-medium mt-1 truncate" style={{ color: palette.textMuted }}>
                       {settings.farmName?.trim() || brandTagline}
@@ -336,7 +336,7 @@ export function ModulesDrawer({ open, onClose, onOpenCustomize }: ModulesDrawerP
         <div className="flex flex-col items-center text-center gap-3 py-2">
           <FlockHenLogo size={68} />
           <div className="text-lg font-extrabold tracking-wide" style={{ color: palette.primary }}>
-            FLOCK
+            OILOAK
           </div>
           <p className="text-sm leading-relaxed" style={{ color: palette.textSecondary }}>
             {infoModal === "about" ? copy.aboutText : copy.helpText}

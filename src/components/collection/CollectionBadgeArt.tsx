@@ -13,7 +13,7 @@ export const BADGE_ASSET_PATHS: Record<CollectionBadgeId, string> = {
 };
 
 /**
- * Embroidered-patch badge artwork for FLOCK's 3 collection ranks:
+ * Embroidered-patch badge artwork for OILOAK's 3 collection ranks:
  * - Explorador de gallinas (10 breeds)
  * - Experto de gallinas (25 breeds)
  * - Maestro de gallinas (50 breeds)

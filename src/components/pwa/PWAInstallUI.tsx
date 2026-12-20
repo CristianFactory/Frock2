@@ -25,82 +25,82 @@ interface PwaCopy {
 
 const PWA_COPY: Record<SupportedLocale, PwaCopy> = {
   es: {
-    installTitle: "Instalar FLOCK en el móvil",
+    installTitle: "Instalar OILOAK en el móvil",
     installButton: "Instalar app",
     installSubNative: "Acceso directo en tu pantalla de inicio y uso sin conexión",
-    installSubManual: "Añade FLOCK a tu pantalla de inicio como aplicación",
+    installSubManual: "Añade OILOAK a tu pantalla de inicio como aplicación",
     drawerLabel: "Instalar en el móvil",
-    guideTitle: "Cómo instalar FLOCK",
+    guideTitle: "Cómo instalar OILOAK",
     iosStep1: "Pulsa el botón Compartir en la barra inferior o superior de Safari.",
     iosStep2: "Desliza hacia abajo y selecciona «Añadir a pantalla de inicio».",
     androidStep1: "Abre el menú del navegador (los tres puntos ⋮ arriba a la derecha).",
     androidStep2: "Pulsa «Instalar aplicación» o «Añadir a pantalla de inicio».",
     iframeNotice:
-      "Si estás viendo FLOCK dentro de una ventana previa, ábrela primero directamente en Chrome o Safari para que aparezca la instalación.",
+      "Si estás viendo OILOAK dentro de una ventana previa, ábrela primero directamente en Chrome o Safari para que aparezca la instalación.",
     close: "Entendido",
     offlineLabel: "Sin conexión — usando datos locales guardados",
   },
   en: {
-    installTitle: "Install FLOCK on your phone",
+    installTitle: "Install OILOAK on your phone",
     installButton: "Install app",
     installSubNative: "Home screen icon and offline access",
-    installSubManual: "Add FLOCK to your home screen as an app",
+    installSubManual: "Add OILOAK to your home screen as an app",
     drawerLabel: "Install on mobile",
-    guideTitle: "How to install FLOCK",
+    guideTitle: "How to install OILOAK",
     iosStep1: "Tap the Share button in Safari's toolbar.",
     iosStep2: "Scroll down and tap \"Add to Home Screen\".",
     androidStep1: "Open the browser menu (three dots ⋮ in the top-right corner).",
     androidStep2: "Tap \"Install app\" or \"Add to Home screen\".",
     iframeNotice:
-      "If you are viewing FLOCK inside an embedded preview frame, open it directly in Chrome or Safari first to enable installation.",
+      "If you are viewing OILOAK inside an embedded preview frame, open it directly in Chrome or Safari first to enable installation.",
     close: "Got it",
     offlineLabel: "Offline mode — using saved local data",
   },
   fr: {
-    installTitle: "Installer FLOCK sur votre mobile",
+    installTitle: "Installer OILOAK sur votre mobile",
     installButton: "Installer l'app",
     installSubNative: "Icône sur l'écran d'accueil et mode hors ligne",
-    installSubManual: "Ajoutez FLOCK à votre écran d'accueil comme application",
+    installSubManual: "Ajoutez OILOAK à votre écran d'accueil comme application",
     drawerLabel: "Installer sur mobile",
-    guideTitle: "Comment installer FLOCK",
+    guideTitle: "Comment installer OILOAK",
     iosStep1: "Appuyez sur le bouton Partager dans la barre de Safari.",
     iosStep2: "Faites défiler et touchez « Sur l'écran d'accueil ».",
     androidStep1: "Ouvrez le menu du navigateur (les trois points ⋮ en haut à droite).",
     androidStep2: "Touchez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
     iframeNotice:
-      "Si vous consultez FLOCK dans un aperçu intégré, ouvrez-la d'abord directement dans Chrome ou Safari pour activer l'installation.",
+      "Si vous consultez OILOAK dans un aperçu intégré, ouvrez-la d'abord directement dans Chrome ou Safari pour activer l'installation.",
     close: "Compris",
     offlineLabel: "Hors ligne — données locales utilisées",
   },
   eu: {
-    installTitle: "Instalatu FLOCK mugikorrean",
+    installTitle: "Instalatu OILOAK mugikorrean",
     installButton: "Instalatu app-a",
     installSubNative: "Hasierako pantailako ikonoa eta konexiorik gabeko erabilera",
-    installSubManual: "Gehitu FLOCK hasierako pantailara aplikazio gisa",
+    installSubManual: "Gehitu OILOAK hasierako pantailara aplikazio gisa",
     drawerLabel: "Mugikorrean instalatu",
-    guideTitle: "Nola instalatu FLOCK",
+    guideTitle: "Nola instalatu OILOAK",
     iosStep1: "Sakatu Partekatu botoia Safariko tresna-barran.",
     iosStep2: "Egin behera eta hautatu «Gehitu hasierako pantailara».",
     androidStep1: "Ireki nabigatzailearen menua (goiko eskuineko hiru puntuak ⋮).",
     androidStep2: "Sakatu «Instalatu aplikazioa» edo «Gehitu hasierako pantailara».",
     iframeNotice:
-      "FLOCK aurrebista txertatu batean ikusten ari bazara, ireki zuzenean Chrome edo Safarin lehenik instalazioa gaitzeko.",
+      "OILOAK aurrebista txertatu batean ikusten ari bazara, ireki zuzenean Chrome edo Safarin lehenik instalazioa gaitzeko.",
     close: "Ulertuta",
     offlineLabel: "Konexiorik gabe — tokiko datuak erabiltzen",
   },
   pt: {
-    installTitle: "Instalar FLOCK no telemóvel",
+    installTitle: "Instalar OILOAK no telemóvel",
     installButton: "Instalar app",
     installSubNative: "Ícone no ecrã inicial e acesso sem ligação",
-    installSubManual: "Adicione o FLOCK ao ecrã inicial como aplicação",
+    installSubManual: "Adicione o OILOAK ao ecrã inicial como aplicação",
     drawerLabel: "Instalar no telemóvel",
-    guideTitle: "Como instalar o FLOCK",
+    guideTitle: "Como instalar o OILOAK",
     iosStep1: "Toque no botão Partilhar na barra do Safari.",
     iosStep2: "Deslize e escolha «Adicionar ao ecrã principal».",
     androidStep1: "Abra o menu do navegador (os três pontos ⋮ no canto superior direito).",
     androidStep2: "Toque em «Instalar aplicação» ou «Adicionar ao ecrã principal».",
     iframeNotice:
-      "Se está a ver o FLOCK numa janela integrada, abra primeiro diretamente no Chrome ou Safari para ativar a instalação.",
+      "Se está a ver o OILOAK numa janela integrada, abra primeiro diretamente no Chrome ou Safari para ativar a instalação.",
     close: "Entendido",
     offlineLabel: "Sem ligação — a usar dados locais guardados",
   },
@@ -139,7 +139,7 @@ function InstallGuideModal({
           <FlockOfficialMark size={44} variant="appIcon" />
           <div className="min-w-0">
             <div className="font-brand text-base font-bold" style={{ color: palette.primary }}>
-              FLOCK
+              OILOAK
             </div>
             <div className="text-xs font-medium" style={{ color: palette.textSecondary }}>
               {copy.installSubManual}

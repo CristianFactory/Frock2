@@ -338,7 +338,7 @@ describe("Reto semanal y recordatorios de colección", () => {
     );
     assert.equal(
       es.collectionReminders.messages.monday,
-      "¡Nueva semana en FLOCK! Tienes siete días para descubrir una nueva gallina. ¡Empieza tu colección!"
+      "¡Nueva semana en OILOAK! Tienes siete días para descubrir una nueva gallina. ¡Empieza tu colección!"
     );
     assert.equal(
       es.collectionReminders.messages.wednesday,

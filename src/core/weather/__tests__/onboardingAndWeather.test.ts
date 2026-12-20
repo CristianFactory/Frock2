@@ -91,7 +91,7 @@ function makeMetNoFixture(baseIsoDateMs: number) {
   return { properties: { timeseries } };
 }
 
-describe("FLOCK Interactive Welcome Guide & Modular Weather", () => {
+describe("OILOAK Interactive Welcome Guide & Modular Weather", () => {
   it("1. Shows Welcome Guide only on first launch and persists completion/skip across restarts without altering farm data", async () => {
     const store = createMemoryStore();
     const storage1 = new WebFlockStorage(store);

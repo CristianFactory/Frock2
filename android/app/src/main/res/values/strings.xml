@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">OILOAK</string>
     <string name="title_activity_main">OILOAK</string>
-    <string name="package_name">app.flock.android</string>
-    <string name="custom_url_scheme">app.flock.android</string>
+    <string name="package_name">app.oiloak.android</string>
+    <string name="custom_url_scheme">app.oiloak.android</string>
 </resources>

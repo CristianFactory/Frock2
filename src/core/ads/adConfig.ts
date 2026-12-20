@@ -98,10 +98,10 @@ function readOptionalViteAdEnv(which: "app" | "rewarded"): string | null {
   }
 }
 
-/** Canonical FLOCK Google AdMob production App ID */
+/** Canonical OILOAK Google AdMob production App ID */
 export const FLOCK_ADMOB_APP_ID = "ca-app-pub-5760333663325751~9784636343";
 
-/** Definitive FLOCK Google AdMob Rewarded Video Ad Unit ID */
+/** Definitive OILOAK Google AdMob Rewarded Video Ad Unit ID */
 export const FLOCK_ADMOB_REWARDED_UNIT_ID = "ca-app-pub-5760333663325751/7482585256";
 
 export const AD_PLACEMENTS: Record<AdPlacementId, AdPlacementSpec> = {
@@ -125,11 +125,11 @@ export const AD_CONFIG = {
   androidTestAppId: "ca-app-pub-3940256099942544~3347511713",
   /** Official Google AdMob Android Rewarded Test Unit ID (used ONLY during development/tests) */
   androidTestRewardedUnitId: "ca-app-pub-3940256099942544/5224354917",
-  /** Production FLOCK AdMob App ID */
+  /** Production OILOAK AdMob App ID */
   productionAppId: readOptionalViteAdEnv("app") ?? FLOCK_ADMOB_APP_ID,
-  /** Production FLOCK AdMob Rewarded Video Unit ID */
+  /** Production OILOAK AdMob Rewarded Video Unit ID */
   productionRewardedUnitId: readOptionalViteAdEnv("rewarded") ?? FLOCK_ADMOB_REWARDED_UNIT_ID,
-  /** Ad format integrated exclusively in FLOCK */
+  /** Ad format integrated exclusively in OILOAK */
   adType: "rewarded_video" as AdFormatType,
   /** Primary placement identifier */
   defaultPlacement: "collection_earn_credits" as AdPlacementId,

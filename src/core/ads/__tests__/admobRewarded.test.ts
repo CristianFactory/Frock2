@@ -161,7 +161,7 @@ function setupCapacitorAdMobWindow(options: {
   };
 }
 
-describe("FLOCK — AdMob Rewarded Video Ads (13 pruebas obligatorias)", () => {
+describe("OILOAK — AdMob Rewarded Video Ads (13 pruebas obligatorias)", () => {
   it("verifica configuración definitiva, AndroidManifest.xml, copia exacta y ausencia del ID 0216", () => {
     assert.equal(FLOCK_ADMOB_APP_ID, "ca-app-pub-5760333663325751~9784636343");
     assert.equal(FLOCK_ADMOB_REWARDED_UNIT_ID, "ca-app-pub-5760333663325751/7482585256");
@@ -171,7 +171,7 @@ describe("FLOCK — AdMob Rewarded Video Ads (13 pruebas obligatorias)", () => {
     assert.equal(AD_CONFIG.rewardCreditsAmount, 1);
     assert.equal(COLLECTION_CONFIG.unlockCostCredits, 10);
 
-    // AndroidManifest.xml must carry the canonical App ID
+    // AndroidManifest.xml must carry the single canonical OILOAK App ID without duplicates
     const manifestPath = path.resolve(
       process.cwd(),
       "android",
@@ -181,10 +181,11 @@ describe("FLOCK — AdMob Rewarded Video Ads (13 pruebas obligatorias)", () => {
       "AndroidManifest.xml"
     );
     const manifest = fs.readFileSync(manifestPath, "utf8");
-    assert.ok(manifest.includes('com.google.android.gms.ads.APPLICATION_ID'));
+    const appIdMatches = manifest.match(/com\.google\.android\.gms\.ads\.APPLICATION_ID/g) ?? [];
+    assert.equal(appIdMatches.length, 1);
     assert.ok(manifest.includes("ca-app-pub-5760333663325751~9784636343"));
 
-    // Exact Spanish UX strings required by FLOCK spec
+    // Exact Spanish UX strings required by OILOAK spec
     const es = COLLECTION_COPY.es.creditsModal;
     assert.equal(es.title, "Consigue créditos gratis");
     assert.equal(es.watchRewardedCta(1), "Ver anuncio y conseguir 1 crédito");
@@ -1364,6 +1365,75 @@ describe("FLOCK — AdMob Rewarded Video Ads (13 pruebas obligatorias)", () => {
       } else {
         (globalThis as { window?: unknown }).window = prevWindow;
       }
+    }
+  });
+
+  it("29. valida estrictamente payload de recompensa v8.5.1, REWARDED_AD_ALREADY_SHOWING y adUnitId real devuelto por prepareRewardVideoAd", async () => {
+    const store = createMemoryStore();
+    const credits = new CreditsRepository(store);
+    await credits.seedBalanceForTests(4);
+
+    // Case A: empty/zero/invalid amount in Rewarded event must NEVER grant credits
+    const invalidRewardService = new RewardedAdService(credits, { isTestModeOverride: true });
+    const invalidMock = setupCapacitorAdMobWindow({
+      showImpl: async (_opts, emit) => {
+        emit("onRewardedVideoAdShowed", {});
+        emit("onRewardedVideoAdReward", {});
+        emit("onRewardedVideoAdReward", { type: "credit", amount: 0 });
+        emit("onRewardedVideoAdReward", { type: "credit", amount: Number.NaN });
+        emit("onRewardedVideoAdDismissed", {});
+        return { type: "credit", amount: 0 };
+      },
+    });
+    try {
+      const s = invalidRewardService.beginSession(1_800_000);
+      if (!s.ok) throw new Error("Expected session");
+      const res = await invalidRewardService.executeNativeSession(s.session);
+      assert.equal(res.outcome, "dismissed_early");
+      assert.equal(res.creditsGranted, 0);
+      assert.equal(await credits.getBalance(), 4);
+    } finally {
+      invalidMock.restore();
+    }
+
+    // Case B: REWARDED_AD_ALREADY_SHOWING error code maps to already_showing and grants 0 credits
+    const alreadyShowingService = new RewardedAdService(credits, { isTestModeOverride: true });
+    const alreadyMock = setupCapacitorAdMobWindow({
+      showImpl: async () => {
+        const err = new Error("An ad is already showing") as Error & { code?: string };
+        err.code = "REWARDED_AD_ALREADY_SHOWING";
+        throw err;
+      },
+    });
+    try {
+      const s = alreadyShowingService.beginSession(1_810_000);
+      if (!s.ok) throw new Error("Expected session");
+      const res = await alreadyShowingService.executeNativeSession(s.session);
+      assert.equal(res.outcome, "error");
+      assert.equal(res.reasonCode, "already_showing");
+      assert.equal(res.creditsGranted, 0);
+      assert.equal(await credits.getBalance(), 4);
+    } finally {
+      alreadyMock.restore();
+    }
+
+    // Case C: prepareRewardVideoAd returns loaded AdLoadInfo.adUnitId -> showRewardVideoAd uses that exact key
+    const adIdMatchService = new RewardedAdService(credits, { isTestModeOverride: false });
+    const loadedUnitId = "ca-app-pub-5760333663325751/7482585256";
+    const matchMock = setupCapacitorAdMobWindow({
+      prepareImpl: async () => ({ adUnitId: loadedUnitId }),
+    });
+    try {
+      assert.equal(await adIdMatchService.preloadRewardedAd(), true);
+      const s = adIdMatchService.beginSession(1_820_000);
+      if (!s.ok) throw new Error("Expected session");
+      const res = await adIdMatchService.executeNativeSession(s.session);
+      assert.equal(res.outcome, "earned_reward");
+      assert.equal(res.creditsGranted, 1);
+      assert.equal(matchMock.controls.showCalls[0]?.adId, loadedUnitId);
+      assert.equal(await credits.getBalance(), 5);
+    } finally {
+      matchMock.restore();
     }
   });
 });

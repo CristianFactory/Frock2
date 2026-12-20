@@ -47,7 +47,7 @@ async function ensureNotificationChannel(): Promise<void> {
   try {
     await LocalNotifications.createChannel({
       id: FLOCK_CHANNEL_ID,
-      name: "FLOCK Recordatorios",
+      name: "OILOAK Recordatorios",
       description: "Recordatorios de recogida de huevos, salud y colección",
       importance: 4,
       visibility: 1,
@@ -308,7 +308,7 @@ export async function scheduleNativeManualReminder(reminder: Reminder): Promise<
       notifications: [
         {
           id: numericId,
-          title: "FLOCK",
+          title: "OILOAK",
           body: reminder.title,
           channelId: FLOCK_CHANNEL_ID,
           schedule: {

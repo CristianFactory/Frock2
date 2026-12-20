@@ -292,6 +292,7 @@ export class RewardedAdService {
   private sdkInitializedAppId: string | null = null;
   private initPromise: Promise<boolean> | null = null;
   private preloadedAdUnitId: string | null = null;
+  private preparedNativeAdId: string | null = null;
   private preloadPromise: Promise<boolean> | null = null;
   private executingSessionId: string | null = null;
   private lastConsentInfo: CapacitorConsentInfo | null = null;
@@ -475,6 +476,7 @@ export class RewardedAdService {
           this.lastConsentInfo = info;
           if (info.canRequestAds !== true || consentChanged) {
             this.preloadedAdUnitId = null;
+            this.preparedNativeAdId = null;
           }
           this.notifyConsentListeners(info);
           return info;
@@ -503,6 +505,7 @@ export class RewardedAdService {
       );
       // Discard any ad prepared prior to updating privacy choices
       this.preloadedAdUnitId = null;
+      this.preparedNativeAdId = null;
       await this.ensureConsentGathered({ forceRefresh: true });
       return true;
     } catch {
@@ -595,6 +598,7 @@ export class RewardedAdService {
         const canInitialize = await this.ensureInitialized();
         if (!canInitialize) {
           this.preloadedAdUnitId = null;
+          this.preparedNativeAdId = null;
           return false;
         }
 
@@ -613,11 +617,12 @@ export class RewardedAdService {
             );
           }
           this.preloadedAdUnitId = adUnitId;
+          this.preparedNativeAdId = adUnitId;
           return true;
         }
 
         if (capacitorAdMob?.prepareRewardVideoAd) {
-          await withTimeout(
+          const loadInfo = await withTimeout(
             Promise.resolve(
               capacitorAdMob.prepareRewardVideoAd({
                 adId: adUnitId,
@@ -629,12 +634,21 @@ export class RewardedAdService {
             this.timeouts.prepareAdMs,
             "prepareRewardVideoAd"
           );
+          const loadedAdUnitId =
+            loadInfo &&
+            typeof loadInfo === "object" &&
+            typeof (loadInfo as { adUnitId?: unknown }).adUnitId === "string" &&
+            (loadInfo as { adUnitId: string }).adUnitId.trim()
+              ? (loadInfo as { adUnitId: string }).adUnitId.trim()
+              : adUnitId;
           this.preloadedAdUnitId = adUnitId;
+          this.preparedNativeAdId = loadedAdUnitId;
           return true;
         }
         return false;
       } catch {
         this.preloadedAdUnitId = null;
+        this.preparedNativeAdId = null;
         return false;
       } finally {
         this.preloadPromise = null;
@@ -717,7 +731,16 @@ export class RewardedAdService {
       };
     }
 
-    const { message } = extractErrorDetails(err);
+    const { code, message } = extractErrorDetails(err);
+    if (code === "REWARDED_AD_ALREADY_SHOWING") {
+      return {
+        outcome: "error",
+        rewardConfirmed: false,
+        reasonCode: "already_showing",
+        errorMessage: message || "An ad is already showing",
+      };
+    }
+
     if (!isDeviceOnline() || isNetworkAdError(err)) {
       return {
         outcome: "no_fill",
@@ -864,8 +887,8 @@ export class RewardedAdService {
               RewardAdPluginEvents.Rewarded ?? "onRewardedVideoAdReward",
               (info) => {
                 const amount = info?.amount;
-                // Require valid official reward callback (never accept dummy amount === 0)
-                if (typeof amount !== "number" || amount > 0) {
+                // Strictly require official Google reward payload with positive finite numeric amount
+                if (typeof amount === "number" && Number.isFinite(amount) && amount > 0) {
                   rewardEventFired = true;
                 }
               }
@@ -929,7 +952,7 @@ export class RewardedAdService {
       }
 
       if (this.preloadedAdUnitId !== session.adUnitId) {
-        await withTimeout(
+        const loadInfo = await withTimeout(
           Promise.resolve(
             plugin.prepareRewardVideoAd?.({
               adId: session.adUnitId,
@@ -942,9 +965,18 @@ export class RewardedAdService {
           "prepareRewardVideoAd"
         );
         if (!terminalSettled) {
+          const loadedAdUnitId =
+            loadInfo &&
+            typeof loadInfo === "object" &&
+            typeof (loadInfo as { adUnitId?: unknown }).adUnitId === "string" &&
+            (loadInfo as { adUnitId: string }).adUnitId.trim()
+              ? (loadInfo as { adUnitId: string }).adUnitId.trim()
+              : session.adUnitId;
           this.preloadedAdUnitId = session.adUnitId;
+          this.preparedNativeAdId = loadedAdUnitId;
         } else {
           this.preloadedAdUnitId = null;
+          this.preparedNativeAdId = null;
         }
       }
 
@@ -967,8 +999,10 @@ export class RewardedAdService {
       }
 
       // Consume the prepared ad and launch fullscreen Activity without blocking terminalPromise
+      const showAdId = this.preparedNativeAdId ?? session.adUnitId;
       this.preloadedAdUnitId = null;
-      const showPromise = Promise.resolve(plugin.showRewardVideoAd?.({ adId: session.adUnitId }));
+      this.preparedNativeAdId = null;
+      const showPromise = Promise.resolve(plugin.showRewardVideoAd?.({ adId: showAdId }));
 
       showPromise.then(
         (showRes) => {
@@ -981,6 +1015,7 @@ export class RewardedAdService {
             showRes &&
             typeof showRes === "object" &&
             typeof showRes.amount === "number" &&
+            Number.isFinite(showRes.amount) &&
             showRes.amount > 0
           ) {
             rewardEventFired = true;
@@ -1013,7 +1048,7 @@ export class RewardedAdService {
             postShowMaxTimer = setTimeout(finalizeAfterShow, this.timeouts.postShowMaxWaitMs);
           }
 
-          // If the user already returned from fullscreen AdActivity to FLOCK WebView and Dismissed
+          // If the user already returned from fullscreen AdActivity to OILOAK WebView and Dismissed
           // did not arrive within a brief grace window, settle cleanly instead of hanging forever.
           const schedulePostShowGrace = () => {
             if (terminalSettled || postShowGraceTimer !== null) return;
@@ -1286,6 +1321,7 @@ export class RewardedAdService {
     this.sdkInitializedAppId = null;
     this.initPromise = null;
     this.preloadedAdUnitId = null;
+    this.preparedNativeAdId = null;
     this.preloadPromise = null;
     this.executingSessionId = null;
     this.lastConsentInfo = null;

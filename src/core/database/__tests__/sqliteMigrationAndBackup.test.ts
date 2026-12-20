@@ -139,7 +139,7 @@ function createMemoryPhotoDeps(): {
     async writeFile({ path: filePath, data, directory }) {
       const key = `${directory}:${filePath}`;
       files.set(key, data);
-      return { uri: `file:///data/user/0/app.flock.android/files/${filePath}` };
+      return { uri: `file:///data/user/0/app.oiloak.android/files/${filePath}` };
     },
     async readFile({ path: filePath, directory }) {
       const key = `${directory}:${filePath}`;
@@ -154,7 +154,7 @@ function createMemoryPhotoDeps(): {
       if (!files.has(key)) {
         throw new Error(`FILE_NOT_FOUND:${key}`);
       }
-      return { uri: `file:///data/user/0/app.flock.android/files/${filePath}` };
+      return { uri: `file:///data/user/0/app.oiloak.android/files/${filePath}` };
     },
     async deleteFile({ path: filePath, directory }) {
       files.delete(`${directory}:${filePath}`);

@@ -56,6 +56,7 @@ export default defineConfig(({mode}) => {
         ],
         manifest: {
           id: '/',
+          lang: 'es',
           name: 'OILOAK — Tu granja en el móvil',
           short_name: 'OILOAK',
           description:

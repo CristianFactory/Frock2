@@ -39,7 +39,7 @@ export function AppHeader({
     return () => document.removeEventListener("mousedown", handleOutside);
   }, [langMenuOpen]);
 
-  const isBrandTitle = title.trim().toUpperCase() === "FLOCK";
+  const isBrandTitle = title.trim().toUpperCase() === "OILOAK";
 
   return (
     <header

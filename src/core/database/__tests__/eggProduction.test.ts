@@ -72,7 +72,7 @@ const sampleGroup: FlockGroup = {
   deletedAt: null,
 };
 
-describe("FLOCK Ultra-Fast Daily & Retroactive Egg Production", () => {
+describe("OILOAK Ultra-Fast Daily & Retroactive Egg Production", () => {
   it("1. Records today's collection and updates status, last collection, metrics, and stock", async () => {
     const { eggs } = createHarness();
     const refDate = new Date(2026, 11, 12, 14, 30); // 2026-12-12 local

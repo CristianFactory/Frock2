@@ -1,10 +1,10 @@
-# FLOCK — Hoja de Ruta (Roadmap)
+# OILOAK — Hoja de Ruta (Roadmap)
 
 Aplicación Android offline para la gestión integral de gallineros domésticos y pequeñas explotaciones avícolas.
 
 ## Fases completadas
 
-- **Fase 1 — Fundación y arquitectura**: Estructura modular Expo/React Native + TypeScript, SQLite offline (`expo-sqlite`) con migraciones versionadas, paleta FLOCK (claro/oscuro), internacionalización (ES, FR, EN, EU), Dashboard inicial y configuración de EAS Build.
+- **Fase 1 — Fundación y arquitectura**: Estructura modular Expo/React Native + TypeScript, SQLite offline (`expo-sqlite`) con migraciones versionadas, paleta OILOAK (claro/oscuro), internacionalización (ES, FR, EN, EU), Dashboard inicial y configuración de EAS Build.
 - **Fase 2 — Gestión de gallineros y gallinas**: CRUD de gallineros, grupos y gallinas individuales (con foto, anilla única y estado), cambio de modalidad (`group` / `individual` / `hybrid`) sin pérdida de datos, bajas con motivo e historial (`flock_history`).
 - **Fase 3 — Producción y control de huevos**: Registro diario rápido, calendario mensual, comparativas por gallinero/grupo, evolución semanal y control de inventario (`egg_inventory_movements`) sin negativos ni duplicados.
 - **Fase 4 — Salud y cuidados**: Historial sanitario, tratamientos con dosis manual del usuario, vacunas/prevención con recordatorios, botiquín con uso explícito y alertas en Dashboard.
@@ -18,7 +18,7 @@ Aplicación Android offline para la gestión integral de gallineros domésticos 
 
 ## Pendientes para publicación en Google Play
 
-1. Sustituir los iconos y splash de marcador en `assets/images/` por la iconografía definitiva de FLOCK.
+1. Sustituir los iconos y splash de marcador en `assets/images/` por la iconografía definitiva de OILOAK.
 2. Probar la APK `preview` en un dispositivo Android físico (SQLite nativo, galería/cámara, `StorageAccessFramework` y notificaciones locales).
 3. Redactar y alojar la Política de Privacidad.
 4. Preparar ficha de tienda y capturas de pantalla.

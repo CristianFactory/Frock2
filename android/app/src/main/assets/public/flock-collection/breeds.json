@@ -26,7 +26,7 @@
   "ui": {
     "es": {
       "collectionTitle": "Mi colección de gallinas",
-      "collectionSubtitle": "50 razas reales de todo el mundo documentadas para FLOCK",
+      "collectionSubtitle": "50 razas reales de todo el mundo documentadas para OILOAK",
       "searchPlaceholder": "Buscar por raza u origen...",
       "progressLabel": "Progreso de la colección",
       "unlockedCountLabel": "{unlocked} de {total} razas desbloqueadas",
@@ -72,7 +72,7 @@
     },
     "fr": {
       "collectionTitle": "Ma collection de poules",
-      "collectionSubtitle": "50 races réelles du monde entier documentées pour FLOCK",
+      "collectionSubtitle": "50 races réelles du monde entier documentées pour OILOAK",
       "searchPlaceholder": "Rechercher par race ou origine...",
       "progressLabel": "Progression de la collection",
       "unlockedCountLabel": "{unlocked} sur {total} races débloquées",
@@ -118,7 +118,7 @@
     },
     "en": {
       "collectionTitle": "My Chicken Collection",
-      "collectionSubtitle": "50 real heritage & global chicken breeds curated for FLOCK",
+      "collectionSubtitle": "50 real heritage & global chicken breeds curated for OILOAK",
       "searchPlaceholder": "Search by breed or origin...",
       "progressLabel": "Collection progress",
       "unlockedCountLabel": "{unlocked} of {total} breeds unlocked",
@@ -164,7 +164,7 @@
     },
     "eu": {
       "collectionTitle": "Nire oilo-bilduma",
-      "collectionSubtitle": "Mundu osoko 50 benetako arraza FLOCKerako jasota",
+      "collectionSubtitle": "Mundu osoko 50 benetako arraza OILOAKerako jasota",
       "searchPlaceholder": "Bilatu arrazaren edo jatorriaren arabera...",
       "progressLabel": "Bildumaren aurrerapena",
       "unlockedCountLabel": "{total}tik {unlocked} arraza desblokeatuta",
@@ -210,7 +210,7 @@
     },
     "pt": {
       "collectionTitle": "Minha coleção de galinhas",
-      "collectionSubtitle": "50 raças reais de todo o mundo documentadas para o FLOCK",
+      "collectionSubtitle": "50 raças reais de todo o mundo documentadas para o OILOAK",
       "searchPlaceholder": "Pesquisar por raça ou origem...",
       "progressLabel": "Progresso da coleção",
       "unlockedCountLabel": "{unlocked} de {total} raças desbloqueadas",

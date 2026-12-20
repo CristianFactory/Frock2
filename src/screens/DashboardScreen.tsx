@@ -183,7 +183,7 @@ export function DashboardScreen({ onOpenDrawer }: DashboardScreenProps) {
     const checkAndNotify = () => {
       if (shouldFireDailyBrowserNotification(settings.dailyEggReminder, collections)) {
         try {
-          new Notification("FLOCK", {
+          new Notification("OILOAK", {
             body: copy.dashboard.dailyReminder.title,
             tag: `flock-daily-eggs-${localIsoDateOffset(0)}`,
           });

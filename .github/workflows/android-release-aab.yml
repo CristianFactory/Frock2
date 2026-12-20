@@ -72,7 +72,8 @@ jobs:
           KEY_ALIAS: ${{ secrets.FLOCK_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.FLOCK_KEY_PASSWORD }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 --decode > android/flock-release-key.keystore
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > android/flock-release-key.keystore
+          test -s android/flock-release-key.keystore || (echo "::error::Decoded keystore is empty" && exit 1)
           cat > android/keystore.properties <<EOF
           storeFile=flock-release-key.keystore
           storePassword=$KEYSTORE_PASSWORD
@@ -87,6 +88,24 @@ jobs:
       - name: Verify APK exists
         run: test -s android/app/build/outputs/apk/release/app-release.apk
 
+      - name: Verify APK signature, certificate, and package ID
+        run: |
+          SDK_DIR="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          APKSIGNER="$SDK_DIR/build-tools/36.0.0/apksigner"
+          AAPT2="$SDK_DIR/build-tools/36.0.0/aapt2"
+          APK_PATH="android/app/build/outputs/apk/release/app-release.apk"
+
+          echo "=== Verifying APK cryptographic signature and certificate ==="
+          VERIFY_OUTPUT="$("$APKSIGNER" verify --verbose --print-certs "$APK_PATH")"
+          echo "$VERIFY_OUTPUT"
+          echo "$VERIFY_OUTPUT" | grep -q "Signer #1 certificate SHA-256 digest:" || (echo "::error::Missing signer certificate SHA-256 digest in apksigner output" && exit 1)
+
+          echo "=== Verifying APK package ID ==="
+          BADGING="$("$AAPT2" dump badging "$APK_PATH")"
+          PKG_NAME="$(echo "$BADGING" | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -n 1)"
+          echo "Detected APK package: $PKG_NAME"
+          test "$PKG_NAME" = "app.oiloak.android" || (echo "::error::Unexpected package ID '$PKG_NAME' (expected 'app.oiloak.android')" && exit 1)
+
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
@@ -94,3 +113,7 @@ jobs:
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Clean up temporary signing files
+        if: always()
+        run: rm -f android/flock-release-key.keystore android/keystore.properties

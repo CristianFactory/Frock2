@@ -106,17 +106,17 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
       skipCta: "Saltar",
       prevCta: "Anterior",
       nextCta: "Siguiente",
-      startCta: "Empezar a usar FLOCK",
-      closeReplayCta: "Volver a FLOCK",
+      startCta: "Empezar a usar OILOAK",
+      closeReplayCta: "Volver a OILOAK",
       stepOf: (step, total) => `Paso ${step} de ${total}`,
       settingsCardTitle: "Guía de bienvenida",
-      settingsCardSubtitle: "Repasa las pantallas iniciales de FLOCK sin modificar tus datos ni ajustes.",
+      settingsCardSubtitle: "Repasa las pantallas iniciales de OILOAK sin modificar tus datos ni ajustes.",
       settingsOpenButton: "Ver guía de bienvenida",
       slides: [
         {
           id: "welcome",
-          badge: "Bienvenido a FLOCK",
-          title: "¡Bienvenido a FLOCK!",
+          badge: "Bienvenido a OILOAK",
+          title: "¡Bienvenido a OILOAK!",
           description:
             "Todo lo que necesitas para cuidar tu gallinero y organizar tu producción de huevos, en un solo lugar.",
           bullets: [
@@ -177,7 +177,7 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
           id: "collection",
           badge: "Descubre las gallinas",
           title: "¡Colecciona tus gallinas!",
-          description: "Explora el álbum de FLOCK y amplía tu colección poco a poco.",
+          description: "Explora el álbum de OILOAK y amplía tu colección poco a poco.",
           bullets: [
             "Descubrir 50 razas de gallinas coleccionables ilustradas.",
             "Desbloquear cartas e insignias en tu álbum.",
@@ -190,7 +190,7 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
           badge: "Listo para empezar",
           title: "Todo preparado para empezar",
           description:
-            "No necesitas configurarlo todo ahora. Empieza registrando tus primeras recogidas y descubre FLOCK poco a poco.",
+            "No necesitas configurarlo todo ahora. Empieza registrando tus primeras recogidas y descubre OILOAK poco a poco.",
           bullets: [
             "Puedes volver a ver esta guía cuando quieras desde Ajustes.",
             "Tus datos se guardan localmente en tu dispositivo.",
@@ -245,7 +245,7 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
         title: "Ubicación meteorológica",
         autoSectionTitle: "Ubicación aproximada automática",
         autoExplanation:
-          "FLOCK solo consulta tu ubicación aproximada cuando la solicitas aquí para mostrar el tiempo de tu zona. Puedes elegir una ciudad manualmente si lo prefieres.",
+          "OILOAK solo consulta tu ubicación aproximada cuando la solicitas aquí para mostrar el tiempo de tu zona. Puedes elegir una ciudad manualmente si lo prefieres.",
         requestAutoCta: "Detectar mi zona ahora",
         locatingLabel: "Obteniendo ubicación aproximada...",
         permissionDeniedNotice:
@@ -276,17 +276,17 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
       skipCta: "Skip",
       prevCta: "Back",
       nextCta: "Next",
-      startCta: "Start using FLOCK",
-      closeReplayCta: "Return to FLOCK",
+      startCta: "Start using OILOAK",
+      closeReplayCta: "Return to OILOAK",
       stepOf: (step, total) => `Step ${step} of ${total}`,
       settingsCardTitle: "Welcome guide",
-      settingsCardSubtitle: "Review FLOCK's introductory walkthrough without changing any farm data.",
+      settingsCardSubtitle: "Review OILOAK's introductory walkthrough without changing any farm data.",
       settingsOpenButton: "View welcome guide",
       slides: [
         {
           id: "welcome",
-          badge: "Welcome to FLOCK",
-          title: "Welcome to FLOCK!",
+          badge: "Welcome to OILOAK",
+          title: "Welcome to OILOAK!",
           description:
             "Everything you need to care for your chicken coop and organize egg production, all in one place.",
           bullets: [
@@ -347,7 +347,7 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
           id: "collection",
           badge: "Discover hens",
           title: "Collect your hens!",
-          description: "Explore FLOCK's illustrated breed album at your own pace.",
+          description: "Explore OILOAK's illustrated breed album at your own pace.",
           bullets: [
             "Discover 50 collectible illustrated chicken breeds.",
             "Unlock cards and milestone badges.",
@@ -360,7 +360,7 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
           badge: "Ready to start",
           title: "All set to begin",
           description:
-            "You do not need to configure everything now. Start by logging your first egg collections and discover FLOCK step by step.",
+            "You do not need to configure everything now. Start by logging your first egg collections and discover OILOAK step by step.",
           bullets: [
             "You can revisit this guide anytime in Settings.",
             "All your farm records stay saved locally on your device.",
@@ -415,7 +415,7 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
         title: "Weather location",
         autoSectionTitle: "Automatic approximate location",
         autoExplanation:
-          "FLOCK only checks your approximate area when you tap here so we can fetch your local forecast. You can always select a town manually instead.",
+          "OILOAK only checks your approximate area when you tap here so we can fetch your local forecast. You can always select a town manually instead.",
         requestAutoCta: "Detect my area now",
         locatingLabel: "Detecting approximate location...",
         permissionDeniedNotice:
@@ -446,8 +446,8 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
       skipCta: "Passer",
       prevCta: "Précédent",
       nextCta: "Suivant",
-      startCta: "Commencer avec FLOCK",
-      closeReplayCta: "Revenir à FLOCK",
+      startCta: "Commencer avec OILOAK",
+      closeReplayCta: "Revenir à OILOAK",
       stepOf: (step, total) => `Étape ${step} sur ${total}`,
       settingsCardTitle: "Guide de bienvenue",
       settingsCardSubtitle: "Revoir les écrans de présentation sans modifier vos données.",
@@ -455,8 +455,8 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
       slides: [
         {
           id: "welcome",
-          badge: "Bienvenue dans FLOCK",
-          title: "Bienvenue dans FLOCK !",
+          badge: "Bienvenue dans OILOAK",
+          title: "Bienvenue dans OILOAK !",
           description:
             "Tout ce qu'il faut pour prendre soin de votre poulailler et organiser votre production d'œufs au même endroit.",
           bullets: [
@@ -517,7 +517,7 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
           id: "collection",
           badge: "Découvrez les poules",
           title: "Collectionnez vos poules !",
-          description: "Explorez l'album illustré de FLOCK à votre rythme.",
+          description: "Explorez l'album illustré d'OILOAK à votre rythme.",
           bullets: [
             "Découvrir des races de poules à collectionner.",
             "Débloquer des cartes et badges de progression.",
@@ -530,7 +530,7 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
           badge: "Prêt à démarrer",
           title: "Tout est prêt",
           description:
-            "Inutile de tout configurer maintenant. Enregistrez vos premières récoltes et découvrez FLOCK pas à pas.",
+            "Inutile de tout configurer maintenant. Enregistrez vos premières récoltes et découvrez OILOAK pas à pas.",
           bullets: [
             "Ce guide reste accessible à tout moment dans Paramètres.",
             "Vos données restent stockées localement sur votre appareil.",
@@ -585,7 +585,7 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
         title: "Localisation météo",
         autoSectionTitle: "Position approximative automatique",
         autoExplanation:
-          "FLOCK utilise uniquement une position approximative lorsque vous le demandez ici pour afficher la météo locale.",
+          "OILOAK utilise uniquement une position approximative lorsque vous le demandez ici pour afficher la météo locale.",
         requestAutoCta: "Détecter ma zone",
         locatingLabel: "Recherche de position...",
         permissionDeniedNotice:
@@ -616,8 +616,8 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
       skipCta: "Saltatu",
       prevCta: "Aurrekoa",
       nextCta: "Hurrengoa",
-      startCta: "FLOCK erabiltzen hasi",
-      closeReplayCta: "FLOCK-era itzuli",
+      startCta: "OILOAK erabiltzen hasi",
+      closeReplayCta: "OILOAK-era itzuli",
       stepOf: (step, total) => `${step} / ${total}. urratsa`,
       settingsCardTitle: "Ongi etorri gida",
       settingsCardSubtitle: "Berrikusi hasierako gida zure datuak edo ezarpenak aldatu gabe.",
@@ -625,8 +625,8 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
       slides: [
         {
           id: "welcome",
-          badge: "Ongi etorri FLOCK-era",
-          title: "Ongi etorri FLOCK-era!",
+          badge: "Ongi etorri OILOAK-era",
+          title: "Ongi etorri OILOAK-era!",
           description:
             "Zure oilategia zaintzeko eta arrautza-ekoizpena antolatzeko behar duzun guztia, toki bakarrean.",
           bullets: [
@@ -687,7 +687,7 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
           id: "collection",
           badge: "Oiloak ezagutu",
           title: "Bildu zure oiloak!",
-          description: "Ezagutu FLOCKeko oilo bilduma berezia.",
+          description: "Ezagutu OILOAKeko oilo bilduma berezia.",
           bullets: [
             "Oilo arraza ilustratu bildumagarriak aurkitu.",
             "Txartelak eta sariak desblokeatu.",
@@ -700,7 +700,7 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
           badge: "Hasteko prest",
           title: "Dena prest hasteko",
           description:
-            "Ez duzu dena orain konfiguratu behar. Hasi lehen bilketak gordetzen eta ezagutu FLOCK pixkanaka.",
+            "Ez duzu dena orain konfiguratu behar. Hasi lehen bilketak gordetzen eta ezagutu OILOAK pixkanaka.",
           bullets: [
             "Gida hau edonoiz ikus dezakezu Ezarpenetan.",
             "Zure datuak gailuan bertan gordetzen dira.",
@@ -754,7 +754,7 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
         title: "Eguraldiaren kokapena",
         autoSectionTitle: "Gutxi gorabeherako kokapen automatikoa",
         autoExplanation:
-          "FLOCKek zure gutxi gorabeherako kokapena hemen eskatzean bakarrik kontsultatzen du.",
+          "OILOAKek zure gutxi gorabeherako kokapena hemen eskatzean bakarrik kontsultatzen du.",
         requestAutoCta: "Detektatu nire zona",
         locatingLabel: "Kokapena lortzen...",
         permissionDeniedNotice:
@@ -785,17 +785,17 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
       skipCta: "Saltar",
       prevCta: "Anterior",
       nextCta: "Seguinte",
-      startCta: "Começar a usar o FLOCK",
-      closeReplayCta: "Voltar ao FLOCK",
+      startCta: "Começar a usar o OILOAK",
+      closeReplayCta: "Voltar ao OILOAK",
       stepOf: (step, total) => `Passo ${step} de ${total}`,
       settingsCardTitle: "Guia de boas-vindas",
-      settingsCardSubtitle: "Reveja o guia inicial do FLOCK sem alterar os seus dados.",
+      settingsCardSubtitle: "Reveja o guia inicial do OILOAK sem alterar os seus dados.",
       settingsOpenButton: "Ver guia de boas-vindas",
       slides: [
         {
           id: "welcome",
-          badge: "Bem-vindo ao FLOCK",
-          title: "Bem-vindo ao FLOCK!",
+          badge: "Bem-vindo ao OILOAK",
+          title: "Bem-vindo ao OILOAK!",
           description:
             "Tudo o que precisa para cuidar do seu galinheiro e organizar a produção de ovos num só lugar.",
           bullets: [
@@ -856,7 +856,7 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
           id: "collection",
           badge: "Descubra as galinhas",
           title: "Colecione as suas galinhas!",
-          description: "Complete o álbum ilustrado do FLOCK ao seu ritmo.",
+          description: "Complete o álbum ilustrado do OILOAK ao seu ritmo.",
           bullets: [
             "Descobrir 50 raças de galinhas colecionáveis.",
             "Desbloquear cartas e insígnias.",
@@ -869,7 +869,7 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
           badge: "Pronto a começar",
           title: "Tudo pronto para começar",
           description:
-            "Não precisa de configurar tudo agora. Comece por registar as primeiras recolhas e descubra o FLOCK aos poucos.",
+            "Não precisa de configurar tudo agora. Comece por registar as primeiras recolhas e descubra o OILOAK aos poucos.",
           bullets: [
             "Pode rever este guia a qualquer momento em Definições.",
             "Os seus dados permanecem guardados localmente.",
@@ -924,7 +924,7 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
         title: "Localização meteorológica",
         autoSectionTitle: "Localização aproximada automática",
         autoExplanation:
-          "O FLOCK apenas consulta a localização aproximada quando pede aqui para mostrar o tempo local.",
+          "O OILOAK apenas consulta a localização aproximada quando pede aqui para mostrar o tempo local.",
         requestAutoCta: "Detetar a minha zona",
         locatingLabel: "A obter localização aproximada...",
         permissionDeniedNotice:

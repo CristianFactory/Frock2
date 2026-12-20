@@ -28,7 +28,7 @@ function createMemoryStore(): KeyValueStore {
   };
 }
 
-describe("FLOCK Recogida Consecutive Calendar Dates", () => {
+describe("OILOAK Recogida Consecutive Calendar Dates", () => {
   it("1. Renders every single calendar day consecutively (1..N) across 28, 29, 30, and 31-day months without gaps", () => {
     const cases = [
       { year: 2025, monthIndex: 1, expectedDays: 28 }, // Feb 2025 (non-leap)

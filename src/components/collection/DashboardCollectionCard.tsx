@@ -146,7 +146,7 @@ export function DashboardCollectionCard() {
 
         {/* Middle Row: Representative Hen Artwork + Exact Real Progress */}
         <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-          {/* Framed Chicken Illustration (latest unlocked breed or spoiler-free FLOCK crest) */}
+          {/* Framed Chicken Illustration (latest unlocked breed or spoiler-free OILOAK crest) */}
           <button
             type="button"
             onClick={() => navigate("/collection")}

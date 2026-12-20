@@ -338,7 +338,7 @@ describe("Mi colección — 50 Chicken Breeds, Credits, Ads & Badges", () => {
       assert.equal(immediateRetry.reason, "cooldown");
     }
 
-    // 11, 12 & 13. Reopen FLOCK (fresh repository instances, offline local store) -> balance, unlocks & history persist
+    // 11, 12 & 13. Reopen OILOAK (fresh repository instances, offline local store) -> balance, unlocks & history persist
     const reopenedCredits = new CreditsRepository(store);
     const reopenedCollection = new CollectionRepository(store, reopenedCredits);
     assert.equal(await reopenedCredits.getBalance(), 0);
@@ -417,7 +417,7 @@ describe("Mi colección — 50 Chicken Breeds, Credits, Ads & Badges", () => {
     assert.equal(computeCollectionProgress(mergedAState).unlockedCount, 3);
   });
 
-  it("configura los IDs oficiales de AdMob para FLOCK, normaliza prefijos y declara tipo y emplazamiento", () => {
+  it("configura los IDs oficiales de AdMob para OILOAK, normaliza prefijos y declara tipo y emplazamiento", () => {
     assert.equal(FLOCK_ADMOB_APP_ID, "ca-app-pub-5760333663325751~9784636343");
     assert.equal(FLOCK_ADMOB_REWARDED_UNIT_ID, "ca-app-pub-5760333663325751/7482585256");
     assert.equal(AD_CONFIG.productionAppId, "ca-app-pub-5760333663325751~9784636343");

@@ -1,6 +1,6 @@
-# FLOCK — Colección de 50 Razas de Gallinas («Mi colección de gallinas»)
+# OILOAK — Colección de 50 Razas de Gallinas («Mi colección de gallinas»)
 
-Paquete autónomo de contenidos y recursos visuales preparado para integrarse en **FLOCK** (Android / Capacitor / Expo / Web) sin alterar la aplicación actual ni su base de datos.
+Paquete autónomo de contenidos y recursos visuales preparado para integrarse en **OILOAK** (Android / Capacitor / Expo / Web) sin alterar la aplicación actual ni su base de datos.
 
 ## Estructura de archivos
 

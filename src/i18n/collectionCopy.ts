@@ -230,7 +230,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       adReadyHint: "Anuncio listo para mostrarse a pantalla completa.",
       previewBannerTitle: "Disponible en la aplicación Android",
       previewBannerBody:
-        "Estás usando FLOCK en versión web (PWA). Los anuncios recompensados de AdMob están disponibles en la aplicación Android de FLOCK; tu colección y saldo de créditos funcionan con normalidad.",
+        "Estás usando OILOAK en versión web (PWA). Los anuncios recompensados de AdMob están disponibles en la aplicación Android de OILOAK; tu colección y saldo de créditos funcionan con normalidad.",
       watchingTitle: "Anuncio en curso",
       watchingHint: (s) => `Completa el visionado (${s} s) para recibir +1 crédito...`,
       completeNowHint: "Anuncio completado. Validando recompensa...",
@@ -244,19 +244,19 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       dismissedEarlyMsg: "Has cerrado el anuncio antes de tiempo. No se han concedido créditos.",
       noFillMsg: "Ahora mismo no hay anuncios disponibles. Inténtalo más tarde",
       offlineMsg:
-        "No hay conexión a internet en este momento. Puedes seguir usando FLOCK y ver anuncios cuando recuperes la conexión.",
+        "No hay conexión a internet en este momento. Puedes seguir usando OILOAK y ver anuncios cuando recuperes la conexión.",
       consentRequiredMsg:
         "Debes revisar las preferencias de consentimiento y privacidad antes de solicitar anuncios.",
       consentReviewCta: "Revisar opciones de privacidad",
       privacyOptionsTitle: "Privacidad de anuncios",
       privacyOptionsSubtitle:
-        "Gestiona tus preferencias de consentimiento para anuncios recompensados en FLOCK.",
+        "Gestiona tus preferencias de consentimiento para anuncios recompensados en OILOAK.",
       privacyOptionsCta: "Opciones de privacidad de anuncios",
       privacyPolicyCta: "Política de privacidad",
       cooldownMsg: (s) => `Ahora mismo no hay anuncios disponibles. Inténtalo de nuevo en ${s} s.`,
       closeCta: "Cerrar",
       termsNote:
-        "Los créditos acumulados no caducan, no tienen límite diario y solo son válidos dentro de FLOCK.",
+        "Los créditos acumulados no caducan, no tienen límite diario y solo son válidos dentro de OILOAK.",
       preparingAdStatus: "Preparando anuncio...",
       adAvailableStatus: "Anuncio disponible",
       showingAdStatus: "Mostrando anuncio...",
@@ -274,7 +274,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
         "Simulación oficial de anuncio recompensado de prueba para verificar la entrega de 1 crédito al completar el visionado.",
       installDemoBadge: "Anuncio de prueba oficial",
       closeEarlyCta: "Saltar / Cerrar",
-      closeCompletedCta: (r) => `Volver a FLOCK (+${r} ${r === 1 ? "crédito" : "créditos"})`,
+      closeCompletedCta: (r) => `Volver a OILOAK (+${r} ${r === 1 ? "crédito" : "créditos"})`,
       exitConfirmTitle: "¿Cerrar antes de terminar?",
       exitConfirmBody: "Si sales ahora del anuncio de prueba, no recibirás 1 crédito.",
       keepWatchingCta: "Seguir viendo",
@@ -394,7 +394,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       },
       messages: {
         monday:
-          "¡Nueva semana en FLOCK! Tienes siete días para descubrir una nueva gallina. ¡Empieza tu colección!",
+          "¡Nueva semana en OILOAK! Tienes siete días para descubrir una nueva gallina. ¡Empieza tu colección!",
         wednesday:
           "Tu colección te espera. Sigue reuniendo créditos para descubrir nuevas razas.",
         friday:
@@ -403,7 +403,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
           "¡Último día! Descubre una nueva gallina antes de que termine la semana.",
       },
       notificationStatusTitle: "Notificaciones del navegador",
-      statusGranted: "Permitidas (avisos activos mientras FLOCK esté abierta)",
+      statusGranted: "Permitidas (avisos activos mientras OILOAK esté abierta)",
       statusDenied:
         "Bloqueadas en el navegador (los avisos seguirán apareciendo dentro de la app)",
       statusDefault: "Sin solicitar todavía",
@@ -413,7 +413,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
         "Los recordatorios se detienen al instante en cuanto descubres una nueva gallina esa semana y nunca consumen créditos ni datos en segundo plano.",
       requestPermissionCta: "Activar notificaciones",
       backgroundLimitationNote:
-        "En esta PWA web sin servidor de push externo, las notificaciones del sistema solo pueden mostrarse cuando FLOCK está abierta; si la app estaba cerrada, verás el recordatorio dentro del panel al volver.",
+        "En esta PWA web sin servidor de push externo, las notificaciones del sistema solo pueden mostrarse cuando OILOAK está abierta; si la app estaba cerrada, verás el recordatorio dentro del panel al volver.",
     },
   },
   en: {
@@ -466,7 +466,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       adReadyHint: "Ad ready to display fullscreen.",
       previewBannerTitle: "Available in the Android app",
       previewBannerBody:
-        "You are using FLOCK in the web browser (PWA). Rewarded ads are available in the native FLOCK Android app; your collection and credit balance work without issues.",
+        "You are using OILOAK in the web browser (PWA). Rewarded ads are available in the native OILOAK Android app; your collection and credit balance work without issues.",
       watchingTitle: "Ad in progress",
       watchingHint: (s) => `Complete viewing (${s}s) to earn +1 credit...`,
       completeNowHint: "Ad completed. Confirming reward...",
@@ -478,19 +478,19 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       dismissedEarlyMsg: "Closed before completion. No credits were granted.",
       noFillMsg: "No ads available right now. Please try again later",
       offlineMsg:
-        "You are currently offline. Rewarded ads require an internet connection, while FLOCK keeps working offline.",
+        "You are currently offline. Rewarded ads require an internet connection, while OILOAK keeps working offline.",
       consentRequiredMsg:
         "Please review privacy and consent options before requesting ads on this device.",
       consentReviewCta: "Review privacy options",
       privacyOptionsTitle: "Ad privacy",
       privacyOptionsSubtitle:
-        "Manage your consent preferences for optional rewarded ads in FLOCK.",
+        "Manage your consent preferences for optional rewarded ads in OILOAK.",
       privacyOptionsCta: "Ad privacy options",
       privacyPolicyCta: "Privacy Policy",
       cooldownMsg: (s) => `No ads available right now. Try again in ${s}s.`,
       closeCta: "Close",
       termsNote:
-        "Accumulated credits never expire, have no daily ad limit, and are usable only inside FLOCK.",
+        "Accumulated credits never expire, have no daily ad limit, and are usable only inside OILOAK.",
       preparingAdStatus: "Preparing ad...",
       adAvailableStatus: "Ad available",
       showingAdStatus: "Showing ad...",
@@ -508,7 +508,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
         "Official test rewarded ad simulation verifying +1 credit delivery strictly upon full completion.",
       installDemoBadge: "Official Test Creative",
       closeEarlyCta: "Skip / Close",
-      closeCompletedCta: (r) => `Return to FLOCK (+${r} ${r === 1 ? "credit" : "credits"})`,
+      closeCompletedCta: (r) => `Return to OILOAK (+${r} ${r === 1 ? "credit" : "credits"})`,
       exitConfirmTitle: "Close before finishing?",
       exitConfirmBody: "If you leave this test ad early, you will earn 0 credits.",
       keepWatchingCta: "Keep watching",
@@ -626,7 +626,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       },
       messages: {
         monday:
-          "New week in FLOCK! You have seven days to discover a new hen. Start your collection!",
+          "New week in OILOAK! You have seven days to discover a new hen. Start your collection!",
         wednesday:
           "Your collection is waiting. Keep earning credits to discover new breeds.",
         friday:
@@ -635,7 +635,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
           "Last day! Discover a new hen before the week ends.",
       },
       notificationStatusTitle: "Browser notifications",
-      statusGranted: "Allowed (active while FLOCK is open)",
+      statusGranted: "Allowed (active while OILOAK is open)",
       statusDenied:
         "Blocked in browser settings (in-app reminders will still appear)",
       statusDefault: "Not requested yet",
@@ -645,7 +645,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
         "Reminders stop immediately as soon as you discover a new hen during the week and never touch your credit rules.",
       requestPermissionCta: "Enable notifications",
       backgroundLimitationNote:
-        "In this offline-first PWA without a remote push server, browser notifications can only fire while FLOCK is open; otherwise your reminder appears inside the dashboard when you return.",
+        "In this offline-first PWA without a remote push server, browser notifications can only fire while OILOAK is open; otherwise your reminder appears inside the dashboard when you return.",
     },
   },
   fr: {
@@ -698,7 +698,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       adReadyHint: "Annonce prête à être affichée en plein écran.",
       previewBannerTitle: "Disponible dans l'application Android",
       previewBannerBody:
-        "Vous utilisez FLOCK depuis le navigateur (PWA). Les annonces récompensées sont disponibles dans l'application Android FLOCK ; votre collection et votre solde restent accessibles sans erreur.",
+        "Vous utilisez OILOAK depuis le navigateur (PWA). Les annonces récompensées sont disponibles dans l'application Android OILOAK ; votre collection et votre solde restent accessibles sans erreur.",
       watchingTitle: "Annonce en cours",
       watchingHint: (s) => `Terminez le visionnage (${s} s) pour recevoir +1 crédit...`,
       completeNowHint: "Annonce terminée. Validation de la récompense...",
@@ -712,19 +712,19 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       dismissedEarlyMsg: "Annonce fermée avant la fin. Aucun crédit attribué.",
       noFillMsg: "Aucune annonce disponible pour le moment. Réessayez plus tard",
       offlineMsg:
-        "Aucune connexion Internet. Les annonces récompensées nécessitent une connexion, mais FLOCK continue de fonctionner hors ligne.",
+        "Aucune connexion Internet. Les annonces récompensées nécessitent une connexion, mais OILOAK continue de fonctionner hors ligne.",
       consentRequiredMsg:
         "Veuillez vérifier vos choix de confidentialité avant d'afficher des annonces.",
       consentReviewCta: "Gérer la confidentialité",
       privacyOptionsTitle: "Confidentialité des annonces",
       privacyOptionsSubtitle:
-        "Gérez vos préférences de consentement pour les annonces récompensées dans FLOCK.",
+        "Gérez vos préférences de consentement pour les annonces récompensées dans OILOAK.",
       privacyOptionsCta: "Options de confidentialité",
       privacyPolicyCta: "Politique de confidentialité",
       cooldownMsg: (s) => `Aucune annonce disponible pour le moment ; réessayez dans ${s} s.`,
       closeCta: "Fermer",
       termsNote:
-        "Les crédits n'expirent pas, n'ont pas de limite quotidienne et sont utilisables uniquement dans FLOCK.",
+        "Les crédits n'expirent pas, n'ont pas de limite quotidienne et sont utilisables uniquement dans OILOAK.",
       preparingAdStatus: "Préparation de l'annonce...",
       adAvailableStatus: "Annonce disponible",
       showingAdStatus: "Affichage de l'annonce...",
@@ -742,7 +742,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
         "Simulation officielle d'annonce récompensée test pour vérifier l'attribution de 1 crédit après visionnage complet.",
       installDemoBadge: "Annonce test officielle",
       closeEarlyCta: "Fermer",
-      closeCompletedCta: (r) => `Revenir à FLOCK (+${r} ${r === 1 ? "crédit" : "crédits"})`,
+      closeCompletedCta: (r) => `Revenir à OILOAK (+${r} ${r === 1 ? "crédit" : "crédits"})`,
       exitConfirmTitle: "Fermer avant la fin ?",
       exitConfirmBody: "Si vous quittez avant la fin, vous ne recevrez aucun crédit.",
       keepWatchingCta: "Continuer",
@@ -862,7 +862,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       },
       messages: {
         monday:
-          "Nouvelle semaine dans FLOCK ! Vous avez sept jours pour découvrir une nouvelle poule. Commencez votre collection !",
+          "Nouvelle semaine dans OILOAK ! Vous avez sept jours pour découvrir une nouvelle poule. Commencez votre collection !",
         wednesday:
           "Votre collection vous attend. Continuez à réunir des crédits pour découvrir de nouvelles races.",
         friday:
@@ -871,7 +871,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
           "Dernier jour ! Découvrez une nouvelle poule avant la fin de la semaine.",
       },
       notificationStatusTitle: "Notifications du navigateur",
-      statusGranted: "Autorisées (actives tant que FLOCK est ouverte)",
+      statusGranted: "Autorisées (actives tant que OILOAK est ouverte)",
       statusDenied:
         "Bloquées dans le navigateur (les rappels restent visibles dans l'app)",
       statusDefault: "Pas encore demandées",
@@ -881,7 +881,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
         "Les rappels s'arrêtent immédiatement dès qu'une nouvelle poule est débloquée pendant la semaine.",
       requestPermissionCta: "Activer les notifications",
       backgroundLimitationNote:
-        "Dans cette PWA locale sans serveur push externe, les notifications navigateur ne peuvent s'afficher que lorsque FLOCK est ouverte ; sinon le rappel s'affiche dans l'application au retour.",
+        "Dans cette PWA locale sans serveur push externe, les notifications navigateur ne peuvent s'afficher que lorsque OILOAK est ouverte ; sinon le rappel s'affiche dans l'application au retour.",
     },
   },
   eu: {
@@ -932,7 +932,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       adReadyHint: "Iragarkia pantaila osoan erakusteko prest.",
       previewBannerTitle: "Android aplikazioan eskuragarri",
       previewBannerBody:
-        "FLOCK nabigatzailetik (PWA) erabiltzen ari zara. Saritutako iragarkiak FLOCKen Android aplikazioan daude eskuragarri; zure bildumak eta saldoak errorerik gabe jarraitzen dute.",
+        "OILOAK nabigatzailetik (PWA) erabiltzen ari zara. Saritutako iragarkiak OILOAKen Android aplikazioan daude eskuragarri; zure bildumak eta saldoak errorerik gabe jarraitzen dute.",
       watchingTitle: "Iragarkia martxan",
       watchingHint: (s) => `Osatu ikustaldia (${s} s) +1 kreditu jasotzeko...`,
       completeNowHint: "Iragarkia osatuta. Saria balioztatzen...",
@@ -943,19 +943,19 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       dismissedEarlyMsg: "Amaitu aurretik itxi duzu. Ez da krediturik gehitu.",
       noFillMsg: "Une honetan ez dago iragarkirik eskuragarri. Saiatu geroago",
       offlineMsg:
-        "Ez dago Interneteko konexiorik. Saritutako iragarkiek konexioa behar dute, baina FLOCKek lineaz kanpo jarraitzen du.",
+        "Ez dago Interneteko konexiorik. Saritutako iragarkiek konexioa behar dute, baina OILOAKek lineaz kanpo jarraitzen du.",
       consentRequiredMsg:
         "Iragarkiak eskatu aurretik pribatutasun- eta baimen-aukerak berrikusi behar dituzu.",
       consentReviewCta: "Pribatutasun-aukerak berrikusi",
       privacyOptionsTitle: "Iragarkien pribatutasuna",
       privacyOptionsSubtitle:
-        "Kudeatu FLOCKeko saritutako iragarkietarako baimen-lehentasunak.",
+        "Kudeatu OILOAKeko saritutako iragarkietarako baimen-lehentasunak.",
       privacyOptionsCta: "Pribatutasun-aukerak",
       privacyPolicyCta: "Pribatutasun-politika",
       cooldownMsg: (s) => `Une honetan ez dago iragarkirik eskuragarri; saiatu ${s} s barru.`,
       closeCta: "Itxi",
       termsNote:
-        "Kredituak ez dira iraungitzen, ez dute eguneroko mugarik eta FLOCK barruan soilik erabiltzen dira.",
+        "Kredituak ez dira iraungitzen, ez dute eguneroko mugarik eta OILOAK barruan soilik erabiltzen dira.",
       preparingAdStatus: "Iragarkia prestatzen...",
       adAvailableStatus: "Iragarkia eskuragarri",
       showingAdStatus: "Iragarkia erakusten...",
@@ -973,7 +973,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
         "Proba-iragarki sarituaren simulazio ofiziala, ikustaldia osatzean kreditu 1 ematen dela egiaztatzeko.",
       installDemoBadge: "Proba ofiziala",
       closeEarlyCta: "Itxi",
-      closeCompletedCta: (r) => `Itzuli FLOCKera (+${r} kreditu)`,
+      closeCompletedCta: (r) => `Itzuli OILOAKera (+${r} kreditu)`,
       exitConfirmTitle: "Amaitu aurretik itxi?",
       exitConfirmBody: "Lehenago ateratzen bazara, ez duzu krediturik jasoko.",
       keepWatchingCta: "Jarraitu ikusten",
@@ -1085,7 +1085,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       },
       messages: {
         monday:
-          "Aste berria FLOCKen! Zazpi egun dituzu oilo berri bat aurkitzeko. Hasi zure bilduma!",
+          "Aste berria OILOAKen! Zazpi egun dituzu oilo berri bat aurkitzeko. Hasi zure bilduma!",
         wednesday:
           "Zure bilduma zain dago. Jarraitu kredituak biltzen arraza berriak aurkitzeko.",
         friday:
@@ -1094,7 +1094,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
           "Azken eguna! Aurkitu oilo berri bat astea amaitu baino lehen.",
       },
       notificationStatusTitle: "Nabigatzaileko jakinarazpenak",
-      statusGranted: "Baimenduta (FLOCK irekita dagoen bitartean)",
+      statusGranted: "Baimenduta (OILOAK irekita dagoen bitartean)",
       statusDenied:
         "Nabigatzailean blokeatuta (abisuak aplikazio barruan agertuko dira)",
       statusDefault: "Oraindik eskatu gabe",
@@ -1104,7 +1104,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
         "Astean oilo berri bat aurkitzen duzun unean bertan gelditzen dira abisuak.",
       requestPermissionCta: "Jakinarazpenak aktibatu",
       backgroundLimitationNote:
-        "Push zerbitzaririk gabeko PWA honetan, sistema-jakinarazpenak FLOCK irekita dagoenean bakarrik agertzen dira; itxita badago, itzultzean ikusiko duzu abisua aplikazioan.",
+        "Push zerbitzaririk gabeko PWA honetan, sistema-jakinarazpenak OILOAK irekita dagoenean bakarrik agertzen dira; itxita badago, itzultzean ikusiko duzu abisua aplikazioan.",
     },
   },
   pt: {
@@ -1157,7 +1157,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       adReadyHint: "Anúncio pronto para mostrar em ecrã inteiro.",
       previewBannerTitle: "Disponível na aplicação Android",
       previewBannerBody:
-        "Está a usar o FLOCK no navegador (PWA). Os anúncios premiados da AdMob estão disponíveis na aplicação Android do FLOCK; a sua coleção e saldo funcionam sem erros.",
+        "Está a usar o OILOAK no navegador (PWA). Os anúncios premiados da AdMob estão disponíveis na aplicação Android do OILOAK; a sua coleção e saldo funcionam sem erros.",
       watchingTitle: "Anúncio em curso",
       watchingHint: (s) => `Conclua a visualização (${s}s) para receber +1 crédito...`,
       completeNowHint: "Anúncio concluído. A validar recompensa...",
@@ -1169,19 +1169,19 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       dismissedEarlyMsg: "Fechou antes de terminar. Nenhum crédito foi atribuído.",
       noFillMsg: "Não há anúncios disponíveis neste momento. Tente novamente mais tarde",
       offlineMsg:
-        "Sem ligação à internet neste momento. Os anúncios premiados requerem ligação, mas pode continuar a usar o FLOCK.",
+        "Sem ligação à internet neste momento. Os anúncios premiados requerem ligação, mas pode continuar a usar o OILOAK.",
       consentRequiredMsg:
         "Reverta as preferências de privacidade antes de solicitar anúncios neste dispositivo.",
       consentReviewCta: "Rever opções de privacidade",
       privacyOptionsTitle: "Privacidade de anúncios",
       privacyOptionsSubtitle:
-        "Gerir as preferências de consentimento para anúncios premiados no FLOCK.",
+        "Gerir as preferências de consentimento para anúncios premiados no OILOAK.",
       privacyOptionsCta: "Opções de privacidade",
       privacyPolicyCta: "Política de privacidade",
       cooldownMsg: (s) => `Sem anúncios disponíveis neste momento; tente novamente em ${s}s.`,
       closeCta: "Fechar",
       termsNote:
-        "Os créditos não expiram, não têm limite diário e só podem ser usados no FLOCK.",
+        "Os créditos não expiram, não têm limite diário e só podem ser usados no OILOAK.",
       preparingAdStatus: "A preparar anúncio...",
       adAvailableStatus: "Anúncio disponível",
       showingAdStatus: "A mostrar anúncio...",
@@ -1199,7 +1199,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
         "Simulação oficial de anúncio premiado de teste para validar a entrega de 1 crédito após visualização completa.",
       installDemoBadge: "Anúncio de teste oficial",
       closeEarlyCta: "Fechar",
-      closeCompletedCta: (r) => `Voltar ao FLOCK (+${r} ${r === 1 ? "crédito" : "créditos"})`,
+      closeCompletedCta: (r) => `Voltar ao OILOAK (+${r} ${r === 1 ? "crédito" : "créditos"})`,
       exitConfirmTitle: "Fechar antes de terminar?",
       exitConfirmBody: "Se sair agora do anúncio de teste, não receberá 1 crédito.",
       keepWatchingCta: "Continuar a ver",
@@ -1319,7 +1319,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
       },
       messages: {
         monday:
-          "Nova semana no FLOCK! Tem sete dias para descobrir uma nova galinha. Comece a sua coleção!",
+          "Nova semana no OILOAK! Tem sete dias para descobrir uma nova galinha. Comece a sua coleção!",
         wednesday:
           "A sua coleção espera por si. Continue a juntar créditos para descobrir novas raças.",
         friday:
@@ -1328,7 +1328,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
           "Último dia! Descubra uma nova galinha antes do fim da semana.",
       },
       notificationStatusTitle: "Notificações do navegador",
-      statusGranted: "Permitidas (ativas enquanto o FLOCK estiver aberto)",
+      statusGranted: "Permitidas (ativas enquanto o OILOAK estiver aberto)",
       statusDenied:
         "Bloqueadas no navegador (os lembretes continuam visíveis na app)",
       statusDefault: "Ainda não solicitadas",
@@ -1338,7 +1338,7 @@ export const COLLECTION_COPY: Record<SupportedLocale, CollectionCopyPack> = {
         "Os lembretes param imediatamente assim que desbloquear uma nova galinha durante a semana.",
       requestPermissionCta: "Ativar notificações",
       backgroundLimitationNote:
-        "Nesta PWA offline sem servidor push externo, as notificações do navegador só disparam com o FLOCK aberto; caso contrário, o aviso aparece no painel ao voltar.",
+        "Nesta PWA offline sem servidor push externo, as notificações do navegador só disparam com o OILOAK aberto; caso contrário, o aviso aparece no painel ao voltar.",
     },
   },
 };

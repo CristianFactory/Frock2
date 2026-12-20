@@ -87,10 +87,13 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": "02c2c54244469d6560641e3f0be87569"
   }, {
     "url": "privacy.html",
-    "revision": "878f83607f5d49a78dc1d98e97e7657a"
+    "revision": "bb50de251dcee67b6bb9e2def493785d"
+  }, {
+    "url": "privacy-policy.html",
+    "revision": "deb1263827ad2a0ce7078aac9154d5d0"
   }, {
     "url": "index.html",
-    "revision": "ce6a4a9d54f5444a1e4abe111fe35a04"
+    "revision": "482e275b79cc8c743a2008d5b413e827"
   }, {
     "url": "favicon.svg",
     "revision": "ee4f9ddcb3c5ecd3dd4c9054e86026af"
@@ -102,7 +105,7 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": "c7e3b2107e8be9faa3317ae62a426667"
   }, {
     "url": "flock-collection/preview.html",
-    "revision": "2d8df922884427f1f6f11e6a988b1ae4"
+    "revision": "d4fd39645c4465070f9ea85eeb8defb5"
   }, {
     "url": "flock-collection/illustrations/chicken_050.png",
     "revision": "1d90cf707a954dcbe2209eccdc0df0f8"
@@ -263,37 +266,37 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "url": "flock-collection/badges/expert.png",
     "revision": "a743449ed7b7929f6cb3b315c0eb55bc"
   }, {
-    "url": "assets/web-kjtuZISb.js",
+    "url": "assets/web-hnzVt7tb.js",
     "revision": null
   }, {
-    "url": "assets/web-Ok93r8cL.js",
+    "url": "assets/web-WsTA5dpX.js",
     "revision": null
   }, {
-    "url": "assets/web-DGR3sAFm.js",
+    "url": "assets/web-Dtf0HthG.js",
     "revision": null
   }, {
-    "url": "assets/web-CCspRV3f.js",
+    "url": "assets/web-Dswf3T0V.js",
     "revision": null
   }, {
-    "url": "assets/web-BUM1re6w.js",
+    "url": "assets/web-DaUwiPYD.js",
     "revision": null
   }, {
-    "url": "assets/web-BOpTSed5.js",
+    "url": "assets/web-DM34PSD-.js",
     "revision": null
   }, {
-    "url": "assets/web-BO617QTK.js",
+    "url": "assets/web-BwpQyDoB.js",
     "revision": null
   }, {
-    "url": "assets/web-9ujydIA2.js",
+    "url": "assets/web-BG3T5KwY.js",
     "revision": null
   }, {
-    "url": "assets/web-9DGYXIhH.js",
+    "url": "assets/web-5vgMpQwP.js",
     "revision": null
   }, {
-    "url": "assets/index-XWtgmbxl.css",
+    "url": "assets/index-DyNEjiH3.js",
     "revision": null
   }, {
-    "url": "assets/index-BGat5efS.js",
+    "url": "assets/index-BaDbRCBy.css",
     "revision": null
   }, {
     "url": "assets/images/splash-icon.png",
@@ -333,7 +336,7 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": "1d447c76e99b54b72ab423cbd3f20a56"
   }, {
     "url": "manifest.webmanifest",
-    "revision": "f0801c47e093d7579e44974c1f96c67b"
+    "revision": "070d36ff086f5451ae334df352020cf2"
   }], {});
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html")));

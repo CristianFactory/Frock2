@@ -46,7 +46,7 @@ function createMemoryStore(): KeyValueStore {
   };
 }
 
-describe("FLOCK Modular & Customizable Dashboard", () => {
+describe("OILOAK Modular & Customizable Dashboard", () => {
   it("1. Switches cleanly between simple, full, and custom modes", () => {
     const simpleVisible = getVisibleDashboardModules(DEFAULT_DASHBOARD_LAYOUT);
     assert.deepEqual(simpleVisible, [...SIMPLE_DASHBOARD_MODULES]);

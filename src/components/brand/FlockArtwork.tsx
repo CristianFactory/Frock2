@@ -5,7 +5,7 @@ export type FlockMarkVariant = "standalone" | "appIcon";
 export type FlockMarkTone = "auto" | "light" | "dark" | "monochromeDark" | "monochromeLight";
 
 /**
- * Definitive FLOCK brand isotipo (Concepto 04 · Símbolo Original):
+ * Definitive OILOAK brand isotipo (Concepto 04 · Símbolo Original):
  * - Plump hen silhouette with transparent negative-space egg nestled symmetrically
  *   between two upward-cradling leaves.
  * - Uses compound evenodd paths so cutouts (egg, eye, leaf veins) remain genuinely

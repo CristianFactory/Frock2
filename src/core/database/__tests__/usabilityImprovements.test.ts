@@ -36,7 +36,7 @@ function createHarness() {
   return { store, flock, eggs, econ, backup };
 }
 
-describe("FLOCK Usability Improvements: Production, Groups-First Hens, and Autoconsumo", () => {
+describe("OILOAK Usability Improvements: Production, Groups-First Hens, and Autoconsumo", () => {
   it("1. Production reminders: tracks unlogged today/yesterday, clears after entry, keeps real retroactive dates, and handles 0 eggs cleanly", async () => {
     const { eggs } = createHarness();
     const refDate = new Date(2026, 11, 13, 10, 0); // 2026-12-13 local

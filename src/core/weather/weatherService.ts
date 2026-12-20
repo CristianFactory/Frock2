@@ -946,7 +946,7 @@ export class WeatherService {
             4
           )}&lon=${location.longitude.toFixed(4)}`,
           {
-            "User-Agent": "FLOCK/1.0 (https://app.flock.android; app.flock.android)",
+            "User-Agent": "OILOAK/1.0 (https://app.oiloak.android; app.oiloak.android)",
           }
         );
         if (res.status < 200 || res.status >= 300) {

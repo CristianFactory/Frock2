@@ -2,7 +2,7 @@ import type { TranslationDictionary } from "../types";
 
 export const fr: TranslationDictionary = {
   common: {
-    appName: "FLOCK",
+    appName: "OILOAK",
     offlineBadge: "100% Hors ligne",
     demoBadge: "DÉMO",
     phase1Badge: "Actif",

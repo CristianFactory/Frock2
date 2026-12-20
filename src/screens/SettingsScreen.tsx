@@ -319,7 +319,7 @@ export function SettingsScreen() {
                       className="font-brand text-lg font-bold tracking-[0.03em] leading-none"
                       style={{ color: palette.primary }}
                     >
-                      FLOCK
+                      OILOAK
                     </span>
                     {farmNameInput.trim() ? (
                       <span

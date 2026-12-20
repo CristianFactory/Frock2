@@ -78,7 +78,7 @@ function collectCandidateKeys(local: SyncStorageLike | null): string[] {
 }
 
 /**
- * Safely and idempotently migrates any pre-existing WebView localStorage FLOCK data
+ * Safely and idempotently migrates any pre-existing WebView localStorage OILOAK data
  * into native Android SharedPreferences (@capacitor/preferences):
  * - Runs once (guarded by NATIVE_PREFS_MIGRATION_KEY).
  * - Never overwrites existing native values.
