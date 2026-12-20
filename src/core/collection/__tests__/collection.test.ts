@@ -418,18 +418,18 @@ describe("Mi colección — 50 Chicken Breeds, Credits, Ads & Badges", () => {
   });
 
   it("configura los IDs oficiales de AdMob para FLOCK, normaliza prefijos y declara tipo y emplazamiento", () => {
-    assert.equal(FLOCK_ADMOB_APP_ID, "ca-app-pub-5760333663325751~5551146788");
-    assert.equal(FLOCK_ADMOB_REWARDED_UNIT_ID, "ca-app-pub-5760333663325751/2484471060");
-    assert.equal(AD_CONFIG.productionAppId, "ca-app-pub-5760333663325751~5551146788");
-    assert.equal(AD_CONFIG.productionRewardedUnitId, "ca-app-pub-5760333663325751/2484471060");
+    assert.equal(FLOCK_ADMOB_APP_ID, "ca-app-pub-5760333663325751~9784636343");
+    assert.equal(FLOCK_ADMOB_REWARDED_UNIT_ID, "ca-app-pub-5760333663325751/7482585256");
+    assert.equal(AD_CONFIG.productionAppId, "ca-app-pub-5760333663325751~9784636343");
+    assert.equal(AD_CONFIG.productionRewardedUnitId, "ca-app-pub-5760333663325751/7482585256");
 
     assert.equal(
-      normalizeAdMobId("Flockca-app-pub-5760333663325751~5551146788"),
-      "ca-app-pub-5760333663325751~5551146788"
+      normalizeAdMobId("Flockca-app-pub-5760333663325751~9784636343"),
+      "ca-app-pub-5760333663325751~9784636343"
     );
     assert.equal(
-      normalizeAdMobId("Flockca-app-pub-5760333663325751/2484471060"),
-      "ca-app-pub-5760333663325751/2484471060"
+      normalizeAdMobId("Flockca-app-pub-5760333663325751/7482585256"),
+      "ca-app-pub-5760333663325751/7482585256"
     );
 
     assert.equal(AD_CONFIG.adType, "rewarded_video");

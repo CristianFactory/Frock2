@@ -7,8 +7,8 @@ Este proyecto está configurado con **Capacitor 8** sobre la aplicación **FLOCK
 - **Package ID (`applicationId`):** `app.flock.android`
 - **Nombre de la aplicación:** `FLOCK`
 - **Versión SDK:** `minSdkVersion 24` (Android 7.0) · `targetSdkVersion 36` / `compileSdkVersion 36` (Android 16)
-- **AdMob App ID (`AndroidManifest.xml`):** `ca-app-pub-5760333663325751~5551146788`
-- **AdMob Rewarded Video Unit ID:** `ca-app-pub-5760333663325751/2484471060`
+- **AdMob App ID (`AndroidManifest.xml`):** `ca-app-pub-5760333663325751~9784636343`
+- **AdMob Rewarded Video Unit ID:** `ca-app-pub-5760333663325751/7482585256`
   - **Tipo:** `rewarded_video` (solo anuncios voluntarios recompensados; sin banners ni intersticiales)
   - **Emplazamiento:** `collection_earn_credits` (modal voluntario de créditos)
   - **Consentimiento UMP (EEE/Reino Unido/Suiza):** `@capacitor-community/admob` incluye Google User Messaging Platform (`requestConsentInfo` / `showConsentForm` / `showPrivacyOptionsForm`). Si UMP no ha resuelto `canRequestAds === true`, `rewardedAdService.ts` bloquea la inicialización de AdMob y las solicitudes de anuncios sin bloquear el resto de FLOCK.
@@ -104,7 +104,7 @@ Solo se declaran los permisos estrictamente necesarios:
 
 1. Subir y verificar el archivo `public/app-ads.txt` en la web del desarrollador asociada a la ficha de Google Play.
 2. En **Google AdMob Console > Privacidad y mensajes**, publicar el mensaje de consentimiento **RGPD / Reglamentos europeos (EEE, Reino Unido y Suiza)** (y, si distribuyes en EE. UU., el mensaje estatal correspondiente) vinculando tu URL pública de Política de Privacidad para que el SDK UMP muestre el formulario cuando corresponda.
-3. Verificar el estado del ID de aplicación (`ca-app-pub-5760333663325751~5551146788`) y bloque bonificado (`ca-app-pub-5760333663325751/2484471060`) y enlazar la app con Google Play una vez subida la primera versión de pruebas.
+3. Verificar el estado del ID de aplicación (`ca-app-pub-5760333663325751~9784636343`) y bloque bonificado (`ca-app-pub-5760333663325751/7482585256`) y enlazar la app con Google Play una vez subida la primera versión de pruebas.
 4. Completar en **Google Play Console > Contenido de la aplicación**:
    - **Política de privacidad:** URL pública accesible con detalle sobre almacenamiento local de granja, notificaciones opcionales, ubicación aproximada opcional del tiempo y publicidad voluntaria con Google AdMob + UMP.
    - **Anuncios:** declarar que la app **contiene anuncios** (vídeos recompensados voluntarios).
