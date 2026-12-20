@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Check, Plus, Search, StickyNote, UserPlus } from "lucide-react";
+import { AlertTriangle, Check, CheckCircle2, Plus, Search, StickyNote, UserPlus } from "lucide-react";
 import {
   calculateEggTotalCents,
   economyRepository,
@@ -9,6 +9,7 @@ import type { Buyer, EggPricingConfig, Order, Sale } from "../../core/models";
 import { useTranslation } from "../../i18n/I18nProvider";
 import { getUiCopy } from "../../i18n/uiCopy";
 import { useFlockTheme } from "../../theme/ThemeProvider";
+import { AvailableEggsBanner } from "../eggs/AvailableEggsBanner";
 import { ModalSheet, useInputStyle } from "../ui/ModalSheet";
 
 interface QuickOrderModalProps {
@@ -16,6 +17,8 @@ interface QuickOrderModalProps {
   buyers: Buyer[];
   sales?: Sale[];
   pricing: EggPricingConfig;
+  availableEggs?: number;
+  reservedEggs?: number;
   defaultBuyerId?: string | null;
   onOrderSaved: (order: Order) => Promise<void> | void;
   onBuyerCreated?: (buyer: Buyer) => Promise<void> | void;
@@ -38,6 +41,8 @@ export function QuickOrderModal({
   buyers,
   sales = [],
   pricing,
+  availableEggs,
+  reservedEggs = 0,
   defaultBuyerId = null,
   onOrderSaved,
   onBuyerCreated,
@@ -134,6 +139,53 @@ export function QuickOrderModal({
     const doz = computedEggCount / 12;
     return Number.isInteger(doz) ? String(doz) : doz.toFixed(1).replace(/\.0$/, "");
   }, [computedEggCount]);
+
+  const hasStockInfo = typeof availableEggs === "number" && Number.isFinite(availableEggs);
+  const safeAvailableEggs = hasStockInfo ? Math.max(0, Math.floor(availableEggs)) : 0;
+  const safeReservedEggs = Math.max(0, Math.floor(reservedEggs));
+  const freeToSellEggs = safeAvailableEggs - safeReservedEggs;
+
+  const quantityStockFeedback = useMemo<{
+    tone: "ok" | "warning";
+    text: string;
+  } | null>(() => {
+    if (!hasStockInfo) return null;
+    if (safeAvailableEggs === 0) {
+      return { tone: "warning", text: copy.economy.quickOrder.stockZeroWarning };
+    }
+    if (computedEggCount <= 0) return null;
+    if (computedEggCount > safeAvailableEggs) {
+      return {
+        tone: "warning",
+        text: copy.economy.quickOrder.stockExceededWarning(
+          computedEggCount - safeAvailableEggs,
+          safeAvailableEggs
+        ),
+      };
+    }
+    if (safeReservedEggs > 0 && computedEggCount > freeToSellEggs) {
+      return {
+        tone: "warning",
+        text: copy.economy.quickOrder.stockReservedExceededWarning(
+          safeReservedEggs,
+          computedEggCount - freeToSellEggs
+        ),
+      };
+    }
+    return {
+      tone: "ok",
+      text: copy.economy.quickOrder.stockLeftAfterOrder(
+        freeToSellEggs - computedEggCount
+      ),
+    };
+  }, [
+    hasStockInfo,
+    safeAvailableEggs,
+    safeReservedEggs,
+    freeToSellEggs,
+    computedEggCount,
+    copy.economy.quickOrder,
+  ]);
 
   useEffect(() => {
     if (!visible) return;
@@ -355,6 +407,41 @@ export function QuickOrderModal({
         </div>
       ) : null}
 
+      {hasStockInfo ? (
+        <div className="flex flex-col gap-1.5" data-testid="quick-order-stock-info">
+          <AvailableEggsBanner
+            availableEggs={safeAvailableEggs}
+            locale={locale}
+            compact
+          />
+          {safeReservedEggs > 0 ? (
+            <div
+              className="px-3 py-1.5 rounded-xl text-xs font-bold tabular-nums flex items-center gap-1.5"
+              style={{
+                backgroundColor:
+                  freeToSellEggs < 0 ? palette.warningSoft : palette.surfaceMuted,
+                color: freeToSellEggs < 0 ? palette.warning : palette.textSecondary,
+              }}
+            >
+              {freeToSellEggs < 0 ? (
+                <AlertTriangle size={14} className="shrink-0" />
+              ) : null}
+              <span>
+                {freeToSellEggs < 0
+                  ? copy.economy.quickOrder.reservedShortfall(
+                      safeReservedEggs,
+                      Math.abs(freeToSellEggs)
+                    )
+                  : copy.economy.quickOrder.reservedBreakdown(
+                      safeReservedEggs,
+                      freeToSellEggs
+                    )}
+              </span>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
       {/* 1. CUSTOMER PICKER */}
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
@@ -531,6 +618,30 @@ export function QuickOrderModal({
             </div>
           </div>
         </div>
+
+        {quantityStockFeedback ? (
+          <div
+            data-testid="quick-order-stock-feedback"
+            className="px-3 py-2 rounded-xl text-xs font-bold flex items-start gap-2 tabular-nums"
+            style={{
+              backgroundColor:
+                quantityStockFeedback.tone === "warning"
+                  ? palette.warningSoft
+                  : palette.primarySoft,
+              color:
+                quantityStockFeedback.tone === "warning"
+                  ? palette.warning
+                  : palette.primary,
+            }}
+          >
+            {quantityStockFeedback.tone === "warning" ? (
+              <AlertTriangle size={15} className="shrink-0 mt-0.5" />
+            ) : (
+              <CheckCircle2 size={15} className="shrink-0 mt-0.5" />
+            )}
+            <span>{quantityStockFeedback.text}</span>
+          </div>
+        ) : null}
 
         <div className="grid grid-cols-5 gap-1.5">
           {QUICK_EGG_AMOUNTS.map((amt) => {

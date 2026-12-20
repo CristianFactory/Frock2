@@ -708,7 +708,7 @@ function FlockAppShell() {
           boxShadow: "0 -2px 12px rgba(27, 77, 62, 0.06)",
         }}
       >
-        <div className="grid grid-cols-6 items-center h-[54px] w-full max-w-2xl mx-auto px-1">
+        <div className="flock-bottom-nav-row grid grid-cols-6 items-center h-[54px] w-full max-w-2xl mx-auto px-1">
           {bottomTabs.map((tab) => {
             const active = isPrimaryTabActive(tab.path);
             const color = active ? palette.primary : palette.textMuted;
@@ -724,7 +724,7 @@ function FlockAppShell() {
                   {tab.renderIcon(active, color)}
                 </span>
                 <span
-                  className={`text-[10px] sm:text-[10.5px] tracking-tight leading-none truncate w-full text-center ${
+                  className={`flock-bottom-nav-label text-[10px] sm:text-[10.5px] tracking-tight leading-none truncate w-full text-center ${
                     active ? "font-extrabold" : "font-semibold"
                   }`}
                 >
@@ -754,6 +754,8 @@ function FlockAppShell() {
       <WelcomeGuideModal
         visible={welcomeGuideVisible}
         mode={showFirstLaunchWelcome ? "first_launch" : "replay"}
+        uiScale={settings.uiScale}
+        onChangeUiScale={(uiScale) => updateSettings({ uiScale })}
         onComplete={async () => {
           if (showFirstLaunchWelcome) {
             await updateSettings({ welcomeGuideCompleted: true });
@@ -782,7 +784,7 @@ function ThemedRoot() {
 
   return (
     <I18nProvider locale={settings.locale}>
-      <FlockThemeProvider preference={settings.theme}>
+      <FlockThemeProvider preference={settings.theme} uiScale={settings.uiScale}>
         {!ready ? (
           <SplashScreen locale={settings.locale} />
         ) : (

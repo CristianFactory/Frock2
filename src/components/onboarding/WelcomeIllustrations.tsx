@@ -1,4 +1,5 @@
 import React from "react";
+import type { UiScalePreference } from "../../core/models";
 import type { WelcomeSlideId } from "../../i18n/onboardingAndWeatherCopy";
 import { useFlockTheme } from "../../theme/ThemeProvider";
 import {
@@ -9,7 +10,20 @@ import {
   StackedCoinsVector,
 } from "../brand/FlockArtwork";
 
-export function WelcomeSlideIllustration({ slideId }: { slideId: WelcomeSlideId }) {
+const PREVIEW_SCALE_RATIO: Record<UiScalePreference, number> = {
+  S: 1,
+  M: 1.08,
+  L: 1.15,
+  XL: 1.24,
+};
+
+export function WelcomeSlideIllustration({
+  slideId,
+  activeUiScale = "S",
+}: {
+  slideId: WelcomeSlideId;
+  activeUiScale?: UiScalePreference;
+}) {
   const { palette, resolvedScheme } = useFlockTheme();
   const isDark = resolvedScheme === "dark";
 
@@ -200,6 +214,219 @@ export function WelcomeSlideIllustration({ slideId }: { slideId: WelcomeSlideId 
           <line x1="124" y1="132" x2="118" y2="148" stroke="#42B883" strokeWidth="3.5" strokeLinecap="round" />
           <line x1="154" y1="132" x2="148" y2="148" stroke="#42B883" strokeWidth="3.5" strokeLinecap="round" />
         </svg>
+      </div>
+    );
+  }
+
+  if (slideId === "modules") {
+    const tiles = [
+      { active: true, accent: "#ECA44D", kind: "egg" as const },
+      { active: true, accent: "#1B4D3E", kind: "hen" as const },
+      { active: true, accent: "#42B883", kind: "weather" as const },
+      { active: false, accent: "#94A3B8", kind: "coins" as const },
+    ];
+    return (
+      <div
+        className="relative w-full max-w-[320px] aspect-[4/3] rounded-3xl overflow-hidden border flex flex-col items-center justify-center gap-3 p-4 mx-auto"
+        style={{
+          backgroundColor: isDark ? "#132920" : "#EDF5EE",
+          borderColor: palette.border,
+        }}
+      >
+        <div
+          className="w-full max-w-[238px] rounded-2xl border p-3 shadow-sm flex flex-col gap-2"
+          style={{
+            backgroundColor: palette.surface,
+            borderColor: palette.border,
+          }}
+        >
+          <div className="grid grid-cols-2 gap-2">
+            {tiles.map((tile, idx) => (
+              <div
+                key={idx}
+                className="rounded-xl border p-2 flex flex-col justify-between gap-2"
+                style={{
+                  backgroundColor: tile.active
+                    ? isDark
+                      ? "#1A382B"
+                      : "#F4F9F5"
+                    : palette.surfaceMuted,
+                  borderColor: tile.active
+                    ? "rgba(66, 184, 131, 0.45)"
+                    : palette.border,
+                  opacity: tile.active ? 1 : 0.62,
+                }}
+              >
+                <div className="flex items-center justify-between gap-1">
+                  <span
+                    className="w-6 h-6 rounded-lg flex items-center justify-center shrink-0"
+                    style={{
+                      backgroundColor: tile.active ? palette.primarySoft : palette.background,
+                    }}
+                  >
+                    {tile.kind === "egg" ? (
+                      <GoldenEggVector size={16} />
+                    ) : tile.kind === "hen" ? (
+                      <HenMiniSilhouette size={16} color={isDark ? "#E7F4ED" : "#1B4D3E"} />
+                    ) : tile.kind === "weather" ? (
+                      <span
+                        className="w-3 h-3 rounded-full block"
+                        style={{ backgroundColor: "#F5B841" }}
+                      />
+                    ) : (
+                      <StackedCoinsVector size={16} />
+                    )}
+                  </span>
+                  <span
+                    className="w-7 h-4 rounded-full p-0.5 flex items-center"
+                    style={{
+                      backgroundColor: tile.active ? "#42B883" : palette.border,
+                      justifyContent: tile.active ? "flex-end" : "flex-start",
+                    }}
+                  >
+                    <span className="w-3 h-3 rounded-full bg-white shadow-xs block" />
+                  </span>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <span
+                    className="h-1.5 rounded-full block w-3/4"
+                    style={{ backgroundColor: tile.active ? tile.accent : palette.textMuted, opacity: 0.55 }}
+                  />
+                  <span
+                    className="h-1.5 rounded-full block w-1/2"
+                    style={{ backgroundColor: palette.border }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div
+            className="pt-1.5 border-t flex items-center justify-around"
+            style={{ borderColor: palette.border }}
+          >
+            {[0, 1, 2, 3].map((dot) => (
+              <span
+                key={dot}
+                className="w-5 h-5 rounded-lg flex items-center justify-center"
+                style={{
+                  backgroundColor: dot === 3 ? palette.primary : palette.surfaceMuted,
+                  color: dot === 3 ? "#FAF8F4" : palette.textMuted,
+                }}
+              >
+                {dot === 3 ? (
+                  <span className="text-[12px] font-extrabold leading-none">+</span>
+                ) : (
+                  <span
+                    className="w-2 h-2 rounded-full block"
+                    style={{ backgroundColor: "currentColor", opacity: 0.45 }}
+                  />
+                )}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (slideId === "display_size") {
+    const ratio = PREVIEW_SCALE_RATIO[activeUiScale] ?? 1;
+    return (
+      <div
+        className="relative w-full max-w-[320px] aspect-[4/3] rounded-3xl overflow-hidden border flex items-center justify-center gap-3 p-4 mx-auto"
+        style={{
+          backgroundColor: isDark ? "#132920" : "#F3F7F2",
+          borderColor: palette.border,
+        }}
+      >
+        <div
+          className="w-full max-w-[230px] rounded-[22px] border-2 shadow-sm overflow-hidden flex flex-col"
+          style={{
+            backgroundColor: palette.surface,
+            borderColor: "#1B4D3E",
+          }}
+        >
+          <div
+            className="px-3 py-2 flex items-center justify-between"
+            style={{ backgroundColor: "#1B4D3E" }}
+          >
+            <span className="font-brand text-[11px] font-extrabold tracking-[0.06em] text-[#FAF8F4]">
+              OILOAK
+            </span>
+            <span
+              className="px-2 py-0.5 rounded-full text-[10px] font-extrabold tabular-nums"
+              style={{ backgroundColor: "#42B883", color: "#102A20" }}
+            >
+              {activeUiScale}
+            </span>
+          </div>
+
+          <div className="p-3 flex flex-col gap-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span
+                  className="rounded-xl flex items-center justify-center shrink-0 transition-all duration-200"
+                  style={{
+                    width: `${Math.round(30 * ratio)}px`,
+                    height: `${Math.round(30 * ratio)}px`,
+                    backgroundColor: palette.primarySoft,
+                  }}
+                >
+                  <GoldenEggVector size={Math.round(18 * ratio)} />
+                </span>
+                <div className="flex flex-col gap-1">
+                  <span
+                    className="font-brand font-extrabold leading-none transition-all duration-200"
+                    style={{
+                      fontSize: `${Math.round(17 * ratio)}px`,
+                      color: palette.text,
+                    }}
+                  >
+                    Aa
+                  </span>
+                  <span
+                    className="rounded-full block transition-all duration-200"
+                    style={{
+                      height: `${Math.round(5 * ratio)}px`,
+                      width: `${Math.round(52 * ratio)}px`,
+                      backgroundColor: palette.border,
+                    }}
+                  />
+                </div>
+              </div>
+              <span
+                className="rounded-xl flex items-center justify-center font-extrabold shrink-0 transition-all duration-200"
+                style={{
+                  backgroundColor: palette.primary,
+                  color: palette.onPrimary,
+                  height: `${Math.round(24 * ratio)}px`,
+                  paddingInline: `${Math.round(10 * ratio)}px`,
+                  fontSize: `${Math.round(10 * ratio)}px`,
+                }}
+              >
+                +
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-1.5">
+              <span
+                className="rounded-lg block transition-all duration-200"
+                style={{
+                  height: `${Math.round(18 * ratio)}px`,
+                  backgroundColor: isDark ? "#1E3F31" : "#E5F2E8",
+                }}
+              />
+              <span
+                className="rounded-lg block transition-all duration-200"
+                style={{
+                  height: `${Math.round(18 * ratio)}px`,
+                  backgroundColor: palette.surfaceMuted,
+                }}
+              />
+            </div>
+          </div>
+        </div>
       </div>
     );
   }

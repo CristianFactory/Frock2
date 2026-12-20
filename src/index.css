@@ -1,7 +1,56 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Centralized global UI scale tokens (S = 100% default, exact baseline) */
+:root,
+html[data-ui-scale="S"] {
+  --ui-scale: 1;
+  --ui-scale-font: 1;
+  --ui-scale-icon: 1;
+  --ui-scale-control: 1;
+}
+
+html[data-ui-scale="M"] {
+  --ui-scale: 1.1;
+  --ui-scale-font: 1.1;
+  --ui-scale-icon: 1.1;
+  --ui-scale-control: 1.08;
+  --spacing: 0.24rem;
+}
+
+html[data-ui-scale="L"] {
+  --ui-scale: 1.2;
+  --ui-scale-font: 1.2;
+  --ui-scale-icon: 1.18;
+  --ui-scale-control: 1.14;
+  --spacing: 0.22rem;
+}
+
+html[data-ui-scale="XL"] {
+  --ui-scale: 1.35;
+  --ui-scale-font: 1.35;
+  --ui-scale-icon: 1.28;
+  --ui-scale-control: 1.2;
+  --spacing: 0.205rem;
+}
+
+/* Keep padding balanced on narrow Android screens (e.g. 360px) when L/XL is active */
+@media (max-width: 420px) {
+  html[data-ui-scale="L"] {
+    --spacing: 0.205rem;
+  }
+
+  html[data-ui-scale="XL"] {
+    --spacing: 0.185rem;
+  }
+}
+
 @layer base {
+  html {
+    font-size: calc(16px * var(--ui-scale-font));
+    overflow-x: clip;
+  }
+
   html,
   body,
   #root {
@@ -12,6 +61,226 @@
     -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  input,
+  select,
+  textarea {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* Scale arbitrary Tailwind px text utilities uniformly across all screens */
+html[data-ui-scale="M"] .text-\[8px\],
+html[data-ui-scale="L"] .text-\[8px\],
+html[data-ui-scale="XL"] .text-\[8px\] { font-size: calc(8px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[9px\],
+html[data-ui-scale="L"] .text-\[9px\],
+html[data-ui-scale="XL"] .text-\[9px\] { font-size: calc(9px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[10px\],
+html[data-ui-scale="L"] .text-\[10px\],
+html[data-ui-scale="XL"] .text-\[10px\] { font-size: calc(10px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[10\.5px\],
+html[data-ui-scale="L"] .text-\[10\.5px\],
+html[data-ui-scale="XL"] .text-\[10\.5px\] { font-size: calc(10.5px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[11px\],
+html[data-ui-scale="L"] .text-\[11px\],
+html[data-ui-scale="XL"] .text-\[11px\] { font-size: calc(11px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[12px\],
+html[data-ui-scale="L"] .text-\[12px\],
+html[data-ui-scale="XL"] .text-\[12px\] { font-size: calc(12px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[12\.5px\],
+html[data-ui-scale="L"] .text-\[12\.5px\],
+html[data-ui-scale="XL"] .text-\[12\.5px\] { font-size: calc(12.5px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[13px\],
+html[data-ui-scale="L"] .text-\[13px\],
+html[data-ui-scale="XL"] .text-\[13px\] { font-size: calc(13px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[14px\],
+html[data-ui-scale="L"] .text-\[14px\],
+html[data-ui-scale="XL"] .text-\[14px\] { font-size: calc(14px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[15px\],
+html[data-ui-scale="L"] .text-\[15px\],
+html[data-ui-scale="XL"] .text-\[15px\] { font-size: calc(15px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[15\.5px\],
+html[data-ui-scale="L"] .text-\[15\.5px\],
+html[data-ui-scale="XL"] .text-\[15\.5px\] { font-size: calc(15.5px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[16px\],
+html[data-ui-scale="L"] .text-\[16px\],
+html[data-ui-scale="XL"] .text-\[16px\] { font-size: calc(16px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[17px\],
+html[data-ui-scale="L"] .text-\[17px\],
+html[data-ui-scale="XL"] .text-\[17px\] { font-size: calc(17px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[18px\],
+html[data-ui-scale="L"] .text-\[18px\],
+html[data-ui-scale="XL"] .text-\[18px\] { font-size: calc(18px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[18\.5px\],
+html[data-ui-scale="L"] .text-\[18\.5px\],
+html[data-ui-scale="XL"] .text-\[18\.5px\] { font-size: calc(18.5px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[20px\],
+html[data-ui-scale="L"] .text-\[20px\],
+html[data-ui-scale="XL"] .text-\[20px\] { font-size: calc(20px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[21px\],
+html[data-ui-scale="L"] .text-\[21px\],
+html[data-ui-scale="XL"] .text-\[21px\] { font-size: calc(21px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[22px\],
+html[data-ui-scale="L"] .text-\[22px\],
+html[data-ui-scale="XL"] .text-\[22px\] { font-size: calc(22px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[24px\],
+html[data-ui-scale="L"] .text-\[24px\],
+html[data-ui-scale="XL"] .text-\[24px\] { font-size: calc(24px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[25px\],
+html[data-ui-scale="L"] .text-\[25px\],
+html[data-ui-scale="XL"] .text-\[25px\] { font-size: calc(25px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[28px\],
+html[data-ui-scale="L"] .text-\[28px\],
+html[data-ui-scale="XL"] .text-\[28px\] { font-size: calc(28px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[40px\],
+html[data-ui-scale="L"] .text-\[40px\],
+html[data-ui-scale="XL"] .text-\[40px\] { font-size: calc(40px * var(--ui-scale-font)); }
+html[data-ui-scale="M"] .text-\[44px\],
+html[data-ui-scale="L"] .text-\[44px\],
+html[data-ui-scale="XL"] .text-\[44px\] { font-size: calc(44px * var(--ui-scale-font)); }
+
+@media (min-width: 640px) {
+  html[data-ui-scale="M"] .sm\:text-\[10\.5px\],
+  html[data-ui-scale="L"] .sm\:text-\[10\.5px\],
+  html[data-ui-scale="XL"] .sm\:text-\[10\.5px\] { font-size: calc(10.5px * var(--ui-scale-font)); }
+  html[data-ui-scale="M"] .sm\:text-\[11px\],
+  html[data-ui-scale="L"] .sm\:text-\[11px\],
+  html[data-ui-scale="XL"] .sm\:text-\[11px\] { font-size: calc(11px * var(--ui-scale-font)); }
+  html[data-ui-scale="M"] .sm\:text-\[12\.5px\],
+  html[data-ui-scale="L"] .sm\:text-\[12\.5px\],
+  html[data-ui-scale="XL"] .sm\:text-\[12\.5px\] { font-size: calc(12.5px * var(--ui-scale-font)); }
+  html[data-ui-scale="M"] .sm\:text-\[13px\],
+  html[data-ui-scale="L"] .sm\:text-\[13px\],
+  html[data-ui-scale="XL"] .sm\:text-\[13px\] { font-size: calc(13px * var(--ui-scale-font)); }
+  html[data-ui-scale="M"] .sm\:text-\[15px\],
+  html[data-ui-scale="L"] .sm\:text-\[15px\],
+  html[data-ui-scale="XL"] .sm\:text-\[15px\] { font-size: calc(15px * var(--ui-scale-font)); }
+  html[data-ui-scale="M"] .sm\:text-\[18px\],
+  html[data-ui-scale="L"] .sm\:text-\[18px\],
+  html[data-ui-scale="XL"] .sm\:text-\[18px\] { font-size: calc(18px * var(--ui-scale-font)); }
+  html[data-ui-scale="M"] .sm\:text-\[18\.5px\],
+  html[data-ui-scale="L"] .sm\:text-\[18\.5px\],
+  html[data-ui-scale="XL"] .sm\:text-\[18\.5px\] { font-size: calc(18.5px * var(--ui-scale-font)); }
+  html[data-ui-scale="M"] .sm\:text-\[24px\],
+  html[data-ui-scale="L"] .sm\:text-\[24px\],
+  html[data-ui-scale="XL"] .sm\:text-\[24px\] { font-size: calc(24px * var(--ui-scale-font)); }
+  html[data-ui-scale="M"] .sm\:text-\[28px\],
+  html[data-ui-scale="L"] .sm\:text-\[28px\],
+  html[data-ui-scale="XL"] .sm\:text-\[28px\] { font-size: calc(28px * var(--ui-scale-font)); }
+  html[data-ui-scale="M"] .sm\:text-\[44px\],
+  html[data-ui-scale="L"] .sm\:text-\[44px\],
+  html[data-ui-scale="XL"] .sm\:text-\[44px\] { font-size: calc(44px * var(--ui-scale-font)); }
+}
+
+/* Scale Lucide SVG icons uniformly in document flow (no transform: scale) */
+html[data-ui-scale="M"] svg.lucide[width="12"],
+html[data-ui-scale="L"] svg.lucide[width="12"],
+html[data-ui-scale="XL"] svg.lucide[width="12"] { width: calc(12px * var(--ui-scale-icon)); height: calc(12px * var(--ui-scale-icon)); }
+html[data-ui-scale="M"] svg.lucide[width="13"],
+html[data-ui-scale="L"] svg.lucide[width="13"],
+html[data-ui-scale="XL"] svg.lucide[width="13"] { width: calc(13px * var(--ui-scale-icon)); height: calc(13px * var(--ui-scale-icon)); }
+html[data-ui-scale="M"] svg.lucide[width="14"],
+html[data-ui-scale="L"] svg.lucide[width="14"],
+html[data-ui-scale="XL"] svg.lucide[width="14"] { width: calc(14px * var(--ui-scale-icon)); height: calc(14px * var(--ui-scale-icon)); }
+html[data-ui-scale="M"] svg.lucide[width="15"],
+html[data-ui-scale="L"] svg.lucide[width="15"],
+html[data-ui-scale="XL"] svg.lucide[width="15"] { width: calc(15px * var(--ui-scale-icon)); height: calc(15px * var(--ui-scale-icon)); }
+html[data-ui-scale="M"] svg.lucide[width="16"],
+html[data-ui-scale="L"] svg.lucide[width="16"],
+html[data-ui-scale="XL"] svg.lucide[width="16"] { width: calc(16px * var(--ui-scale-icon)); height: calc(16px * var(--ui-scale-icon)); }
+html[data-ui-scale="M"] svg.lucide[width="17"],
+html[data-ui-scale="L"] svg.lucide[width="17"],
+html[data-ui-scale="XL"] svg.lucide[width="17"] { width: calc(17px * var(--ui-scale-icon)); height: calc(17px * var(--ui-scale-icon)); }
+html[data-ui-scale="M"] svg.lucide[width="18"],
+html[data-ui-scale="L"] svg.lucide[width="18"],
+html[data-ui-scale="XL"] svg.lucide[width="18"] { width: calc(18px * var(--ui-scale-icon)); height: calc(18px * var(--ui-scale-icon)); }
+html[data-ui-scale="M"] svg.lucide[width="19"],
+html[data-ui-scale="L"] svg.lucide[width="19"],
+html[data-ui-scale="XL"] svg.lucide[width="19"] { width: calc(19px * var(--ui-scale-icon)); height: calc(19px * var(--ui-scale-icon)); }
+html[data-ui-scale="M"] svg.lucide[width="20"],
+html[data-ui-scale="L"] svg.lucide[width="20"],
+html[data-ui-scale="XL"] svg.lucide[width="20"] { width: calc(20px * var(--ui-scale-icon)); height: calc(20px * var(--ui-scale-icon)); }
+html[data-ui-scale="M"] svg.lucide[width="21"],
+html[data-ui-scale="L"] svg.lucide[width="21"],
+html[data-ui-scale="XL"] svg.lucide[width="21"] { width: calc(21px * var(--ui-scale-icon)); height: calc(21px * var(--ui-scale-icon)); }
+html[data-ui-scale="M"] svg.lucide[width="22"],
+html[data-ui-scale="L"] svg.lucide[width="22"],
+html[data-ui-scale="XL"] svg.lucide[width="22"] { width: calc(22px * var(--ui-scale-icon)); height: calc(22px * var(--ui-scale-icon)); }
+html[data-ui-scale="M"] svg.lucide[width="23"],
+html[data-ui-scale="L"] svg.lucide[width="23"],
+html[data-ui-scale="XL"] svg.lucide[width="23"] { width: calc(23px * var(--ui-scale-icon)); height: calc(23px * var(--ui-scale-icon)); }
+html[data-ui-scale="M"] svg.lucide[width="24"],
+html[data-ui-scale="L"] svg.lucide[width="24"],
+html[data-ui-scale="XL"] svg.lucide[width="24"] { width: calc(24px * var(--ui-scale-icon)); height: calc(24px * var(--ui-scale-icon)); }
+html[data-ui-scale="M"] svg.lucide[width="26"],
+html[data-ui-scale="L"] svg.lucide[width="26"],
+html[data-ui-scale="XL"] svg.lucide[width="26"] { width: calc(26px * var(--ui-scale-icon)); height: calc(26px * var(--ui-scale-icon)); }
+html[data-ui-scale="M"] svg.lucide[width="30"],
+html[data-ui-scale="L"] svg.lucide[width="30"],
+html[data-ui-scale="XL"] svg.lucide[width="30"] { width: calc(30px * var(--ui-scale-icon)); height: calc(30px * var(--ui-scale-icon)); }
+html[data-ui-scale="M"] svg.lucide[width="32"],
+html[data-ui-scale="L"] svg.lucide[width="32"],
+html[data-ui-scale="XL"] svg.lucide[width="32"] { width: calc(32px * var(--ui-scale-icon)); height: calc(32px * var(--ui-scale-icon)); }
+
+/* Scale touch targets & control heights coherently */
+html[data-ui-scale="M"] .min-h-\[32px\],
+html[data-ui-scale="L"] .min-h-\[32px\],
+html[data-ui-scale="XL"] .min-h-\[32px\] { min-height: calc(32px * var(--ui-scale-control)); }
+html[data-ui-scale="M"] .min-h-\[34px\],
+html[data-ui-scale="L"] .min-h-\[34px\],
+html[data-ui-scale="XL"] .min-h-\[34px\] { min-height: calc(34px * var(--ui-scale-control)); }
+html[data-ui-scale="M"] .min-h-\[36px\],
+html[data-ui-scale="L"] .min-h-\[36px\],
+html[data-ui-scale="XL"] .min-h-\[36px\] { min-height: calc(36px * var(--ui-scale-control)); }
+html[data-ui-scale="M"] .min-h-\[38px\],
+html[data-ui-scale="L"] .min-h-\[38px\],
+html[data-ui-scale="XL"] .min-h-\[38px\] { min-height: calc(38px * var(--ui-scale-control)); }
+html[data-ui-scale="M"] .min-h-\[40px\],
+html[data-ui-scale="L"] .min-h-\[40px\],
+html[data-ui-scale="XL"] .min-h-\[40px\] { min-height: calc(40px * var(--ui-scale-control)); }
+html[data-ui-scale="M"] .min-h-\[42px\],
+html[data-ui-scale="L"] .min-h-\[42px\],
+html[data-ui-scale="XL"] .min-h-\[42px\] { min-height: calc(42px * var(--ui-scale-control)); }
+html[data-ui-scale="M"] .min-h-\[44px\],
+html[data-ui-scale="L"] .min-h-\[44px\],
+html[data-ui-scale="XL"] .min-h-\[44px\] { min-height: calc(44px * var(--ui-scale-control)); }
+html[data-ui-scale="M"] .min-h-\[46px\],
+html[data-ui-scale="L"] .min-h-\[46px\],
+html[data-ui-scale="XL"] .min-h-\[46px\] { min-height: calc(46px * var(--ui-scale-control)); }
+html[data-ui-scale="M"] .min-h-\[48px\],
+html[data-ui-scale="L"] .min-h-\[48px\],
+html[data-ui-scale="XL"] .min-h-\[48px\] { min-height: calc(48px * var(--ui-scale-control)); }
+html[data-ui-scale="M"] .min-h-\[50px\],
+html[data-ui-scale="L"] .min-h-\[50px\],
+html[data-ui-scale="XL"] .min-h-\[50px\] { min-height: calc(50px * var(--ui-scale-control)); }
+html[data-ui-scale="M"] .min-h-\[58px\],
+html[data-ui-scale="L"] .min-h-\[58px\],
+html[data-ui-scale="XL"] .min-h-\[58px\] { min-height: calc(58px * var(--ui-scale-control)); }
+html[data-ui-scale="M"] .h-\[40px\],
+html[data-ui-scale="L"] .h-\[40px\],
+html[data-ui-scale="XL"] .h-\[40px\] { height: calc(40px * var(--ui-scale-control)); }
+html[data-ui-scale="M"] .h-\[54px\],
+html[data-ui-scale="L"] .h-\[54px\],
+html[data-ui-scale="XL"] .h-\[54px\] { height: calc(54px * var(--ui-scale-control)); }
+
+/* Keep mobile 6-tab bottom bar labels legible and unclipped even on small phones at L/XL */
+@media (max-width: 480px) {
+  html[data-ui-scale="L"] .flock-bottom-nav-label {
+    font-size: 11px;
+  }
+
+  html[data-ui-scale="XL"] .flock-bottom-nav-label {
+    font-size: 11.5px;
+  }
+
+  /* Reflow dense 3/4-column mobile metric grids to 2 columns at XL so text never clips */
+  html[data-ui-scale="XL"] .grid-cols-3:not(.flock-keep-cols),
+  html[data-ui-scale="XL"] .grid-cols-4:not(.flock-keep-cols) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -43,7 +312,7 @@
 @media (max-width: 1023px) {
   .flock-screen-bottom-safe {
     padding-bottom: calc(
-      68px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))
+      54px * var(--ui-scale-control) + 14px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))
     );
   }
 }

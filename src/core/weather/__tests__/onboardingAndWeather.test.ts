@@ -131,13 +131,23 @@ describe("OILOAK Interactive Welcome Guide & Modular Weather", () => {
     assert.equal((await eggs.listCollections({ includeDemo: false })).length, 1);
   });
 
-  it("2. Provides all 7 localized Welcome Guide screens & weather UI copy in all 5 languages", () => {
+  it("2. Provides all 9 localized Welcome Guide screens & weather UI copy in all 5 languages", () => {
     const locales: SupportedLocale[] = ["es", "en", "fr", "eu", "pt"];
-    const expectedIds = ["welcome", "eggs", "hens", "sales", "weather", "collection", "start"];
+    const expectedIds = [
+      "welcome",
+      "eggs",
+      "hens",
+      "sales",
+      "weather",
+      "modules",
+      "display_size",
+      "collection",
+      "start",
+    ];
 
     for (const loc of locales) {
       const copy = getOnboardingAndWeatherCopy(loc);
-      assert.equal(copy.welcome.slides.length, 7);
+      assert.equal(copy.welcome.slides.length, 9);
       assert.deepEqual(
         copy.welcome.slides.map((s) => s.id),
         expectedIds

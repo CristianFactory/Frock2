@@ -5,6 +5,39 @@ export type SupportedLocale = "es" | "fr" | "en" | "eu" | "pt";
 
 export type ThemePreference = "light" | "dark" | "system";
 
+export type UiScalePreference = "S" | "M" | "L" | "XL";
+
+export interface UiScaleOption {
+  value: UiScalePreference;
+  percent: number;
+  label: string;
+}
+
+export const UI_SCALE_OPTIONS: readonly UiScaleOption[] = [
+  { value: "S", percent: 100, label: "S — 100 %" },
+  { value: "M", percent: 110, label: "M — 110 %" },
+  { value: "L", percent: 120, label: "L — 120 %" },
+  { value: "XL", percent: 135, label: "XL — 135 %" },
+];
+
+export function normalizeUiScalePreference(value: unknown): UiScalePreference {
+  if (value === "S" || value === "M" || value === "L" || value === "XL") {
+    return value;
+  }
+  return "S";
+}
+
+export const UI_SCALE_MULTIPLIERS: Readonly<Record<UiScalePreference, number>> = {
+  S: 1,
+  M: 1.1,
+  L: 1.2,
+  XL: 1.35,
+};
+
+export function getUiScaleFactor(value: unknown): number {
+  return UI_SCALE_MULTIPLIERS[normalizeUiScalePreference(value)];
+}
+
 export type WeightUnitPreference = "kg" | "g" | "lb";
 
 export interface DailyEggReminderConfig {
@@ -123,6 +156,7 @@ export interface AppSettings {
   brandTagline?: string;
   locale: SupportedLocale;
   theme: ThemePreference;
+  uiScale: UiScalePreference;
   currency: CurrencyCode;
   dateFormat: DateFormatPreference;
   weightUnit: WeightUnitPreference;
@@ -144,6 +178,7 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   brandTagline: "",
   locale: "es",
   theme: "system",
+  uiScale: "S",
   currency: "EUR",
   dateFormat: "DD/MM/YYYY",
   weightUnit: "kg",

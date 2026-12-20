@@ -2188,6 +2188,8 @@ export function EconomyScreen() {
           buyers={realBuyers}
           sales={realSales}
           pricing={settings.eggPricing}
+          availableEggs={availableEggs}
+          reservedEggs={isDemoMode ? 0 : orderViewData.pendingEggs}
           onOrderSaved={async () => {
             await loadData();
             await refreshSummary();

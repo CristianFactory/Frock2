@@ -448,6 +448,12 @@ export interface FlockUiCopy {
       saveAndAnother: string;
       savedToast: (qty: number, client: string) => string;
       stockUntouchedNote: string;
+      reservedBreakdown: (reserved: number, free: number) => string;
+      reservedShortfall: (reserved: number, shortfall: number) => string;
+      stockLeftAfterOrder: (remaining: number) => string;
+      stockExceededWarning: (missing: number, available: number) => string;
+      stockReservedExceededWarning: (reserved: number, missing: number) => string;
+      stockZeroWarning: string;
     };
     ordersView: {
       newOrderCta: string;
@@ -1097,6 +1103,23 @@ export const FLOCK_UI_COPY: Record<SupportedLocale, FlockUiCopy> = {
         saveAndAnother: "Guardar y apuntar otro",
         savedToast: (qty, client) => `Pedido guardado: ${qty} huevos para ${client}`,
         stockUntouchedNote: "El pedido no descuenta huevos ni registra venta hasta la entrega.",
+        reservedBreakdown: (reserved, free) =>
+          `Ya pedidos: ${reserved} · Libres para vender: ${free}`,
+        reservedShortfall: (reserved, shortfall) =>
+          `Ya pedidos: ${reserved} · Faltan ${shortfall} huevos para cubrirlos`,
+        stockLeftAfterOrder: (remaining) =>
+          remaining === 1
+            ? "Quedaría 1 huevo libre para vender."
+            : `Quedarían ${remaining} huevos libres para vender.`,
+        stockExceededWarning: (missing, available) =>
+          missing === 1
+            ? `Supera tu stock actual por 1 huevo (${available} disp.).`
+            : `Supera tu stock actual por ${missing} huevos (${available} disp.).`,
+        stockReservedExceededWarning: (reserved, missing) =>
+          missing === 1
+            ? `Con los ya pedidos (${reserved}) faltaría 1 huevo.`
+            : `Con los ya pedidos (${reserved}) faltarían ${missing} huevos.`,
+        stockZeroWarning: "Sin huevos disponibles ahora mismo (puedes apuntar el pedido igual).",
       },
       ordersView: {
         newOrderCta: "+ Nuevo pedido",
@@ -1746,6 +1769,23 @@ export const FLOCK_UI_COPY: Record<SupportedLocale, FlockUiCopy> = {
         saveAndAnother: "Save & add another",
         savedToast: (qty, client) => `Order saved: ${qty} eggs for ${client}`,
         stockUntouchedNote: "Orders never deduct inventory or log revenue until delivered.",
+        reservedBreakdown: (reserved, free) =>
+          `Already ordered: ${reserved} · Free to sell: ${free}`,
+        reservedShortfall: (reserved, shortfall) =>
+          `Already ordered: ${reserved} · Short by ${shortfall} eggs`,
+        stockLeftAfterOrder: (remaining) =>
+          remaining === 1
+            ? "1 egg would remain free to sell."
+            : `${remaining} eggs would remain free to sell.`,
+        stockExceededWarning: (missing, available) =>
+          missing === 1
+            ? `Exceeds current stock by 1 egg (${available} avail.).`
+            : `Exceeds current stock by ${missing} eggs (${available} avail.).`,
+        stockReservedExceededWarning: (reserved, missing) =>
+          missing === 1
+            ? `Including pending orders (${reserved}), you'd be short 1 egg.`
+            : `Including pending orders (${reserved}), you'd be short ${missing} eggs.`,
+        stockZeroWarning: "No eggs available right now (you can still save this order).",
       },
       ordersView: {
         newOrderCta: "+ New order",
@@ -2395,6 +2435,23 @@ export const FLOCK_UI_COPY: Record<SupportedLocale, FlockUiCopy> = {
         saveAndAnother: "Enregistrer et suivante",
         savedToast: (qty, client) => `Commande enregistrée : ${qty} œufs pour ${client}`,
         stockUntouchedNote: "La commande ne modifie ni le stock ni le chiffre avant la livraison.",
+        reservedBreakdown: (reserved, free) =>
+          `Déjà commandés : ${reserved} · Libres à vendre : ${free}`,
+        reservedShortfall: (reserved, shortfall) =>
+          `Déjà commandés : ${reserved} · Il manque ${shortfall} œufs`,
+        stockLeftAfterOrder: (remaining) =>
+          remaining === 1
+            ? "Il resterait 1 œuf libre à vendre."
+            : `Il resterait ${remaining} œufs libres à vendre.`,
+        stockExceededWarning: (missing, available) =>
+          missing === 1
+            ? `Dépasse le stock actuel d'1 œuf (${available} disp.).`
+            : `Dépasse le stock actuel de ${missing} œufs (${available} disp.).`,
+        stockReservedExceededWarning: (reserved, missing) =>
+          missing === 1
+            ? `Avec les commandes en cours (${reserved}), il manquerait 1 œuf.`
+            : `Avec les commandes en cours (${reserved}), il manquerait ${missing} œufs.`,
+        stockZeroWarning: "Aucun œuf disponible pour l'instant (vous pouvez noter la commande).",
       },
       ordersView: {
         newOrderCta: "+ Nouvelle commande",
@@ -3044,6 +3101,17 @@ export const FLOCK_UI_COPY: Record<SupportedLocale, FlockUiCopy> = {
         saveAndAnother: "Gorde eta beste bat",
         savedToast: (qty, client) => `Eskaera gordeta: ${qty} arrautza (${client})`,
         stockUntouchedNote: "Eskaerak ez du stocka edo diru-sarrerarik aldatzen entregatu arte.",
+        reservedBreakdown: (reserved, free) =>
+          `Eskatuta: ${reserved} · Saltzeko libre: ${free}`,
+        reservedShortfall: (reserved, shortfall) =>
+          `Eskatuta: ${reserved} · ${shortfall} arrautza falta dira`,
+        stockLeftAfterOrder: (remaining) =>
+          `${remaining} arrautza libre geratuko lirateke saltzeko.`,
+        stockExceededWarning: (missing, available) =>
+          `Uneko stocka ${missing} arrautzatan gainditzen du (${available} disp.).`,
+        stockReservedExceededWarning: (reserved, missing) =>
+          `Aurreko eskaerekin (${reserved}) ${missing} arrautza faltako lirateke.`,
+        stockZeroWarning: "Orain ez dago arrautza erabilgarririk (eskaera gorde dezakezu berdin).",
       },
       ordersView: {
         newOrderCta: "+ Eskaera berria",
@@ -3693,6 +3761,23 @@ export const FLOCK_UI_COPY: Record<SupportedLocale, FlockUiCopy> = {
         saveAndAnother: "Guardar e apontar outro",
         savedToast: (qty, client) => `Pedido guardado: ${qty} ovos para ${client}`,
         stockUntouchedNote: "O pedido não desconta ovos nem regista venda até à entrega.",
+        reservedBreakdown: (reserved, free) =>
+          `Já pedidos: ${reserved} · Livres para vender: ${free}`,
+        reservedShortfall: (reserved, shortfall) =>
+          `Já pedidos: ${reserved} · Faltam ${shortfall} ovos para cobrir`,
+        stockLeftAfterOrder: (remaining) =>
+          remaining === 1
+            ? "Ficaria 1 ovo livre para vender."
+            : `Ficariam ${remaining} ovos livres para vender.`,
+        stockExceededWarning: (missing, available) =>
+          missing === 1
+            ? `Excede o stock atual em 1 ovo (${available} disp.).`
+            : `Excede o stock atual em ${missing} ovos (${available} disp.).`,
+        stockReservedExceededWarning: (reserved, missing) =>
+          missing === 1
+            ? `Com os pedidos pendentes (${reserved}) faltaria 1 ovo.`
+            : `Com os pedidos pendentes (${reserved}) faltariam ${missing} ovos.`,
+        stockZeroWarning: "Sem ovos disponíveis neste momento (pode registar o pedido na mesma).",
       },
       ordersView: {
         newOrderCta: "+ Novo pedido",

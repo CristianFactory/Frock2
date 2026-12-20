@@ -633,6 +633,8 @@ export function DashboardScreen({ onOpenDrawer }: DashboardScreenProps) {
           buyers={realBuyers}
           sales={realSales}
           pricing={settings.eggPricing}
+          availableEggs={realStock.available}
+          reservedEggs={isDemo ? 0 : orderSnapshot.eggsToPrep}
           onOrderSaved={async () => {
             await refreshSummary();
             await loadDashboardDetails();

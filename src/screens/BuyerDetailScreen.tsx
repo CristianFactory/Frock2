@@ -143,6 +143,17 @@ export function BuyerDetailScreen({ buyerId }: BuyerDetailScreenProps) {
       .sort((a, b) => (a.dueDate ?? a.orderDate).localeCompare(b.dueDate ?? b.orderDate));
   }, [buyer, orders]);
 
+  const totalPendingOrderEggs = useMemo(() => {
+    if (isDemoBuyer) return 0;
+    return orders
+      .filter(
+        (o) =>
+          !o.deletedAt &&
+          (o.status === "pending" || o.status === "prepared")
+      )
+      .reduce((acc, o) => acc + o.eggQuantity, 0);
+  }, [isDemoBuyer, orders]);
+
   const unpaidSales = useMemo(() => {
     if (!buyer) return [];
     return sales
@@ -1032,6 +1043,8 @@ export function BuyerDetailScreen({ buyerId }: BuyerDetailScreenProps) {
           buyers={allBuyers.length > 0 ? allBuyers : [buyer]}
           sales={sales}
           pricing={settings.eggPricing}
+          availableEggs={availableEggs}
+          reservedEggs={totalPendingOrderEggs}
           defaultBuyerId={buyer.id}
           onOrderSaved={async () => {
             await loadData();

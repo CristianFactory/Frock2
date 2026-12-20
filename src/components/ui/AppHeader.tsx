@@ -51,7 +51,7 @@ export function AppHeader({
     >
       <div className="max-w-5xl mx-auto h-14 px-2 sm:px-4 flex items-center justify-between gap-2">
         {/* Left Control (44x44 touch target) */}
-        <div className="flex items-center justify-start min-w-[44px]">
+        <div className="flex items-center justify-start min-w-[44px] shrink-0">
           {leftAction === "menu" ? (
             <button
               type="button"
@@ -75,7 +75,7 @@ export function AppHeader({
 
         {/* Center Title */}
         {isBrandTitle ? (
-          <div className="flex items-center justify-center gap-2.5 min-w-0 px-2">
+          <div className="flex-1 flex items-center justify-center gap-2.5 min-w-0 px-1">
             <FlockOfficialMark
               size={38}
               variant="standalone"
@@ -91,7 +91,7 @@ export function AppHeader({
           </div>
         ) : (
           <h1
-            className="text-[17px] sm:text-[18px] font-extrabold tracking-tight text-center truncate px-2"
+            className="flex-1 min-w-0 text-[17px] sm:text-[18px] font-extrabold tracking-tight text-center truncate px-1"
             style={{ color: palette.headerText }}
           >
             {title}
@@ -99,7 +99,7 @@ export function AppHeader({
         )}
 
         {/* Right Control */}
-        <div className="relative flex items-center justify-end min-w-[44px]" ref={popoverRef}>
+        <div className="relative flex items-center justify-end min-w-[44px] shrink-0" ref={popoverRef}>
           {rightSlot}
           {showLanguageButton ? (
             <>

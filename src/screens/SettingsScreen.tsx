@@ -28,6 +28,7 @@ import { Card } from "../components/ui/Card";
 import { ScreenContainer } from "../components/ui/ScreenContainer";
 import { SectionHeader } from "../components/ui/SectionHeader";
 import { SegmentedControl } from "../components/ui/SegmentedControl";
+import { UiScaleSelector } from "../components/settings/UiScaleSelector";
 import {
   backupAdapter,
   BackupValidationError,
@@ -465,6 +466,24 @@ export function SettingsScreen() {
                   </button>
                 );
               })}
+            </div>
+          </Card>
+        </div>
+
+        {/* Interface Size (Global UI Scale S / M / L / XL) */}
+        <div className="flex flex-col gap-2">
+          <SectionHeader title={t.settings.uiScaleSection} />
+          <Card>
+            <div className="flex flex-col gap-3">
+              <p className="text-xs leading-relaxed" style={{ color: palette.textSecondary }}>
+                {t.settings.uiScaleHint}
+              </p>
+              <UiScaleSelector
+                value={settings.uiScale}
+                onChange={(uiScale) => updateSettings({ uiScale })}
+                defaultLabel={t.settings.uiScaleDefaultTag}
+                activeLabel={t.settings.uiScaleActiveTag}
+              />
             </div>
           </Card>
         </div>

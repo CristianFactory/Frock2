@@ -88,6 +88,10 @@ export interface TranslationDictionary {
     themeLight: string;
     themeDark: string;
     themeSystem: string;
+    uiScaleSection: string;
+    uiScaleHint: string;
+    uiScaleDefaultTag: string;
+    uiScaleActiveTag: string;
     languageSection: string;
     languageLabel: string;
     managementSection: string;

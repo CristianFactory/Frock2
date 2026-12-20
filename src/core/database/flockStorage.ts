@@ -4,6 +4,7 @@ import { normalizeCollectionReminderConfig } from "../collection/weeklyChallenge
 import { normalizeDashboardLayout } from "../dashboard/dashboardLayout";
 import {
   DEFAULT_APP_SETTINGS,
+  normalizeUiScalePreference,
   type AppSettings,
   type DashboardSummary,
   type FlockGroup,
@@ -71,6 +72,7 @@ function parseAppSettings(raw: string | null): AppSettings {
       },
       collectionReminder: normalizeCollectionReminderConfig(parsed.collectionReminder),
       dashboardLayout: normalizeDashboardLayout(parsed.dashboardLayout),
+      uiScale: normalizeUiScalePreference(parsed.uiScale),
       welcomeGuideCompleted:
         typeof parsed.welcomeGuideCompleted === "boolean"
           ? parsed.welcomeGuideCompleted
@@ -314,6 +316,7 @@ export class SqliteFlockStorage implements FlockStorage {
       ...settings,
       collectionReminder: normalizeCollectionReminderConfig(settings.collectionReminder),
       dashboardLayout: normalizeDashboardLayout(settings.dashboardLayout),
+      uiScale: normalizeUiScalePreference(settings.uiScale),
       schemaVersion: LATEST_SCHEMA_VERSION,
     };
     await this.settingsStore.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(normalized));
@@ -353,7 +356,12 @@ export class WebFlockStorage implements FlockStorage {
   }
 
   async saveSettings(settings: AppSettings): Promise<void> {
-    await this.store.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+    const normalized: AppSettings = {
+      ...DEFAULT_APP_SETTINGS,
+      ...settings,
+      uiScale: normalizeUiScalePreference(settings.uiScale),
+    };
+    await this.store.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(normalized));
   }
 
   async setDemoDataEnabled(_enabled: boolean): Promise<void> {

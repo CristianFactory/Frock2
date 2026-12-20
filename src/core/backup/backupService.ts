@@ -31,6 +31,7 @@ import { LATEST_SCHEMA_VERSION, runMigrations } from "../database/migrations";
 import { ExpoSqliteDriver } from "../database/sqliteDriver";
 import {
   DEFAULT_APP_SETTINGS,
+  normalizeUiScalePreference,
   type AppSettings,
   type Buyer,
   type BuyerHistoryEvent,
@@ -507,6 +508,7 @@ export class KeyValueBackupAdapter implements BackupAdapter {
       ...data.settings,
       collectionReminder: normalizeCollectionReminderConfig(data.settings?.collectionReminder),
       dashboardLayout: normalizeDashboardLayout(data.settings?.dashboardLayout),
+      uiScale: normalizeUiScalePreference(data.settings?.uiScale),
     };
     await this.store.setItem("flock:app_settings:v1", JSON.stringify(normalizedSettings));
     await this.store.setItem(
@@ -1172,6 +1174,7 @@ export class SqliteBackupAdapter implements BackupAdapter {
       },
       collectionReminder: normalizeCollectionReminderConfig(rawSettings.collectionReminder),
       dashboardLayout: normalizeDashboardLayout(rawSettings.dashboardLayout),
+      uiScale: normalizeUiScalePreference(rawSettings.uiScale),
       schemaVersion: LATEST_SCHEMA_VERSION,
     };
   }
@@ -1890,6 +1893,7 @@ export class SqliteBackupAdapter implements BackupAdapter {
         data.settings?.collectionReminder
       ),
       dashboardLayout: normalizeDashboardLayout(data.settings?.dashboardLayout),
+      uiScale: normalizeUiScalePreference(data.settings?.uiScale),
       schemaVersion: LATEST_SCHEMA_VERSION,
     };
 

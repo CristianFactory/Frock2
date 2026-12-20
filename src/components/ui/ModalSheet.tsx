@@ -80,7 +80,7 @@ export function ModalSheet({
         </div>
         {footer ? (
           <div
-            className={`px-5 py-3.5 border-t flex items-center justify-end gap-2.5 shrink-0 ${
+            className={`px-5 py-3.5 border-t flex flex-wrap items-center justify-end gap-2.5 shrink-0 ${
               isNativeAndroid
                 ? "flock-native-modal-footer-safe"
                 : "flock-modal-footer-safe"

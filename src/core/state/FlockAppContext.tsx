@@ -4,6 +4,7 @@ import { normalizeDashboardLayout } from "../dashboard/dashboardLayout";
 import { flockStorage } from "../database/flockStorage";
 import {
   DEFAULT_APP_SETTINGS,
+  normalizeUiScalePreference,
   type AppSettings,
   type DashboardSummary,
 } from "../models";
@@ -105,6 +106,7 @@ export function FlockAppProvider({ children }: { children: React.ReactNode }) {
               }
             : settings.dashboardLayout
         ),
+        uiScale: normalizeUiScalePreference(partial.uiScale ?? settings.uiScale),
       };
       setSettings(next);
       await flockStorage.saveSettings(next);

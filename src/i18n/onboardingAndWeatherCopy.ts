@@ -16,6 +16,8 @@ export type WelcomeSlideId =
   | "hens"
   | "sales"
   | "weather"
+  | "modules"
+  | "display_size"
   | "collection"
   | "start";
 
@@ -171,6 +173,30 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
             "Revisar temperaturas máxima/mínima y probabilidad de lluvia.",
             "Conocer la previsión de los próximos días.",
             "Organizar mejor las tareas y cuidados del gallinero.",
+          ],
+        },
+        {
+          id: "modules",
+          badge: "Menú modular",
+          title: "Tu inicio, a tu medida",
+          description:
+            "Activa, oculta y ordena los módulos de la app según lo que necesites en tu día a día.",
+          bullets: [
+            "Accede a todas las secciones desde el botón Módulos de la barra inferior.",
+            "Elige qué tarjetas mostrar u ocultar en la pantalla de inicio.",
+            "Reordena los módulos o cambia entre vista simple y completa.",
+            "Mantén siempre a mano el reto semanal y la colección de gallinas.",
+          ],
+        },
+        {
+          id: "display_size",
+          badge: "Tamaño de la app",
+          title: "Elige el tamaño ideal",
+          description:
+            "Adapta textos, botones, iconos y tarjetas con cuatro tamaños: S, M, L y XL.",
+          bullets: [
+            "Pruébalo aquí mismo: el cambio se aplica al instante y se guarda en tu dispositivo.",
+            "Puedes volver a cambiarlo cuando quieras en Ajustes → Tamaño de interfaz.",
           ],
         },
         {
@@ -344,6 +370,30 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
           ],
         },
         {
+          id: "modules",
+          badge: "Modular menu",
+          title: "Your home screen, your way",
+          description:
+            "Show, hide, and reorder app modules around your daily coop routine.",
+          bullets: [
+            "Reach every section quickly from the Modules button in the bottom bar.",
+            "Pick which cards stay visible or hidden on Home.",
+            "Reorder modules or switch between simple and full layouts.",
+            "Keep your weekly challenge and hen collection always close at hand.",
+          ],
+        },
+        {
+          id: "display_size",
+          badge: "App size",
+          title: "Pick the size that suits you",
+          description:
+            "Scale text, buttons, icons, and cards across four comfortable sizes: S, M, L, and XL.",
+          bullets: [
+            "Try it right here: changes apply immediately and stay saved on your device.",
+            "Adjust it anytime later in Settings → Interface size.",
+          ],
+        },
+        {
           id: "collection",
           badge: "Discover hens",
           title: "Collect your hens!",
@@ -511,6 +561,30 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
             "Voir les températures et le risque de pluie.",
             "Connaître la tendance des prochains jours.",
             "Mieux planifier les tâches du poulailler.",
+          ],
+        },
+        {
+          id: "modules",
+          badge: "Menu modulaire",
+          title: "Votre accueil sur mesure",
+          description:
+            "Activez, masquez et réorganisez les modules de l'application selon vos besoins.",
+          bullets: [
+            "Accédez à toutes les sections via le bouton Modules de la barre inférieure.",
+            "Choisissez les cartes visibles ou masquées sur l'écran d'accueil.",
+            "Réordonnez les modules ou passez de la vue simple à la vue complète.",
+            "Gardez le défi hebdomadaire et la collection toujours accessibles.",
+          ],
+        },
+        {
+          id: "display_size",
+          badge: "Taille de l'app",
+          title: "Choisissez votre taille idéale",
+          description:
+            "Adaptez textes, boutons, icônes et cartes avec quatre tailles : S, M, L et XL.",
+          bullets: [
+            "Essayez ici : le changement est immédiat et enregistré sur votre appareil.",
+            "Modifiable à tout moment dans Paramètres → Taille de l'interface.",
           ],
         },
         {
@@ -684,6 +758,30 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
           ],
         },
         {
+          id: "modules",
+          badge: "Menu modularra",
+          title: "Zure hasiera, zure neurrira",
+          description:
+            "Aktibatu, ezkutatu eta berrantolatu moduluak zure eguneroko lanen arabera.",
+          bullets: [
+            "Sartu atal guztietara beheko barrako Moduluak botoitik.",
+            "Aukeratu hasierako pantailan zein txartel erakutsi edo ezkutatu.",
+            "Berrantolatu moduluak edo aldatu ikuspegi sinple eta osoaren artean.",
+            "Izan beti eskura asteko erronka eta oiloen bilduma.",
+          ],
+        },
+        {
+          id: "display_size",
+          badge: "App-aren tamaina",
+          title: "Aukeratu tamaina egokiena",
+          description:
+            "Egokitu testuak, botoiak, ikonoak eta txartelak lau tamainarekin: S, M, L eta XL.",
+          bullets: [
+            "Probatu hemen bertan: aldaketa berehala aplikatu eta gailuan gordetzen da.",
+            "Edonoiz alda dezakezu Ezarpenak → Interfazearen tamaina atalean.",
+          ],
+        },
+        {
           id: "collection",
           badge: "Oiloak ezagutu",
           title: "Bildu zure oiloak!",
@@ -850,6 +948,30 @@ export const ONBOARDING_AND_WEATHER_COPY: Record<SupportedLocale, OnboardingAndW
             "Ver temperaturas máxima/mínima e chuva.",
             "Conhecer a previsão dos próximos dias.",
             "Planear melhor as tarefas do galinheiro.",
+          ],
+        },
+        {
+          id: "modules",
+          badge: "Menu modular",
+          title: "O seu início, à sua medida",
+          description:
+            "Ative, oculte e reorganize os módulos da aplicação conforme o seu dia a dia.",
+          bullets: [
+            "Aceda a todas as secções pelo botão Módulos na barra inferior.",
+            "Escolha que cartões mostrar ou ocultar no ecrã inicial.",
+            "Reordene os módulos ou alterne entre vista simples e completa.",
+            "Mantenha sempre à mão o desafio semanal e a coleção de galinhas.",
+          ],
+        },
+        {
+          id: "display_size",
+          badge: "Tamanho da app",
+          title: "Escolha o tamanho ideal",
+          description:
+            "Adapte textos, botões, ícones e cartões com quatro tamanhos: S, M, L e XL.",
+          bullets: [
+            "Experimente aqui mesmo: a alteração é imediata e fica guardada no dispositivo.",
+            "Pode mudar sempre que quiser em Definições → Tamanho da interface.",
           ],
         },
         {

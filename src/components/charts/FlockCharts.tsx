@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { getUiScaleFactor } from "../../core/models";
 import { useFlockTheme } from "../../theme/ThemeProvider";
 
 export interface BarDatum {
@@ -21,7 +22,10 @@ export function EggProductionBarChart({
   height?: number;
   showGrid?: boolean;
 }) {
-  const { palette } = useFlockTheme();
+  const { palette, uiScale } = useFlockTheme();
+  const scale = getUiScaleFactor(uiScale);
+  const scaledHeight = Math.round(height * (1 + (scale - 1) * 0.55));
+  const topHeadroom = Math.round(TOP_HEADROOM * scale);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const todayColRef = useRef<HTMLDivElement | null>(null);
@@ -32,7 +36,8 @@ export function EggProductionBarChart({
   const yMid = Math.round(yMax / 2);
   const isDense = data.length > 14;
   const hasSublabels = data.some((d) => Boolean(d.sublabel));
-  const xAxisPaddingBottom = hasSublabels ? 36 : 24;
+  const xAxisPaddingBottom = Math.round((hasSublabels ? 36 : 24) * scale);
+  const denseColWidth = Math.round(32 * scale);
 
   useEffect(() => {
     if (!isDense || todayIndex < 0) return;
@@ -71,8 +76,8 @@ export function EggProductionBarChart({
           <div
             className="flex flex-col justify-between text-[11px] font-semibold tabular-nums pr-1.5 shrink-0"
             style={{
-              height: TOP_HEADROOM + height + xAxisPaddingBottom,
-              paddingTop: TOP_HEADROOM,
+              height: topHeadroom + scaledHeight + xAxisPaddingBottom,
+              paddingTop: topHeadroom,
               paddingBottom: xAxisPaddingBottom,
               color: palette.textMuted,
             }}
@@ -86,12 +91,12 @@ export function EggProductionBarChart({
         <div ref={scrollerRef} className="relative flex-1 min-w-0 overflow-x-auto pb-1">
           <div
             className="relative"
-            style={isDense ? { minWidth: `${data.length * 32}px` } : undefined}
+            style={isDense ? { minWidth: `${data.length * denseColWidth}px` } : undefined}
           >
             {showGrid ? (
               <div
                 className="absolute inset-x-0 flex flex-col justify-between pointer-events-none"
-                style={{ top: TOP_HEADROOM, height }}
+                style={{ top: topHeadroom, height: scaledHeight }}
               >
                 <div className="border-t" style={{ borderColor: palette.border }} />
                 <div className="border-t border-dashed" style={{ borderColor: palette.border }} />
@@ -102,14 +107,17 @@ export function EggProductionBarChart({
             <div
               className={`relative grid items-end ${isDense ? "gap-1" : "gap-2 sm:gap-3"}`}
               style={{
-                height: TOP_HEADROOM + height,
+                height: topHeadroom + scaledHeight,
                 gridTemplateColumns: `repeat(${Math.max(1, data.length)}, minmax(0, 1fr))`,
               }}
             >
               {data.map((item, idx) => {
                 const barPx =
                   item.value > 0
-                    ? Math.min(height, Math.max(8, Math.round((item.value / yMax) * height)))
+                    ? Math.min(
+                        scaledHeight,
+                        Math.max(8, Math.round((item.value / yMax) * scaledHeight))
+                      )
                     : 5;
                 const isHovered = hoveredIdx === idx;
                 const showValueLabel = item.value > 0 || !item.isFuture;
@@ -250,7 +258,9 @@ export function EconomyAreaLineChart({
   height?: number;
   formatValue?: (val: number) => string;
 }) {
-  const { palette } = useFlockTheme();
+  const { palette, uiScale } = useFlockTheme();
+  const scale = getUiScaleFactor(uiScale);
+  const scaledHeight = Math.round(height * (1 + (scale - 1) * 0.55));
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
   if (data.length === 0) return null;
@@ -300,7 +310,7 @@ export function EconomyAreaLineChart({
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className="w-full overflow-visible"
-        style={{ height }}
+        style={{ height: scaledHeight }}
       >
         <defs>
           <linearGradient id="flockAreaGrad" x1="0" y1="0" x2="0" y2="1">

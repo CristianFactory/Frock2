@@ -1,10 +1,11 @@
 import { CheckCircle2, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
-import type { SupportedLocale } from "../../core/models";
+import type { SupportedLocale, UiScalePreference } from "../../core/models";
 import { isNativeAndroidRuntime } from "../../core/platform/webStorage";
 import { getOnboardingAndWeatherCopy } from "../../i18n/onboardingAndWeatherCopy";
 import { useTranslation } from "../../i18n/I18nProvider";
 import { useFlockTheme } from "../../theme/ThemeProvider";
+import { UiScaleSelector } from "../settings/UiScaleSelector";
 import { WelcomeSlideIllustration } from "./WelcomeIllustrations";
 
 export interface WelcomeGuideModalProps {
@@ -13,6 +14,8 @@ export interface WelcomeGuideModalProps {
   onComplete: () => Promise<void> | void;
   onSkip: () => Promise<void> | void;
   localeOverride?: SupportedLocale;
+  uiScale?: UiScalePreference;
+  onChangeUiScale?: (next: UiScalePreference) => Promise<void> | void;
 }
 
 export function WelcomeGuideModal({
@@ -21,9 +24,11 @@ export function WelcomeGuideModal({
   onComplete,
   onSkip,
   localeOverride,
+  uiScale = "S",
+  onChangeUiScale,
 }: WelcomeGuideModalProps) {
   const { palette } = useFlockTheme();
-  const { locale: activeLocale } = useTranslation();
+  const { locale: activeLocale, t } = useTranslation();
   const locale = localeOverride ?? activeLocale;
   const copy = getOnboardingAndWeatherCopy(locale).welcome;
 
@@ -119,12 +124,12 @@ export function WelcomeGuideModal({
       </header>
 
       {/* Center Stage: Illustration + Hierarchical Copy */}
-      <main className="w-full max-w-xl mx-auto px-5 py-3 flex-1 flex flex-col items-center justify-center">
+      <main className="w-full max-w-xl mx-auto px-5 py-3 flex-1 flex flex-col items-center">
         <div
           key={current.id}
-          className="w-full flex flex-col items-center text-center gap-5 animate-flock-rise"
+          className="w-full my-auto flex flex-col items-center text-center gap-4 sm:gap-5 animate-flock-rise"
         >
-          <WelcomeSlideIllustration slideId={current.id} />
+          <WelcomeSlideIllustration slideId={current.id} activeUiScale={uiScale} />
 
           <div className="flex flex-col items-center gap-2 max-w-md">
             <span
@@ -152,6 +157,26 @@ export function WelcomeGuideModal({
               {current.description}
             </p>
           </div>
+
+          {current.id === "display_size" && onChangeUiScale ? (
+            <div
+              className="w-full rounded-2xl border p-3.5 text-left shadow-xs"
+              data-testid="welcome-guide-ui-scale"
+              style={{
+                backgroundColor: palette.surface,
+                borderColor: palette.border,
+              }}
+            >
+              <UiScaleSelector
+                value={uiScale}
+                onChange={(next) => {
+                  void onChangeUiScale(next);
+                }}
+                defaultLabel={t.settings.uiScaleDefaultTag}
+                activeLabel={t.settings.uiScaleActiveTag}
+              />
+            </div>
+          ) : null}
 
           {current.bullets.length > 0 ? (
             <div
@@ -185,7 +210,7 @@ export function WelcomeGuideModal({
       <footer className="w-full max-w-xl mx-auto px-5 pb-5 pt-2 flex flex-col gap-4 shrink-0">
         {/* Progress Dots */}
         <div
-          className="flex items-center justify-center gap-2"
+          className="flex flex-wrap items-center justify-center gap-1 sm:gap-2"
           aria-label={copy.stepOf(stepIndex + 1, slides.length)}
         >
           {slides.map((slide, idx) => {
@@ -196,12 +221,12 @@ export function WelcomeGuideModal({
                 type="button"
                 onClick={() => setStepIndex(idx)}
                 aria-label={copy.stepOf(idx + 1, slides.length)}
-                className="p-1.5 cursor-pointer flex items-center justify-center"
+                className="p-1 sm:p-1.5 cursor-pointer flex items-center justify-center"
               >
                 <span
                   className="block h-2 rounded-full transition-all duration-200"
                   style={{
-                    width: active ? "24px" : "8px",
+                    width: active ? "22px" : "8px",
                     backgroundColor: active ? palette.primary : palette.border,
                   }}
                 />
