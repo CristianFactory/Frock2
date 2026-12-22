@@ -100,11 +100,11 @@ jobs:
           echo "=== Verifying APK cryptographic signature ==="
           "$APKSIGNER" verify --verbose --print-certs "$APK_PATH"
 
-          APK_SHA256="$("$APKSIGNER" verify --print-certs "$APK_PATH" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -n 1 | tr -d '[:space:]')"
+          APK_SHA256="$("$APKSIGNER" verify --print-certs "$APK_PATH" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -n 1 | tr -d '[:space:]:' | tr '[:lower:]' '[:upper:]')"
           echo "Detected APK signer SHA-256: $APK_SHA256"
           test -n "$APK_SHA256" || (echo "::error::Could not read APK signer SHA-256 fingerprint" && exit 1)
 
-          KEYSTORE_SHA256="$(LC_ALL=C keytool -list -v -keystore android/flock-release-key.keystore -alias "$KEY_ALIAS" -storepass:env KEYSTORE_PASSWORD | sed -n 's/^[[:space:]]*SHA256: *//p' | head -n 1 | tr -d '[:space:]')"
+          KEYSTORE_SHA256="$(LC_ALL=C keytool -list -v -keystore android/flock-release-key.keystore -alias "$KEY_ALIAS" -storepass:env KEYSTORE_PASSWORD | sed -n 's/^[[:space:]]*SHA256: *//p' | head -n 1 | tr -d '[:space:]:' | tr '[:lower:]' '[:upper:]')"
           echo "Expected keystore signer SHA-256: $KEYSTORE_SHA256"
           test -n "$KEYSTORE_SHA256" || (echo "::error::Could not read signer certificate SHA-256 fingerprint from keystore" && exit 1)
           test "$APK_SHA256" = "$KEYSTORE_SHA256" || (echo "::error::APK signer certificate does not match release keystore" && exit 1)
